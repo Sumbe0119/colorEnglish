@@ -21,6 +21,8 @@ import {
   type TurnSecret,
 } from '@/lib/draw-guess-socket';
 import { toast } from '@/store/toast-store';
+import { useGamePlayAccess } from '@/components/games/play-access';
+import { bindPlaySocketEvents, canEnterMatch, handlePlayLimitAck, useOnlineMatchGate } from '@/components/type-rush/play-gate';
 import type { CanvasHandle } from './draw-canvas';
 import { DrawGuessStage } from './draw-guess-stage';
 import type { FeedItem } from './guess-feed';
@@ -28,7 +30,16 @@ import type { Conn } from './studio-scene';
 
 const MAX_FEED = 120;
 
-export function DrawGuessGame({ userId, playerName }: { userId: string; playerName: string }) {
+/** userId — нэвтэрсэн хэрэглэгчийн id (зочинд ''); socket холбогдмогц серверийн "session:me"-ээр солигдоно */
+export function DrawGuessGame({ userId: accountId, playerName }: { userId: string; playerName: string }) {
+  /** Өрөөн дэх өөрийн id — зочинд серверийн өгсөн "guest:<id>" */
+  const [userId, setUserId] = useState(accountId);
+  const userIdRef = useRef(userId);
+  userIdRef.current = userId;
+  // Тоглолтын эрх (зочин 1 туршилт / гишүүн өдөрт 3 / VIP хязгааргүй) — тоглолтыг сервер бүртгэнэ
+  const play = useGamePlayAccess('DRAW_GUESS');
+  const playRef = useRef(play);
+  playRef.current = play;
   const socketRef = useRef<Socket | null>(null);
   const canvasRef = useRef<CanvasHandle>(null);
   /** Энэ ээлжийн бүх зураас — самбар дараа нь mount болоход replay хийнэ. */
@@ -111,8 +122,17 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
     socket.on('rooms:open', (list: OpenRoomSummary[]) => setOpenRooms(list));
     socket.on('turn:secret', (s: TurnSecret) => setSecret(s));
     socket.on('feed:event', (ev: FeedEvent) => {
-      if (ev.kind === 'guess' && ev.userId === userId) return; // өөрийн буруу таалтыг локал нэмсэн
-      pushFeed({ kind: ev.kind, name: ev.name, text: ev.text, mine: ev.userId === userId });
+      const self = userIdRef.current;
+      if (ev.kind === 'guess' && ev.userId === self) return; // өөрийн буруу таалтыг локал нэмсэн
+      pushFeed({ kind: ev.kind, name: ev.name, text: ev.text, mine: ev.userId === self });
+    });
+    bindPlaySocketEvents(socket, {
+      onSelf: setUserId,
+      onRemoved: () => {
+        setRoom(null);
+        setSecret(null);
+      },
+      play: () => playRef.current,
     });
     socket.on('draw:op', (op: DrawOp) => applyOp(op));
     socket.on('draw:undo', ({ id }: { id: string }) => undoOp(id));
@@ -128,7 +148,7 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [userId, applyOp, undoOp, clearOps, pushFeed]);
+  }, [applyOp, undoOp, clearOps, pushFeed]);
 
   // Шинэ ээлж → самбар цэвэрлэх, системийн мэдээ
   useEffect(() => {
@@ -177,7 +197,8 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
     try {
       const ack = await emitAck<T>(socket, event, payload);
       if (!ack.ok) {
-        toast.error(ack.message);
+        // Өдрийн лимит — эрхийг шинэчилнэ, GamePlayBlocker тайлбарлана
+        if (!handlePlayLimitAck(ack, playRef.current)) toast.error(ack.message);
         return null;
       }
       return ack.data;
@@ -187,12 +208,19 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
   }, []);
 
   // ---------- Үйлдлүүд ----------
-  const createRoom = useCallback(() => void call<RoomState>('room:create').then((r) => r && setRoom(r)), [call]);
+  // Өрөөнд орох / эхлүүлэхийн өмнө эрхийг шалгана (тоглолтыг сервер тоглоом эхлэхэд бүртгэнэ)
+  const createRoom = useCallback(async () => {
+    if (!(await canEnterMatch(playRef.current))) return;
+    const r = await call<RoomState>('room:create');
+    if (r) setRoom(r);
+  }, [call]);
   const joinRoom = useCallback(
-    (code: string) => {
+    async (code: string) => {
       const c = code.trim().toUpperCase();
       if (c.length < 4) return toast.error('Өрөөний кодоо оруулна уу');
-      void call<RoomState>('room:join', { code: c }).then((r) => r && setRoom(r));
+      if (!(await canEnterMatch(playRef.current))) return;
+      const r = await call<RoomState>('room:join', { code: c });
+      if (r) setRoom(r);
     },
     [call],
   );
@@ -204,7 +232,21 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
       }),
     [call],
   );
-  const startGame = useCallback(() => void call<RoomState>('room:start'), [call]);
+  const startGame = useCallback(async () => {
+    // Эзний эрх дууссан бол өрөөнөөс гарна — GamePlayBlocker гарна (сервер ч мөн адил шалгана)
+    const p = playRef.current;
+    if (!p.isGuest && !(await p.begin({ record: false }))) return leaveRoom();
+    await call<RoomState>('room:start');
+  }, [call, leaveRoom]);
+  useOnlineMatchGate({
+    game: 'DRAW_GUESS',
+    play,
+    roomCode: room?.code ?? null,
+    inMatch: inGame,
+    finished: room?.status === 'finished',
+    inLobby: room?.status === 'lobby',
+    leave: leaveRoom,
+  });
   const again = useCallback(() => void call<RoomState>('room:again'), [call]);
   const chooseWord = useCallback((index: number) => void call<RoomState>('turn:choose', { index }), [call]);
   const refreshRooms = useCallback(() => {
@@ -273,6 +315,7 @@ export function DrawGuessGame({ userId, playerName }: { userId: string; playerNa
 
   return (
     <DrawGuessStage
+      play={play}
       userId={userId}
       playerName={playerName}
       conn={conn}

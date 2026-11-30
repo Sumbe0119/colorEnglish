@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, ParseIntPipe, Post } from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { OptionalAuth } from '../auth/decorators/optional-auth.decorator';
 import { GrammarService } from './grammar.service';
 import { SubmitGrammarQuizDto } from './grammar.dto';
 import { parseGrammarLevel } from './grammar-curriculum';
@@ -9,8 +10,10 @@ import { parseGrammarLevel } from './grammar-curriculum';
 export class GrammarController {
   constructor(private grammarService: GrammarService) {}
 
+  /** Зочин (нэвтрээгүй) ч харна — шинэ, VIP-гүй хэрэглэгчийн явцыг авна */
   @Get(':level/progress')
-  getProgress(@CurrentUser('userId') userId: string, @Param('level') level: string) {
+  @OptionalAuth()
+  getProgress(@CurrentUser('userId') userId: string | undefined, @Param('level') level: string) {
     return this.grammarService.getProgress(userId, this.level(level));
   }
 

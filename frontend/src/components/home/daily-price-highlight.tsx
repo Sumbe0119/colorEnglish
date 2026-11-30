@@ -50,10 +50,12 @@ export function DailyPriceHighlight() {
     <div className="mb-12 rounded-2xl border border-ink-700 bg-ink-900/80 p-6 md:p-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist-500">Өдөрт ногдох нь</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist-400">Өдөрт ногдох нь</p>
           <p className="mt-2 flex flex-wrap items-baseline gap-2">
             {perDay === null ? (
-              <span className="inline-block h-10 w-32 animate-pulse rounded-lg bg-ink-700 md:h-12" aria-label="Үнэ ачаалж байна" />
+              <span role="status" className="inline-block h-10 w-32 animate-pulse rounded-lg bg-ink-700 md:h-12">
+                <span className="sr-only">Үнэ ачаалж байна</span>
+              </span>
             ) : (
               <span className="font-display text-4xl font-semibold tracking-tight text-brand md:text-5xl">{formatMnt(perDay)}</span>
             )}
@@ -61,7 +63,7 @@ export function DailyPriceHighlight() {
           </p>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-mist-300 md:text-right md:text-base">
-          Өөрийн боловосролд оруулсан өрөнгө оруулалт тань ирээдүйд 1000Х үржигдэн ирэх болно.
+          Өөрийн боловсролдоо оруулсан хөрөнгө оруулалт тань ирээдүйд 1000 дахин үржигдэн ирэх болно.
         </p>
       </div>
 
@@ -71,7 +73,7 @@ export function DailyPriceHighlight() {
         ))}
       </div>
 
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-500">
+      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-400">
         {MONTH_DAYS} хоног • {MONTH_DAYS} өдрийн хөтөлбөр
       </p>
     </div>

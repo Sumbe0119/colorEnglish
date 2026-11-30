@@ -7,5 +7,6 @@ import { TypeRushGame } from '@/components/type-rush/type-rush-game';
 
 export default function TypeRushPage() {
   const user = useAuthStore((s) => s.user);
-  return <TypeRushGame playerName={user?.firstName?.trim() || 'Та'} userId={user?.id ?? ''} />;
+  // Нэвтрэх / гарахад socket-ийг шинэ таних тэмдгээр (гишүүн ↔ зочин) дахин холбоно
+  return <TypeRushGame key={user?.id ?? 'guest'} playerName={user?.firstName?.trim() || 'Та'} userId={user?.id ?? ''} />;
 }

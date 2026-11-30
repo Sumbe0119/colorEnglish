@@ -1,20 +1,16 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
 import { AuthProvider } from '@/components/providers/auth-provider';
 import { GuestGate } from '@/components/providers/guest-gate';
+import { MotionProvider } from '@/components/providers/motion-provider';
+import { THEME_INIT_SCRIPT, ThemeProvider } from '@/components/providers/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-ibm-plex-mono',
-  weight: ['300', '400', '500', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
-
+// Бичвэр (Andika) ба гарчиг (Nunito) нь globals.css-ийн @font-face-аар self-host хийгдсэн.
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin', 'cyrillic'],
+  // Монгол Ө/Ү нь cyrillic-ext-д байдаг
+  subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
   variable: '--font-jetbrains',
   display: 'swap',
 });
@@ -31,11 +27,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="mn" className={`${ibmPlexMono.variable} ${jetbrainsMono.variable}`}>
+    // data-theme-ийг init script hydration-аас өмнө тавьдаг тул зөрүүг зөвшөөрнө
+    <html lang="mn" className={jetbrainsMono.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
-        <AuthProvider>
-          <GuestGate>{children}</GuestGate>
-        </AuthProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <AuthProvider>
+              <GuestGate>{children}</GuestGate>
+            </AuthProvider>
+          </MotionProvider>
+        </ThemeProvider>
         <Toaster />
       </body>
     </html>

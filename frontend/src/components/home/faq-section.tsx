@@ -29,8 +29,8 @@ export function FaqSection({
   return (
     <section id={id} className="border-t border-ink-700 bg-ink-900 px-6 py-24">
       <div className="mx-auto max-w-2xl">
-        <p className="mb-3 text-xs uppercase tracking-widest text-brand">{eyebrow}</p>
-        <h2 className="mb-12 font-display text-3xl font-semibold text-mist-50">{title}</h2>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">{eyebrow}</p>
+        <h2 className="mb-12 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">{title}</h2>
 
         <div className="space-y-3">
           {items.map((item, i) => {
@@ -42,7 +42,7 @@ export function FaqSection({
               <div
                 key={item.q}
                 className={cn(
-                  'rounded-xl border transition-colors duration-200',
+                  'rounded-2xl border-2 transition-colors duration-200',
                   isOpen ? 'border-brand/40 bg-ink-800' : 'border-ink-700 bg-ink-800/50 hover:border-ink-600 hover:bg-ink-800',
                 )}
               >
@@ -67,7 +67,7 @@ export function FaqSection({
                     <span
                       aria-hidden
                       className={cn(
-                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 motion-reduce:transition-none',
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,color,background-color,border-color] duration-300 motion-reduce:transition-none',
                         isOpen ? 'rotate-45 border-brand/50 bg-brand/15 text-brand' : 'border-ink-600 text-mist-400',
                       )}
                     >

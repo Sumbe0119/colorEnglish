@@ -1,11 +1,10 @@
 // frontend/src/lib/tug-of-war-socket.ts
 // "Олс татах" онлайн горимын Socket.IO client + backend-тэй ижил төрлүүд (backend/src/tug-of-war/tug-of-war.types.ts).
-import { io, Socket } from 'socket.io-client';
-import { getAccessToken } from '@/lib/api';
-import { socketBaseUrl } from '@/lib/type-rush-socket';
+import type { Socket } from 'socket.io-client';
+import { createGameSocket } from '@/lib/type-rush-socket';
 import type { Difficulty, Team, TugQuestion } from '@/lib/tug-of-war';
 
-export { emitAck, refreshAccessToken, type Ack } from '@/lib/type-rush-socket';
+export { emitAck, refreshAccessToken, type Ack, type PlayLimitEvent, type SessionMe } from '@/lib/type-rush-socket';
 
 export type RoomStatus = 'lobby' | 'countdown' | 'playing' | 'finished';
 export type FinishReason = 'line' | 'time' | 'forfeit';
@@ -63,13 +62,5 @@ export interface RoomStatePayload {
 }
 
 export function createTugOfWarSocket(): Socket {
-  return io(`${socketBaseUrl()}/tug-of-war`, {
-    path: '/api/socket.io',
-    auth: (cb) => cb({ token: getAccessToken() ?? '' }),
-    withCredentials: true,
-    transports: ['websocket', 'polling'],
-    reconnectionAttempts: 6,
-    reconnectionDelay: 800,
-    autoConnect: false,
-  });
+  return createGameSocket('/tug-of-war');
 }

@@ -3,7 +3,7 @@ import { LoginForm } from '@/components/auth/login-form';
 
 export default function LoginPage() {
   return (
-    <AuthLayout footerText="Нууц үг мартсан уу?" footerLinkText="Сэргээх" footerLinkHref="/forgot-password">
+    <AuthLayout footerText="Бүртгэл байхгүй юу?" footerLinkText="Бүртгүүлэх" footerLinkHref="/register">
       <LoginForm />
     </AuthLayout>
   );

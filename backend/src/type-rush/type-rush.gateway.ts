@@ -1,9 +1,10 @@
 // backend/src/type-rush/type-rush.gateway.ts
 // Socket.IO gateway: /type-rush namespace, path /api/socket.io.
-// Холболт бүр JWT access token (handshake.auth.token) + төхөөрөмжийн session шалгалт давна.
+// Холболт: JWT access token (handshake.auth.token) байвал token + төхөөрөмжийн session шалгалт давна (буруу бол татгалзана);
+// token-гүй бол зочин ("guest:<id>", "Зочин 1234") — тоглож болно, оноо нь бүртгэгдэхгүй (GameSocketIdentity).
+// Өдрийн лимит (VIP биш гишүүн — өдөрт 3): өрөө үүсгэх/нэгдэхэд шалгана, уралдаан эхлэхэд дахин шалгаж
+// эрхгүйг нь өрөөнөөс гаргаад ("play:limit"), үлдсэн гишүүн бүрт тоглолт бүртгэнэ (GamePlayGate).
 import { Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { JwtService } from '@nestjs/jwt';
 import {
   ConnectedSocket,
   MessageBody,
@@ -14,20 +15,21 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { GameKind, Role } from '@prisma/client';
-import { GamesService } from '../games/games.service';
+import { GameKind } from '@prisma/client';
+import { GamesService, type PlayAllowance } from '../games/games.service';
 import { Namespace, Socket } from 'socket.io';
-import { PrismaService } from '../prisma/prisma.service';
-import { SessionsService } from '../sessions/sessions.service';
-import { JwtPayload } from '../auth/strategies/jwt.strategy';
+import { GamePlayGate, PlayLimitError, type ExhaustedPlayer } from '../game-sockets/game-play-gate';
+import { GameSocketIdentity, isGuestId, type SessionMePayload, type SocketIdentity } from '../game-sockets/game-socket-identity';
 import { RoomError, TypeRushService } from './type-rush.service';
-import { RaceLevel, RoomState, SocketUser } from './type-rush.types';
+import { RaceLevel, RoomState } from './type-rush.types';
 
-type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string };
+type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string; allowance?: PlayAllowance };
 
 interface AuthedSocket extends Socket {
-  data: { user: SocketUser };
+  data: { user: SocketIdentity; guestToken?: string };
 }
+
+const GAME = GameKind.TYPE_RUSH;
 
 @WebSocketGateway({
   namespace: '/type-rush',
@@ -39,24 +41,26 @@ export class TypeRushGateway
 {
   private readonly logger = new Logger(TypeRushGateway.name);
   private sweepTimer: NodeJS.Timeout | null = null;
+  /** Эхлүүлж буй (эрх шалгаж, тоглолт бүртгэж буй) өрөөнүүд — давхар эхлүүлэх, энэ үед нэгдэхээс сэргийлнэ */
+  private readonly starting = new Set<string>();
 
   @WebSocketServer()
   server!: Namespace;
 
   constructor(
-    private readonly jwt: JwtService,
-    private readonly config: ConfigService,
-    private readonly sessions: SessionsService,
-    private readonly prisma: PrismaService,
+    private readonly identity: GameSocketIdentity,
+    private readonly gate: GamePlayGate,
     private readonly rooms: TypeRushService,
     private readonly games: GamesService,
   ) {}
 
   onModuleInit() {
     this.rooms.onRoomChanged = (room) => this.emitRoom(room);
-    // Онлайн уралдаан дуусгасан тоглогчийн WPM-ийг leaderboard-д бүртгэнэ
-    this.rooms.onPlayerFinished = (i) =>
-      this.games.recordQuietly(i.userId, GameKind.TYPE_RUSH, i.wpm, { mode: 'online', level: i.level, ms: i.ms, code: i.code, players: i.players });
+    // Онлайн уралдаан дуусгасан гишүүний WPM-ийг leaderboard-д бүртгэнэ (зочныг хэзээ ч биш)
+    this.rooms.onPlayerFinished = (i) => {
+      if (isGuestId(i.userId)) return;
+      this.games.recordQuietly(i.userId, GAME, i.wpm, { mode: 'online', level: i.level, ms: i.ms, code: i.code, players: i.players });
+    };
     this.sweepTimer = setInterval(() => {
       const removed = this.rooms.sweep();
       if (removed.length) this.emitOpenRooms();
@@ -68,11 +72,12 @@ export class TypeRushGateway
   }
 
   afterInit(server: Namespace) {
-    // Handshake дээр нэвтрэлт шалгана — амжилтгүй бол client талд connect_error ирнэ
+    // Handshake дээр нэвтрэлт шалгана — token буруу бол client талд connect_error ирнэ; token-гүй бол зочин
     server.use(async (socket, next) => {
       try {
-        const user = await this.authenticate(socket);
+        const { guestToken, ...user } = await this.identity.authenticate(socket);
         (socket as AuthedSocket).data.user = user;
+        (socket as AuthedSocket).data.guestToken = guestToken;
         next();
       } catch (err) {
         const message = err instanceof Error ? err.message : 'UNAUTHORIZED';
@@ -83,6 +88,8 @@ export class TypeRushGateway
 
   handleConnection(client: AuthedSocket) {
     const user = client.data.user;
+    const me: SessionMePayload = { userId: user.id, name: user.name, guest: user.guest, guestToken: client.data.guestToken };
+    client.emit('session:me', me);
     // Хуучин өрөөндөө дахин холбогдож байвал буцааж оруулна
     const room = this.rooms.getRoomByUser(user.id);
     if (room) {
@@ -119,6 +126,7 @@ export class TypeRushGateway
     @MessageBody() body: { level?: RaceLevel },
   ): Promise<Ack<RoomState>> {
     return this.guard(async () => {
+      await this.gate.assertCanEnter(client.data.user, GAME);
       await this.leaveCurrent(client);
       const room = this.rooms.createRoom(client.data.user, client.id, body?.level ?? 'A1');
       await client.join(room.code);
@@ -134,9 +142,15 @@ export class TypeRushGateway
     @MessageBody() body: { code?: string },
   ): Promise<Ack<RoomState>> {
     return this.guard(async () => {
+      const target = (body?.code ?? '').trim().toUpperCase();
       const current = this.rooms.getRoomByUser(client.data.user.id);
-      if (current && current.code !== (body?.code ?? '').trim().toUpperCase()) await this.leaveCurrent(client);
-      const room = this.rooms.joinRoom(client.data.user, client.id, body?.code ?? '');
+      // Өөрийн өрөөндөө дахин холбогдох нь шинэ тоглолт биш — лимит шалгахгүй
+      if (current?.code !== target) {
+        if (this.starting.has(target)) throw new RoomError('IN_PROGRESS', 'Энэ өрөөнд уралдаан эхэлж байна');
+        await this.gate.assertCanEnter(client.data.user, GAME);
+      }
+      if (current && current.code !== target) await this.leaveCurrent(client);
+      const room = this.rooms.joinRoom(client.data.user, client.id, target);
       await client.join(room.code);
       this.emitRoom(room);
       this.emitOpenRooms();
@@ -172,14 +186,40 @@ export class TypeRushGateway
     });
   }
 
+  /**
+   * Уралдаан эхлүүлэх: (1) өрөөний холбогдсон гишүүдийн өдрийн эрхийг дахин шалгана — эрхгүй болсон нь
+   * өрөөнөөс гарч "play:limit" авна (эзэн өөрөө эрхгүй бол эхлүүлэхгүй, эзэн дараагийн хүнд шилжинэ);
+   * (2) үлдсэн хүмүүстэй эхлүүлнэ; (3) гишүүн бүрт тоглолт бүртгэнэ (зочинд биш).
+   */
   @SubscribeMessage('room:start')
-  onStart(@ConnectedSocket() client: AuthedSocket, @MessageBody() body: { text: string }): Ack<RoomState> {
-    return this.guardSync(() => {
-      const room = this.rooms.start(client.data.user.id, String(body?.text ?? ''));
-      this.emitRoom(room);
-      this.emitOpenRooms();
-      return room;
-    });
+  async onStart(@ConnectedSocket() client: AuthedSocket, @MessageBody() body: { text: string }): Promise<Ack<RoomState>> {
+    const uid = client.data.user.id;
+    const current = this.rooms.getRoomByUser(uid);
+    if (!current) return this.toAckError(new RoomError('NO_ROOM', 'Та ямар ч өрөөнд байхгүй байна'));
+    if (current.hostUserId !== uid) return this.toAckError(new RoomError('NOT_HOST', 'Зөвхөн өрөөний эзэн үүнийг хийнэ'));
+    const code = current.code;
+    if (this.starting.has(code)) return this.toAckError(new RoomError('IN_PROGRESS', 'Уралдаан эхэлж байна'));
+    this.starting.add(code);
+    try {
+      return await this.guard(async () => {
+        const ids = current.players.filter((p) => p.connected).map((p) => p.userId);
+        const exhausted = await this.gate.findExhausted(ids, GAME);
+        await this.removeExhausted(code, exhausted);
+        const mine = exhausted.find((e) => e.userId === uid);
+        if (mine) throw mine.error;
+
+        const room = this.rooms.start(uid, String(body?.text ?? ''));
+        await this.gate.recordMatchStart(
+          room.players.filter((p) => p.connected).map((p) => p.userId),
+          GAME,
+        );
+        this.emitRoom(room);
+        this.emitOpenRooms();
+        return room;
+      });
+    } finally {
+      this.starting.delete(code);
+    }
   }
 
   @SubscribeMessage('room:again')
@@ -213,24 +253,19 @@ export class TypeRushGateway
 
   // ---------- Туслах ----------
 
-  private async authenticate(socket: Socket): Promise<SocketUser> {
-    const auth = socket.handshake.auth as { token?: string } | undefined;
-    const header = socket.handshake.headers.authorization;
-    const token = auth?.token ?? (header?.startsWith('Bearer ') ? header.slice(7) : undefined);
-    if (!token) throw new Error('UNAUTHORIZED');
-
-    const secret = this.config.get<string>('JWT_ACCESS_SECRET');
-    const payload = await this.jwt.verifyAsync<JwtPayload>(token, { secret });
-    if (!payload?.sub || !payload.sid) throw new Error('UNAUTHORIZED');
-    await this.sessions.assertActive(payload.sid, payload.sub, payload.role as Role);
-
-    const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { id: true, firstName: true, email: true, isActive: true },
-    });
-    if (!user || !user.isActive) throw new Error('UNAUTHORIZED');
-    const name = user.firstName?.trim() || user.email.split('@')[0];
-    return { id: user.id, name };
+  /** Өдрийн эрх нь дууссан тоглогчдыг өрөөнөөс гаргаж, тэдний socket-д "play:limit" илгээнэ */
+  private async removeExhausted(code: string, exhausted: ExhaustedPlayer[]) {
+    for (const { userId, error } of exhausted) {
+      const { room } = this.rooms.leaveRoom(userId);
+      for (const s of this.server.sockets.values()) {
+        if ((s as AuthedSocket).data?.user?.id !== userId) continue;
+        await s.leave(code);
+        s.emit('play:limit', { code: error.code, message: error.message, allowance: error.allowance, roomCode: code });
+      }
+      if (room) this.emitRoom(room);
+      else this.server.to(code).emit('room:closed', { code });
+    }
+    if (exhausted.length) this.emitOpenRooms();
   }
 
   private async leaveCurrent(client: AuthedSocket) {
@@ -270,6 +305,7 @@ export class TypeRushGateway
 
   private toAckError(err: unknown): Ack<never> {
     if (err instanceof RoomError) return { ok: false, code: err.code, message: err.message };
+    if (err instanceof PlayLimitError) return { ok: false, code: err.code, message: err.message, allowance: err.allowance };
     this.logger.error(err instanceof Error ? err.stack ?? err.message : String(err));
     return { ok: false, code: 'INTERNAL', message: 'Алдаа гарлаа, дахин оролдоно уу' };
   }

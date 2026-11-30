@@ -64,6 +64,8 @@ export interface AttemptResult {
   correct: boolean;
   score: number;
   game: SubmitScoreResult | null;
+  /** Зочны оролдлого — зөвхөн үнэлгээ, юу ч хадгалагдаагүй */
+  guest?: boolean;
 }
 
 export async function fetchClips() {

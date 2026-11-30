@@ -19,6 +19,7 @@ import { LoginReplaceDto } from './dto/login-replace.dto';
 import { SessionsService } from '../sessions/sessions.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { GoogleLoginDto } from './dto/google-login.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { VerifyEmailDto } from './dto/verify-email.dto';
@@ -93,6 +94,19 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async login(@Body() dto: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const { user, accessToken, refreshToken } = await this.authService.login(
+      dto,
+      clientMeta(req, dto.deviceId),
+    );
+    res.cookie(REFRESH_COOKIE, refreshToken, REFRESH_COOKIE_OPTS);
+    return { user, accessToken };
+  }
+
+  /** Google-ээр нэвтрэх / бүртгүүлэх (Google Identity Services-ийн ID token). */
+  @Public()
+  @Post('google')
+  @HttpCode(HttpStatus.OK)
+  async google(@Body() dto: GoogleLoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const { user, accessToken, refreshToken } = await this.authService.loginWithGoogle(
       dto,
       clientMeta(req, dto.deviceId),
     );

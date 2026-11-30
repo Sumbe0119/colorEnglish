@@ -5,6 +5,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useGamePlayAccess } from '@/components/games/play-access';
 import { Fireworks } from '@/components/sentence-builder/fireworks';
 import { TR_STYLES, type Mode } from './game-ui';
 import { SoloRace } from './solo-race';
@@ -14,6 +15,8 @@ export function TypeRushGame({ playerName, userId }: { playerName: string; userI
   const [mode, setMode] = useState<Mode>('solo');
   const [burst, setBurst] = useState(0);
   const celebrate = useCallback(() => setBurst((b) => b + 1), []);
+  // Тоглолтын эрх (зочин 1 туршилт / гишүүн өдөрт 3 / VIP хязгааргүй) — хоёр горимд нийтлэг
+  const play = useGamePlayAccess('TYPE_RUSH');
 
   return (
     <>
@@ -22,9 +25,9 @@ export function TypeRushGame({ playerName, userId }: { playerName: string; userI
       {/* Өндөр — дэлгэцийн өндрийн 70% (h-[70dvh]); доод хязгаар 480px, дээд хязгаар нь header + padding хассан viewport */}
       <div className="relative flex h-[70dvh] max-h-[calc(100dvh-6rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-ink-600/80 bg-ink-950 shadow-card md:max-h-[calc(100dvh-8.5rem)] lg:max-h-[calc(100dvh-5rem)]">
         {mode === 'solo' ? (
-          <SoloRace playerName={playerName} mode={mode} onMode={setMode} onFinale={celebrate} />
+          <SoloRace playerName={playerName} mode={mode} onMode={setMode} onFinale={celebrate} play={play} />
         ) : (
-          <OnlineRace playerName={playerName} userId={userId} mode={mode} onMode={setMode} onFinale={celebrate} />
+          <OnlineRace playerName={playerName} userId={userId} mode={mode} onMode={setMode} onFinale={celebrate} play={play} />
         )}
       </div>
     </>

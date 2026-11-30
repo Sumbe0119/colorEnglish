@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -38,8 +38,8 @@ export function AdminMobileNav({ role }: { role: string }) {
   return (
     <>
       <header className="flex shrink-0 items-center gap-3 border-b border-ink-600/80 bg-ink-900/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        <Link href="/admin" className="relative h-7 w-[110px] shrink-0">
-          <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" />
+        <Link href="/admin" className="inline-flex shrink-0" aria-label="Color English admin">
+          <BrandLogo size="sm" />
         </Link>
         <div className="min-w-0 flex-1 border-l border-ink-600/80 pl-3">
           <p className="text-[10px] font-medium uppercase tracking-wider text-mist-500">Admin</p>

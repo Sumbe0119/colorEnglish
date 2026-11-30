@@ -1,13 +1,13 @@
 // backend/src/draw-guess/draw-guess.module.ts
 import { Module } from '@nestjs/common';
-import { JwtModule } from '@nestjs/jwt';
+import { GameSocketsModule } from '../game-sockets/game-sockets.module';
 import { GamesModule } from '../games/games.module';
 import { DrawGuessGateway } from './draw-guess.gateway';
 import { DrawGuessService } from './draw-guess.service';
 
 @Module({
-  // Secret-ийг verifyAsync дээр ConfigService-ээс шууд өгнө; GamesModule — оноо бүртгэх
-  imports: [JwtModule.register({}), GamesModule],
+  // GameSocketsModule — зочин/гишүүний socket таних тэмдэг + өдрийн лимит; GamesModule — оноо бүртгэх
+  imports: [GameSocketsModule, GamesModule],
   providers: [DrawGuessService, DrawGuessGateway],
 })
 export class DrawGuessModule {}

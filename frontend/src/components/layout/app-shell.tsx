@@ -2,16 +2,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, BookOpen, Car, ChevronDown, Gamepad2, Headphones, Library, LogOut, Menu, Palette, Puzzle, Settings, Swords, Trophy, UserRound, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Car, ChevronDown, Gamepad2, GraduationCap, Headphones, Library, LogOut, Menu, Palette, Puzzle, Settings, Swords, Trophy, UserRound, X } from "lucide-react";
 import { useAuthStore } from "@/store/auth-store";
 import { logout } from "@/lib/services";
 import { clearOnboardingDraft } from "@/lib/onboarding-draft";
 import { SubscriptionStatusBar } from "@/components/layout/subscription-status-bar";
 import { LearningStyleReminder } from "@/components/layout/learning-style-reminder";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { GuestShellCta } from "@/components/layout/guest-shell-cta";
+import { VipUpsellCard } from "@/components/billing/vip-upsell-card";
+import { ThemeToggle } from "@/components/home/theme-toggle";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -55,6 +58,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isRuleB2 = pathname.startsWith("/rule/b2");
   const isRuleC1 = pathname.startsWith("/rule/c1");
   const isRule = pathname.startsWith("/rule") && !isRuleA2 && !isRuleB1 && !isRuleB2 && !isRuleC1;
+  // "Grammar" дэд цэс — дүрмийн хуудсан дээр байвал автоматаар нээлттэй
+  const isGrammar = pathname.startsWith("/rule");
+  const [grammarOpen, setGrammarOpen] = useState(isGrammar);
+  useEffect(() => {
+    if (isGrammar) setGrammarOpen(true);
+  }, [isGrammar]);
+  const grammarLinks = [
+    { href: "/rule", code: "A1", label: "Анхан шат", active: isRule },
+    { href: "/rule/a2", code: "A2", label: "Дунд анхан", active: isRuleA2 },
+    { href: "/rule/b1", code: "B1", label: "Дунд шат", active: isRuleB1 },
+    { href: "/rule/b2", code: "B2", label: "Ахисан дунд", active: isRuleB2 },
+    { href: "/rule/c1", code: "C1", label: "Ахисан шат", active: isRuleC1 },
+  ];
   const isAdmin = pathname.startsWith("/admin");
   const isImmersiveReader = /\/reading\/[^/]+\/read\//.test(pathname);
   const isStoryOverview = /^\/reading\/[^/]+$/.test(pathname);
@@ -64,8 +80,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Sidebar — viewport өндөртэй, контент scroll-оос тусдаа */}
       <aside className="ce-scroll hidden h-full w-[255px] shrink-0 flex-col overflow-y-auto border-r border-ink-600/80 bg-ink-900/90 backdrop-blur-sm lg:flex">
         <div className="shrink-0 border-b border-ink-600/80 p-5">
-          <Link href="/dashboard" className="relative block h-8 w-[150px]">
-            <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" priority />
+          <Link href="/dashboard" className="inline-flex" aria-label="Color English">
+            <BrandLogo size="sm" priority />
           </Link>
           <p className="mt-3 text-xs text-mist-400">Reading — унших дадлага</p>
         </div>
@@ -158,60 +174,45 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
           )}
-          <Link
-            href="/rule"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isRule ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+          <button
+            type="button"
+            onClick={() => setGrammarOpen((o) => !o)}
+            aria-expanded={grammarOpen}
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+              isGrammar && !grammarOpen ? "bg-brand/20 text-brand shadow-glow" : isGrammar ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
             }`}
           >
-            <BookOpen className="h-4 w-4" />
-            A1 түвшний дүрэм
-          </Link>
-          <Link
-            href="/rule/a2"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isRuleA2 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            A2 түвшний дүрэм
-          </Link>
-          <Link
-            href="/rule/b1"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isRuleB1 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            B1 түвшний дүрэм
-          </Link>
-          <Link
-            href="/rule/b2"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isRuleB2 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            B2 түвшний дүрэм
-          </Link>
-          <Link
-            href="/rule/c1"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isRuleC1 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            C1 түвшний дүрэм
-          </Link>
-          <Link
-            href="/profile"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <UserRound className="h-4 w-4" />
-            Профайл
-          </Link>
+            <GraduationCap className="h-4 w-4" />
+            Grammar
+            <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${grammarOpen ? "rotate-180" : ""}`} />
+          </button>
+          {grammarOpen && (
+            <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
+              {grammarLinks.map((g) => (
+                <Link
+                  key={g.href}
+                  href={g.href}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
+                    g.active ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+                  }`}
+                >
+                  <span className="w-6 font-mono text-xs font-semibold">{g.code}</span>
+                  {g.label}
+                </Link>
+              ))}
+            </div>
+          )}
+          {user && (
+            <Link
+              href="/profile"
+              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+              }`}
+            >
+              <UserRound className="h-4 w-4" />
+              Профайл
+            </Link>
+          )}
           {(user?.role === "ADMIN" || user?.role === "EDITOR") && (
             <Link
               href="/admin"
@@ -226,18 +227,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="mt-auto shrink-0 border-t border-ink-600/80 p-4">
-          {user && (
-            <Link href="/profile" className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
-              <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
-              <p className="truncate text-xs text-mist-400">{user.email}</p>
-            </Link>
+          {/* Өнгөний горим — цайвар / бараан / системийн */}
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-mist-400">Өнгө</span>
+            <ThemeToggle />
+          </div>
+          {user ? (
+            <>
+              <VipUpsellCard />
+              <Link href="/profile" className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
+                <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
+                <p className="truncate text-xs text-mist-400">{user.email}</p>
+              </Link>
+              <button
+                onClick={() => setLogoutOpen(true)}
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
+              >
+                <LogOut className="h-4 w-4" /> Гарах
+              </button>
+            </>
+          ) : (
+            <GuestShellCta next={pathname} />
           )}
-          <button
-            onClick={() => setLogoutOpen(true)}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
-          >
-            <LogOut className="h-4 w-4" /> Гарах
-          </button>
         </div>
       </aside>
 
@@ -252,9 +263,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <span className="truncate">Бүх өгүүллэг</span>
                 </Link>
               ) : (
-                <div className="relative h-7 w-[130px]">
-                  <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" />
-                </div>
+                <BrandLogo size="sm" />
               )}
               <button
                 type="button"
@@ -276,8 +285,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             )}
 
-            <SubscriptionStatusBar />
-            <LearningStyleReminder />
+            {/* Хоёулаа нэвтрэлт шаарддаг API дууддаг — зочинд харуулахгүй */}
+            {user && <SubscriptionStatusBar />}
+            {user && <LearningStyleReminder />}
           </div>
         )}
 
@@ -297,9 +307,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <div className="flex h-full w-[80%] max-w-[300px] flex-col bg-ink-900 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex shrink-0 items-center justify-between border-b border-ink-600/80 p-4">
-              <div className="relative h-7 w-[130px]">
-                <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" />
-              </div>
+              <BrandLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -409,71 +417,48 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               )}
 
-              <Link
-                href="/rule"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isRule ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+              <button
+                type="button"
+                onClick={() => setGrammarOpen((o) => !o)}
+                aria-expanded={grammarOpen}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                  isGrammar && !grammarOpen ? "bg-brand/20 text-brand shadow-glow" : isGrammar ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
                 }`}
               >
-                <BookOpen className="h-4 w-4" />
-                A1 түвшний дүрэм
-              </Link>
+                <GraduationCap className="h-4 w-4" />
+                Grammar
+                <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${grammarOpen ? "rotate-180" : ""}`} />
+              </button>
+              {grammarOpen && (
+                <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
+                  {grammarLinks.map((g) => (
+                    <Link
+                      key={g.href}
+                      href={g.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
+                        g.active ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+                      }`}
+                    >
+                      <span className="w-6 font-mono text-xs font-semibold">{g.code}</span>
+                      {g.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-              <Link
-                href="/rule/a2"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isRuleA2 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                A2 түвшний дүрэм
-              </Link>
-
-              <Link
-                href="/rule/b1"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isRuleB1 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                B1 түвшний дүрэм
-              </Link>
-
-              <Link
-                href="/rule/b2"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isRuleB2 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                B2 түвшний дүрэм
-              </Link>
-
-              <Link
-                href="/rule/c1"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isRuleC1 ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                C1 түвшний дүрэм
-              </Link>
-
-              <Link
-                href="/profile"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <UserRound className="h-4 w-4" />
-                Профайл
-              </Link>
+              {user && (
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                    isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+                  }`}
+                >
+                  <UserRound className="h-4 w-4" />
+                  Профайл
+                </Link>
+              )}
               {(user?.role === "ADMIN" || user?.role === "EDITOR") && (
                 <Link
                   href="/admin"
@@ -489,21 +474,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
 
             <div className="mt-auto shrink-0 border-t border-ink-600/80 p-4">
-              {user && (
-                <Link href="/profile" onClick={() => setMobileMenuOpen(false)} className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
-                  <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
-                  <p className="truncate text-xs text-mist-400">{user.email}</p>
-                </Link>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-mist-400">Өнгө</span>
+                <ThemeToggle />
+              </div>
+              {user ? (
+                <>
+                  <VipUpsellCard onNavigate={() => setMobileMenuOpen(false)} />
+                  <Link href="/profile" onClick={() => setMobileMenuOpen(false)} className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
+                    <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
+                    <p className="truncate text-xs text-mist-400">{user.email}</p>
+                  </Link>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setLogoutOpen(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
+                  >
+                    <LogOut className="h-4 w-4" /> Гарах
+                  </button>
+                </>
+              ) : (
+                <GuestShellCta next={pathname} onNavigate={() => setMobileMenuOpen(false)} />
               )}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setLogoutOpen(true);
-                }}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
-              >
-                <LogOut className="h-4 w-4" /> Гарах
-              </button>
             </div>
           </div>
         </div>

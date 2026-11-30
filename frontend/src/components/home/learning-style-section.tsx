@@ -64,8 +64,8 @@ export function LearningStyleSection() {
   return (
     <section id="learning-style" className="border-t border-ink-700 px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs uppercase tracking-widest text-brand">Суралцах арга барил</p>
-        <h2 className="mb-4 font-display text-3xl font-semibold text-mist-50">Та ямар аргаар хамгийн сайн сурдаг вэ?</h2>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Суралцах арга барил</p>
+        <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">Та ямар аргаар хамгийн сайн сурдаг вэ?</h2>
         <p className="mb-12 max-w-2xl text-mist-300">
           Хүн бүр өөр өөрөөр суралцдаг. Харах, сонсох, унших-бичих, үйлдлээр туршиж үзэх гэсэн 4 арга барилаас аль нь танд илүү хөгжсөнийг
           мэдвэл хичээлээ хамаагүй үр дүнтэй зохион байгуулна.
@@ -73,17 +73,16 @@ export function LearningStyleSection() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Жишээ график */}
-          <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6">
-            <p className="mb-1 text-xs uppercase tracking-widest text-mist-500">Жишээ үр дүн</p>
+          <div className="card-chunky p-6">
+            <p className="mb-1 text-xs uppercase tracking-widest text-mist-400">Жишээ үр дүн</p>
             <h3 className="mb-4 font-display text-lg font-semibold text-mist-50">Тодорхойлсны дараа ийм график гарна</h3>
 
-            <div role="tablist" aria-label="Жишээ арга барил" className="mb-4 flex flex-wrap gap-2">
+            <div role="group" aria-label="Жишээ арга барил" className="mb-4 flex flex-wrap gap-2">
               {LEARNING_STYLES.map((s) => (
                 <button
                   key={s}
                   type="button"
-                  role="tab"
-                  aria-selected={sample === s}
+                  aria-pressed={sample === s}
                   onClick={() => setSample(s)}
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
@@ -134,7 +133,7 @@ export function LearningStyleSection() {
           </div>
 
           {/* Суралцах арга барил тодорхойлох */}
-          <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6">
+          <div className="card-chunky p-6">
             <AnimatePresence mode="wait">
               {view === "intro" && (
                 <motion.div key="intro" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
@@ -165,7 +164,7 @@ export function LearningStyleSection() {
                     <button
                       type="button"
                       onClick={() => setView("survey")}
-                      className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-hover"
+                      className="btn-chunky mt-8 w-full"
                     >
                       Суралцах арга барил тодорхойлох <ArrowRight className="h-4 w-4" />
                     </button>
@@ -173,7 +172,7 @@ export function LearningStyleSection() {
                     <>
                       <Link
                         href="/onboarding"
-                        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-hover"
+                        className="btn-chunky mt-8 w-full"
                       >
                         Суралцах арга барил тодорхойлох <ArrowRight className="h-4 w-4" />
                       </Link>
@@ -199,7 +198,7 @@ export function LearningStyleSection() {
                   <LearningStyleResult scores={result.scores} dominant={result.dominant} compact />
 
                   {user && (
-                    <p className={cn("mt-5 flex items-center gap-2 text-sm", saveState === "error" ? "text-red-400" : "text-mist-300")}>
+                    <p className={cn("mt-5 flex items-center gap-2 text-sm", saveState === "error" ? "text-danger" : "text-mist-300")}>
                       {saveState === "saved" && <CheckCircle2 className="h-4 w-4 text-success" />}
                       {saveState === "saving" && "Профайлд хадгалж байна…"}
                       {saveState === "saved" && "Үр дүн таны профайлд хадгалагдлаа"}

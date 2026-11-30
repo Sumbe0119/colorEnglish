@@ -1,11 +1,10 @@
 // frontend/src/lib/draw-guess-socket.ts
 // Зураг таах тоглоомын Socket.IO client + backend-тэй ижил төрлүүд (backend/src/draw-guess/draw-guess.types.ts).
-import { io, Socket } from 'socket.io-client';
-import { getAccessToken } from '@/lib/api';
-import { socketBaseUrl } from '@/lib/type-rush-socket';
+import type { Socket } from 'socket.io-client';
+import { createGameSocket } from '@/lib/type-rush-socket';
 
 export { emitAck, refreshAccessToken } from '@/lib/type-rush-socket';
-export type { Ack } from '@/lib/type-rush-socket';
+export type { Ack, PlayLimitEvent, SessionMe } from '@/lib/type-rush-socket';
 
 export type RoomStatus = 'lobby' | 'choosing' | 'drawing' | 'reveal' | 'finished';
 export type DrawTool = 'pen' | 'eraser' | 'fill';
@@ -92,13 +91,5 @@ export interface RoomStatePayload {
 }
 
 export function createDrawGuessSocket(): Socket {
-  return io(`${socketBaseUrl()}/draw-guess`, {
-    path: '/api/socket.io',
-    auth: (cb) => cb({ token: getAccessToken() ?? '' }),
-    withCredentials: true,
-    transports: ['websocket', 'polling'],
-    reconnectionAttempts: 6,
-    reconnectionDelay: 800,
-    autoConnect: false,
-  });
+  return createGameSocket('/draw-guess');
 }

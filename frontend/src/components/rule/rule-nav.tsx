@@ -13,12 +13,15 @@ export function RuleNav({
   progress,
   onSelect,
   className,
+  guest = false,
 }: {
   rules: GrammarRule[];
   activeId: number;
   progress: GrammarProgress;
   onSelect: (ruleId: number) => void;
   className?: string;
+  /** Зочин — бүх хичээл түгжээтэй харагдана (нэр, сэдэв л харагдана) */
+  guest?: boolean;
 }) {
   return (
     <nav
@@ -31,16 +34,21 @@ export function RuleNav({
       {rules.map((rule, i) => {
         const p = progress[rule.id];
         const active = rule.id === activeId;
-        const passed = Boolean(p?.passed);
-        const locked = !p?.canOpen;
-        const LockIcon = p?.requiresVip ? Crown : Lock;
+        const passed = !guest && Boolean(p?.passed);
+        const locked = guest || !p?.canOpen;
+        const LockIcon = !guest && p?.requiresVip ? Crown : Lock;
+        const lockTitle = guest
+          ? 'Бүртгүүлсний дараа нээгдэнэ'
+          : p?.requiresVip
+            ? 'VIP эрхээр нээгдэнэ'
+            : 'Өмнөх хичээлдээ тэнцсэний дараа нээгдэнэ';
         return (
           <button
             key={rule.id}
             type="button"
             onClick={() => onSelect(rule.id)}
             aria-current={active ? 'true' : undefined}
-            title={locked ? (p?.requiresVip ? 'VIP эрхээр нээгдэнэ' : 'Өмнөх хичээлдээ тэнцсэний дараа нээгдэнэ') : undefined}
+            title={locked ? lockTitle : undefined}
             className={cn(
               'flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors lg:shrink',
               active

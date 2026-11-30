@@ -7,9 +7,13 @@
 // Нэг тоглолт = нэг level: 10 тавцан бүгд тухайн level-ийн өгүүлбэр (level 1 — дандаа богино, хялбар).
 // Level давбал дараагийн level нээгдэж үгийн тоо нэмэгдэнэ; цаг нь үгийн тоогоор уртасна (үг бүрт +3с).
 // Цаг дуусвал тавцан хагарч робот унана → GAME OVER. 10 тавцан давбал туг → ЯЛАЛТ.
+// Тоглолтын эрх: нэг тоглолт = нэг level-ийн сесс (ТОГЛОХ / Дахин тоглох / Level N рүү дарах бүрт begin()),
+// дуусахад нэг оноо илгээгдэнэ. Зочин нэг удаа туршина — серверийн API (эзэмшил, оноо) дуудахгүй, зөвхөн локал state.
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Check,
   Flame,
@@ -23,6 +27,7 @@ import {
   Skull,
   Timer,
   Trophy,
+  UserPlus,
   Volume2,
   VolumeX,
   X,
@@ -54,8 +59,17 @@ import {
   type SentencePuzzle,
 } from '@/lib/sentence-builder';
 import { isMuted, setMuted, sfx, unlockAudio } from '@/lib/sentence-builder-sfx';
-import { addSentenceMastery, fetchSentenceMastery, resetSentenceMastery, submitGameScore, type SubmitScoreResult } from '@/lib/games-services';
+import {
+  addSentenceMastery,
+  fetchSentenceMastery,
+  NO_ACTIVE_PLAY,
+  resetSentenceMastery,
+  submitGameScore,
+  type SubmitScoreResult,
+} from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { GamePlayBlocker, PlaysLeftBadge, useGamePlayAccess } from '@/components/games/play-access';
+import { useIsGuest } from '@/components/layout/guest-access';
 import { Fireworks } from './fireworks';
 import { GameScene, type SceneStatus } from './game-scene';
 
@@ -183,6 +197,14 @@ function GameButton({
 }
 
 function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; onFinale: () => void }) {
+  /** Layout (GuestFriendlyLayout) auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
+  const isGuest = useIsGuest();
+  const { access, blocked, begin, refresh } = useGamePlayAccess('SENTENCE_BUILDER');
+  /** begin() хүлээж байх үед давхар дарахаас сэргийлнэ */
+  const [starting, setStarting] = useState(false);
+  const startingRef = useRef(false);
+  /** Оноо серверт бүртгэгдээгүй шалтгаан (NO_ACTIVE_PLAY) */
+  const [scoreNote, setScoreNote] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   const [puzzles, setPuzzles] = useState<SentencePuzzle[]>([]);
   /** Тоглож буй / сонгосон level (1..10) — тоглолтын бүх тавцан энэ level-ээс */
@@ -244,6 +266,12 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
 
   useEffect(() => {
     setBest(loadBest());
+    if (isGuest) {
+      // Зочин: level 1-ээс, эзэмшил зөвхөн энэ тоглолтын санах ойд (серверт / localStorage-д бичихгүй)
+      masteredRef.current = new Set();
+      setMasteredCount(0);
+      return;
+    }
     const un = loadUnlockedLevel();
     setUnlocked(un);
     setLevel(un);
@@ -269,7 +297,7 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isGuest]);
 
   /** Асуудалгүй зөв хариулсан өгүүлбэрийг эзэмшсэнд тооцно (локал + сервер). */
   const markMastered = useCallback((pz: SentencePuzzle) => {
@@ -278,18 +306,20 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
     const next = new Set(masteredRef.current);
     next.add(key);
     masteredRef.current = next;
-    saveMasteredLocal(next);
     setMasteredCount(next.size);
+    if (isGuest) return;
+    saveMasteredLocal(next);
     void addSentenceMastery([{ key, level: pz.level ?? 0 }]).catch(() => undefined);
-  }, []);
+  }, [isGuest]);
 
   /** Эзэмшсэн өгүүлбэрүүдийг цэвэрлэж бүх өгүүлбэрийг дахин харуулна. */
   const resetMastered = useCallback(async () => {
     masteredRef.current = new Set();
-    saveMasteredLocal(masteredRef.current);
     setMasteredCount(0);
+    if (isGuest) return;
+    saveMasteredLocal(masteredRef.current);
     await resetSentenceMastery().catch(() => undefined);
-  }, []);
+  }, [isGuest]);
 
   const clearAutoNext = () => {
     if (autoNextRef.current != null) {
@@ -343,8 +373,30 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
   );
 
   const startGame = useCallback(
-    (lv: number) => {
+    async (lv: number) => {
+      if (startingRef.current) return;
       unlockAudio();
+      // Нэг тоглолт = нэг level-ийн сесс. Эрхгүй бол эхлэх дэлгэц рүү буцаж GamePlayBlocker харагдана.
+      startingRef.current = true;
+      setStarting(true);
+      let ok = false;
+      try {
+        ok = await begin();
+      } finally {
+        startingRef.current = false;
+        setStarting(false);
+      }
+      if (!ok) {
+        clearAutoNext();
+        clearAutoCheck();
+        setChosenBoth([]);
+        setPhase('idle');
+        setWords(PREVIEW_WORDS);
+        setIdx(0);
+        setLog([]);
+        setRoundState('typing');
+        return;
+      }
       const list = pickRoundPuzzles(lv, ROUNDS_PER_GAME, masteredRef.current);
       setLevel(lv);
       setPuzzles(list);
@@ -355,11 +407,12 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
       setLog([]);
       setIsNewBest(false);
       setServerResult(null);
+      setScoreNote(null);
       setOverlayReady(true);
       setPhase('playing');
       beginRound(list, 0);
     },
-    [beginRound],
+    [begin, beginRound, setChosenBoth],
   );
 
   const finishGame = useCallback(
@@ -368,24 +421,32 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
       const correct = finalLog.filter((r) => r.state === 'correct').length;
       setIsNewBest(saveBestIfBetter({ score: finalScore, correct }));
       setBest(loadBest());
-      // Leaderboard: оноог серверт бүртгэнэ (амжилтгүй бол чимээгүй — тоглоом үргэлжилнэ)
-      submitGameScore('SENTENCE_BUILDER', finalScore, {
-        correct,
-        won,
-        clean: finalLog.filter((r) => r.clean).length,
-        maxLevel: won ? level : level - 1,
-      })
-        .then((res) => {
-          setServerResult(res);
-          setLbRefresh((k) => k + 1);
+      // Leaderboard: оноог серверт бүртгэнэ (амжилтгүй бол чимээгүй — тоглоом үргэлжилнэ). Зочны оноо хадгалагдахгүй.
+      if (!isGuest) {
+        submitGameScore('SENTENCE_BUILDER', finalScore, {
+          correct,
+          won,
+          clean: finalLog.filter((r) => r.clean).length,
+          maxLevel: won ? level : level - 1,
         })
-        .catch(() => undefined);
+          .then((res) => {
+            setServerResult(res);
+            setLbRefresh((k) => k + 1);
+          })
+          .catch((err: unknown) => {
+            const res = (err as { response?: { status?: number; data?: { code?: string } } })?.response;
+            if (res?.status === 403 && res.data?.code === NO_ACTIVE_PLAY) {
+              setScoreNote('Энэ тоглолтын оноо бүртгэгдсэнгүй — тоглолтын эрх олдсонгүй. Дахин тоглож эхлүүлнэ үү.');
+              void refresh();
+            }
+          });
+      }
       if (won) {
-        // Level давлаа → дараагийн level нээгдэнэ
+        // Level давлаа → дараагийн level нээгдэнэ (зочинд зөвхөн энэ хуудсанд)
         const nextUnlocked = Math.min(LEVEL_COUNT, Math.max(unlocked, level + 1));
         if (nextUnlocked !== unlocked) {
           setUnlocked(nextUnlocked);
-          saveUnlockedLevel(nextUnlocked);
+          if (!isGuest) saveUnlockedLevel(nextUnlocked);
         }
         setPhase('won');
         setOverlayReady(false);
@@ -397,7 +458,7 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
         sfx.gameOver();
       }
     },
-    [level, onFinale, unlocked],
+    [isGuest, level, onFinale, refresh, unlocked],
   );
 
   // Game over / ялалтын давхарга анимацийн дараа гарна
@@ -647,10 +708,22 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
           onWordTap={onWordTap}
         />
 
+        {/* ── Тоглолтын эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+        {phase === 'idle' && blocked && (
+          <div className="ce-scroll absolute inset-0 flex overflow-y-auto bg-ink-950/70 backdrop-blur-[2px]">
+            <div className="m-auto w-full">
+              <GamePlayBlocker game="SENTENCE_BUILDER" access={access} />
+            </div>
+          </div>
+        )}
+
         {/* ── Эхлэх дэлгэц ── */}
-        {phase === 'idle' && (
+        {phase === 'idle' && !blocked && (
           <Overlay wide>
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
+            <div className="flex justify-center">
+              <PlaysLeftBadge access={access} />
+            </div>
+            <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
             <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ӨГҮҮЛБЭР БҮТЭЭХ</h1>
             <p className="mt-3 text-center text-sm text-mist-300">
               Бэлэн үү, <span className="font-semibold text-mist-50">{playerName}</span>? Level {level} — {levelInfo(level).title}. Роботоо {ROUNDS_PER_GAME} тавцан давуул.
@@ -665,12 +738,15 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <GameButton onClick={() => startGame(level)} autoFocus className="px-8 py-3 text-base">
+              <GameButton onClick={() => void startGame(level)} disabled={starting} autoFocus className="px-8 py-3 text-base">
                 <Play className="h-5 w-5" /> ТОГЛОХ · LEVEL {level}
               </GameButton>
               <MuteButton />
             </div>
-            {best && (
+            {isGuest && (
+              <p className="mt-3 text-center text-xs text-mist-400">Зочноор нэг удаа туршиж тоглоно — оноо, эзэмшил хадгалагдахгүй.</p>
+            )}
+            {best && !isGuest && (
               <p className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-xs text-modifier">
                 <Trophy className="h-3.5 w-3.5" />
                 Шилдэг: {best.score} оноо · {best.correct}/{ROUNDS_PER_GAME} тавцан
@@ -714,7 +790,7 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
                   );
                 })}
               </div>
-              {masteredCount > 0 && (
+              {masteredCount > 0 && !isGuest && (
                 <button type="button" onClick={() => void resetMastered()} className="mt-1.5 text-[10px] text-mist-500 underline-offset-2 hover:text-danger hover:underline">
                   Эзэмшсэнийг цэвэрлэж бүх өгүүлбэрийг дахин харуулах
                 </button>
@@ -753,6 +829,8 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
                 {serverResult.plays} тоглолт
               </p>
             )}
+            {scoreNote && <p className="mt-2 text-center text-xs text-warning">{scoreNote}</p>}
+            {isGuest && <GuestSignupPrompt />}
 
             {failed && (
               <div className="mt-4 rounded-xl border border-danger/40 bg-danger/10 px-3 py-2.5 text-sm">
@@ -767,14 +845,16 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
               </div>
             )}
 
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <GameButton onClick={() => startGame(level)} autoFocus>
-                <RotateCcw className="h-4 w-4" /> Дахин тоглох
-              </GameButton>
-              <GameButton onClick={quit} tone="ghost">
-                Эхлэл рүү
-              </GameButton>
-            </div>
+            {!isGuest && (
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <GameButton onClick={() => void startGame(level)} disabled={starting} autoFocus>
+                  <RotateCcw className="h-4 w-4" /> Дахин тоглох
+                </GameButton>
+                <GameButton onClick={quit} tone="ghost">
+                  Эхлэл рүү
+                </GameButton>
+              </div>
+            )}
             <LeaderboardPanel scope="SENTENCE_BUILDER" limit={5} compact refreshKey={lbRefresh} className="mt-4" />
           </Overlay>
         )}
@@ -807,6 +887,8 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
                 {serverResult.plays} тоглолт
               </p>
             )}
+            {scoreNote && <p className="mt-2 text-center text-xs text-warning">{scoreNote}</p>}
+            {isGuest && <GuestSignupPrompt />}
 
             <div className="ce-scroll mt-4 max-h-44 overflow-y-auto rounded-xl border border-ink-600/80">
               <table className="w-full text-xs">
@@ -833,25 +915,27 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
               </table>
             </div>
 
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {level < LEVEL_COUNT ? (
-                <>
-                  <GameButton onClick={() => startGame(level + 1)} autoFocus>
-                    <Play className="h-4 w-4" /> Level {level + 1} рүү
-                  </GameButton>
-                  <GameButton onClick={() => startGame(level)} tone="ghost">
+            {!isGuest && (
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {level < LEVEL_COUNT ? (
+                  <>
+                    <GameButton onClick={() => void startGame(level + 1)} disabled={starting} autoFocus>
+                      <Play className="h-4 w-4" /> Level {level + 1} рүү
+                    </GameButton>
+                    <GameButton onClick={() => void startGame(level)} disabled={starting} tone="ghost">
+                      <RotateCcw className="h-4 w-4" /> Дахин тоглох
+                    </GameButton>
+                  </>
+                ) : (
+                  <GameButton onClick={() => void startGame(level)} disabled={starting} autoFocus>
                     <RotateCcw className="h-4 w-4" /> Дахин тоглох
                   </GameButton>
-                </>
-              ) : (
-                <GameButton onClick={() => startGame(level)} autoFocus>
-                  <RotateCcw className="h-4 w-4" /> Дахин тоглох
+                )}
+                <GameButton onClick={quit} tone="ghost">
+                  Эхлэл рүү
                 </GameButton>
-              )}
-              <GameButton onClick={quit} tone="ghost">
-                Эхлэл рүү
-              </GameButton>
-            </div>
+              </div>
+            )}
             <LeaderboardPanel scope="SENTENCE_BUILDER" limit={5} compact refreshKey={lbRefresh} className="mt-4" />
           </Overlay>
         )}
@@ -1001,6 +1085,36 @@ function Overlay({ children, tone = 'brand', wide = false }: { children: React.R
     // m-auto: контент өндөр болоход дээд хэсэг нь тасрахгүй (flex items-center-ийн оронд margin-аар голлуулна)
     <div className="ce-scroll absolute inset-0 flex overflow-y-auto bg-ink-950/45 p-3 backdrop-blur-[2px] sm:p-6">
       <div className={`sb-rise m-auto w-full ${wide ? 'max-w-xl' : 'max-w-md'} rounded-2xl border-2 ${border} bg-ink-900/95 p-5 ${glow} sm:p-7`}>{children}</div>
+    </div>
+  );
+}
+
+/** Зочны туршилт дууссаны дараах зөөлөн урилга — үр дүнгийн доор */
+function GuestSignupPrompt() {
+  const pathname = usePathname();
+  const next = encodeURIComponent(pathname || '/sentence-builder');
+  return (
+    <div className="mt-4 rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-center">
+      <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-mist-50">
+        <UserPlus className="h-4 w-4 text-brand" aria-hidden /> Таалагдсан уу? Үргэлжлүүлэн тогло
+      </p>
+      <p className="mt-1 text-xs text-mist-300">
+        Зочны туршилт дууслаа. Үнэгүй бүртгүүлбэл өдөр бүр 3 тоглолт, оноо тань leaderboard-д орж, эзэмшсэн өгүүлбэр хадгалагдана.
+      </p>
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        <Link
+          href={`/register?next=${next}`}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_0_#2A5BB8] transition-all hover:bg-brand-hover active:translate-y-[2px] active:shadow-[0_2px_0_#2A5BB8]"
+        >
+          Үнэгүй бүртгүүлэх
+        </Link>
+        <Link
+          href={`/login?next=${next}`}
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink-500 bg-ink-800 px-5 py-2.5 text-sm font-semibold text-mist-200 shadow-[0_4px_0_#0C1220] transition-all hover:bg-ink-700 active:translate-y-[2px] active:shadow-[0_2px_0_#0C1220]"
+        >
+          Нэвтрэх
+        </Link>
+      </div>
     </div>
   );
 }

@@ -35,7 +35,16 @@ import {
 import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { toast } from '@/store/toast-store';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge } from '@/components/games/play-access';
 import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, SectionLabel, Stat, type Mode } from '@/components/type-rush/game-ui';
+import {
+  bindPlaySocketEvents,
+  canEnterMatch,
+  handlePlayLimitAck,
+  PlayBlockedOverlay,
+  useOnlineMatchGate,
+  type GamePlay,
+} from '@/components/type-rush/play-gate';
 import { QuestionCard, type CardFeedback } from './question-card';
 import { TugScene, type TugSceneHandle } from './tug-scene';
 
@@ -45,17 +54,25 @@ const OPP_FEEDBACK_MS = 900;
 
 export function OnlineTug({
   playerName,
-  userId,
+  userId: accountId,
   mode,
   onMode,
   onFinale,
+  play,
 }: {
   playerName: string;
+  /** Нэвтэрсэн хэрэглэгчийн id (зочинд '') — socket холбогдмогц серверийн "session:me"-ээр солигдоно */
   userId: string;
   mode: Mode;
   onMode: (m: Mode) => void;
   onFinale: () => void;
+  /** Тоглолтын эрх — тоглолтыг сервер бүртгэнэ, энд зөвхөн шалгаж блоклоно */
+  play: GamePlay;
 }) {
+  /** Өрөөн дэх өөрийн id — зочинд серверийн өгсөн "guest:<id>" */
+  const [userId, setUserId] = useState(accountId);
+  const playRef = useRef(play);
+  playRef.current = play;
   const socketRef = useRef<Socket | null>(null);
   const [conn, setConn] = useState<Conn>('connecting');
   const [connError, setConnError] = useState<string | null>(null);
@@ -141,6 +158,7 @@ export function OnlineTug({
       toast.info('Өрөө хаагдлаа');
     });
     socket.on('rooms:open', (list: OpenRoomSummary[]) => setOpenRooms(list));
+    bindPlaySocketEvents(socket, { onSelf: setUserId, onRemoved: () => setRoom(null), play: () => playRef.current });
     socket.connect();
 
     return () => {
@@ -162,7 +180,8 @@ export function OnlineTug({
     try {
       const ack = await emitAck<T>(socket, event, payload);
       if (!ack.ok) {
-        toast.error(ack.message);
+        // Өдрийн лимит — эрхийг шинэчилнэ, GamePlayBlocker тайлбарлана
+        if (!handlePlayLimitAck(ack, playRef.current)) toast.error(ack.message);
         return null;
       }
       return ack.data;
@@ -340,9 +359,11 @@ export function OnlineTug({
     [call, locked, myQIndex, myTeam],
   );
 
+  // Өрөөнд орох / эхлүүлэхийн өмнө эрхийг шалгана (тоглолтыг сервер тоглолт эхлэхэд бүртгэнэ)
   const createRoom = useCallback(async () => {
     unlockAudio();
     savePrefs({ team: createTeam, difficulty: createDifficulty, duration: createDuration });
+    if (!(await canEnterMatch(playRef.current))) return;
     await call<RoomState>('room:create', { team: createTeam, difficulty: createDifficulty, durationSec: createDuration });
   }, [call, createDifficulty, createDuration, createTeam]);
 
@@ -351,6 +372,7 @@ export function OnlineTug({
       unlockAudio();
       const c = code.trim().toUpperCase();
       if (!c) return;
+      if (!(await canEnterMatch(playRef.current))) return;
       const r = await call<RoomState>('room:join', { code: c });
       if (r) setJoinCode('');
     },
@@ -366,8 +388,21 @@ export function OnlineTug({
     const r = roomRef.current;
     if (!r) return;
     unlockAudio();
+    // Эзний эрх дууссан бол өрөөнөөс гарна — GamePlayBlocker гарна (сервер ч мөн адил шалгана)
+    const p = playRef.current;
+    if (!p.isGuest && !(await p.begin({ record: false }))) return leaveRoom();
     await call<RoomState>('room:start', { questions: pickQuestions(r.difficulty) });
-  }, [call]);
+  }, [call, leaveRoom]);
+
+  useOnlineMatchGate({
+    game: 'TUG_OF_WAR',
+    play,
+    roomCode: room?.code ?? null,
+    inMatch: room?.status === 'countdown' || room?.status === 'playing',
+    finished: room?.status === 'finished',
+    inLobby: room?.status === 'lobby',
+    leave: () => void leaveRoom(),
+  });
 
   const copyCode = useCallback(async () => {
     if (!room) return;
@@ -426,12 +461,18 @@ export function OnlineTug({
       <div className="relative min-h-[150px] flex-1">
         <TugScene ref={sceneRef} running={!!playing} showHud={inGame} />
 
+        {/* ── Эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+        {!room && play.blocked && <PlayBlockedOverlay game="TUG_OF_WAR" play={play} />}
+
         {/* ── Өрөө олох / үүсгэх ── */}
-        {!room && (
+        {!room && !play.blocked && (
           <Overlay size="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
-              <ModeSwitch mode={mode} onMode={onMode} />
+              <div className="flex flex-wrap items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
+                <ModeSwitch mode={mode} onMode={onMode} />
+              </div>
             </div>
             <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ · ОНЛАЙН</h1>
             <p className="mt-2 flex items-center justify-center gap-2 text-center text-sm text-mist-300">Найзтайгаа 1 vs 1 олс тат. {connBadge}</p>
@@ -536,7 +577,10 @@ export function OnlineTug({
               <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">
                 <Users className="h-3.5 w-3.5" /> Өрөө
               </p>
-              {connBadge}
+              <div className="flex items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
+                {connBadge}
+              </div>
             </div>
             <div className="mt-2 flex items-center justify-center gap-2">
               <span className="font-mono text-3xl font-bold tracking-[0.35em] text-mist-50">{room.code}</span>
@@ -641,16 +685,22 @@ export function OnlineTug({
               <Stat label="Таны буруу" value={String(me?.wrong ?? 0)} tone="text-danger" />
               <Stat label={opp?.name ?? 'Өрсөлдөгч'} value={String(opp?.correct ?? 0)} tone="text-mist-300" />
             </div>
+            {play.blocked && (
+              <p className="mt-3 text-center text-xs text-mist-400">
+                {play.isGuest ? 'Туршилтын тоглолт дууслаа. Зочны үр дүн leaderboard-д хадгалагдахгүй.' : 'Өнөөдрийн тоглолт тань дууслаа.'}
+              </p>
+            )}
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {isHost ? (
+              {play.blocked ? null : isHost ? (
                 <GameButton onClick={() => void call<RoomState>('room:again')} disabled={busy} autoFocus>
                   <RefreshCw className="h-4 w-4" /> Дахин тоглох
                 </GameButton>
               ) : (
                 <p className="text-sm text-mist-300">Эзэн дахин эхлүүлэхийг хүлээж байна…</p>
               )}
-              <GameButton onClick={() => void leaveRoom()} tone="ghost" disabled={busy}>
-                <LogOut className="h-4 w-4" /> Гарах
+              {/* Эрх дууссан бол "Цааш" — өрөөнөөс гарч GamePlayBlocker (бүртгүүлэх / VIP) */}
+              <GameButton onClick={() => void leaveRoom()} tone={play.blocked ? 'brand' : 'ghost'} disabled={busy}>
+                <LogOut className="h-4 w-4" /> {play.blocked ? 'Цааш' : 'Гарах'}
               </GameButton>
             </div>
             <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} className="mt-4" />

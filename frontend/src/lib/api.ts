@@ -53,6 +53,26 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+/**
+ * Зочин (нэвтрээгүй) ч үзэж болох хэсгүүд — session дууссан үед /login руу шидэхгүй, зочноор үргэлжилнэ.
+ * Layout-ууд: app/{rule,reading,listening,leaderboard,sentence-builder,type-rush,draw-guess,tug-of-war,mbti}.
+ */
+const GUEST_BROWSABLE_PREFIXES = [
+  '/rule',
+  '/reading',
+  '/listening',
+  '/leaderboard',
+  '/sentence-builder',
+  '/type-rush',
+  '/draw-guess',
+  '/tug-of-war',
+  '/mbti',
+];
+
+function isGuestBrowsable(path: string) {
+  return GUEST_BROWSABLE_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
 let isRefreshing = false;
 let lastActiveLimitToastAt = 0;
 let pendingQueue: Array<{ resolve: (v: unknown) => void; reject: (e: unknown) => void }> = [];
@@ -76,6 +96,7 @@ api.interceptors.response.use(
     if (
       url.includes('/auth/refresh') ||
       url.includes('/auth/login') ||
+      url.includes('/auth/google') ||
       url.includes('/auth/register') ||
       url.includes('/auth/verify-email') ||
       url.includes('/auth/resend-verification') ||
@@ -92,7 +113,16 @@ api.interceptors.response.use(
         return new Promise((resolve, reject) => {
           pendingQueue.push({
             resolve: () => resolve(api(original)),
-            reject,
+            // Refresh амжилтгүй — зочноор үзэх хэсэгт token-гүйгээр нэг удаа дахин илгээнэ
+            reject: (e) => {
+              if (typeof window !== 'undefined' && isGuestBrowsable(window.location.pathname) && !original._guestRetry) {
+                original._guestRetry = true;
+                if (original.headers) delete original.headers.Authorization;
+                resolve(api(original));
+              } else {
+                reject(e);
+              }
+            },
           });
         });
       }
@@ -110,6 +140,16 @@ api.interceptors.response.use(
         pendingQueue = [];
         if (typeof window !== 'undefined') {
           const path = window.location.pathname;
+          // Зочноор үзэх боломжтой хэсгүүд: хүсэлтийг token-гүйгээр (зочноор) нэг удаа дахин илгээнэ —
+          // backend-ийн @OptionalAuth endpoint-ууд Authorization header байхгүй үед зочны өгөгдөл буцаана.
+          if (isGuestBrowsable(path)) {
+            if (!original._guestRetry) {
+              original._guestRetry = true;
+              if (original.headers) delete original.headers.Authorization;
+              return api(original);
+            }
+            return Promise.reject(refreshError);
+          }
           // Нэвтрээгүй хэрэглэгчид нээлттэй хуудсууд (onboarding-ийн судалгааг бүртгүүлэхээс өмнө бөглөнө)
           if (
             !path.startsWith('/login') &&

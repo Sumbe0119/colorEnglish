@@ -7,5 +7,6 @@ import { TugOfWarGame } from '@/components/tug-of-war/tug-of-war-game';
 
 export default function TugOfWarPage() {
   const user = useAuthStore((s) => s.user);
-  return <TugOfWarGame playerName={user?.firstName?.trim() || 'Та'} userId={user?.id ?? ''} />;
+  // Нэвтрэх / гарахад socket-ийг шинэ таних тэмдгээр (гишүүн ↔ зочин) дахин холбоно
+  return <TugOfWarGame key={user?.id ?? 'guest'} playerName={user?.firstName?.trim() || 'Та'} userId={user?.id ?? ''} />;
 }

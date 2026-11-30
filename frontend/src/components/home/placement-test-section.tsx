@@ -1,26 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Clock3, ListChecks, Lock, ShieldCheck } from "lucide-react";
 import { formatMnt } from "@/lib/billing-services";
-import { getPlacementConfig, type PlacementConfig } from "@/lib/placement-services";
+import { usePlacementConfig } from "@/components/home/use-placement-config";
 
 /** Нүүр хуудасны "Түвшин тогтоох тест" хэсэг — үнэ, асуултын тоо API-аас */
 export function PlacementTestSection() {
-  const [config, setConfig] = useState<PlacementConfig | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    getPlacementConfig()
-      .then((c) => {
-        if (!cancelled) setConfig(c);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const config = usePlacementConfig();
 
   const count = config?.questionCount ?? 40;
   const minutes = config?.estimatedMinutes ?? 15;
@@ -29,15 +16,15 @@ export function PlacementTestSection() {
   return (
     <section id="placement-test" className="border-t border-ink-700 px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs uppercase tracking-widest text-brand">Түвшин тогтоох тест</p>
-        <h2 className="mb-4 font-display text-3xl font-semibold text-mist-50">Та яг ямар түвшинд байгаагаа мэдэх үү?</h2>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Түвшин тогтоох тест</p>
+        <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">Та яг ямар түвшинд байгаагаа мэдэх үү?</h2>
         <p className="mb-12 max-w-2xl text-mist-300">
           Бүртгүүлэлгүй {count} асуулттай тест өгөөд A1-ээс C1 хүртэлх түвшингээ тогтоо. Үр дүнд нь дүрэм, үгийн сан, унших
           чадварын задаргаа, асуулт бүрийн тайлбар, яг хаанаас эхлэх зөвлөмж багтана.
         </p>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6 sm:p-8">
+          <div className="card-chunky p-6 sm:p-8">
             <ul className="space-y-4">
               {[
                 { icon: ListChecks, title: `${count} асуулт · 5 түвшин`, desc: "Дүрэм, үгийн сан, унших даалгавар шатлан хэцүүснэ" },
@@ -62,15 +49,15 @@ export function PlacementTestSection() {
             </ul>
             <Link
               href="/placement-test"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-hover"
+              className="btn-chunky mt-8 w-full"
             >
               Тест эхлүүлэх <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {/* Үр дүнгийн жишээ харагдац */}
-          <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6 sm:p-8">
-            <p className="mb-1 text-xs uppercase tracking-widest text-mist-500">Жишээ үр дүн</p>
+          <div className="card-chunky p-6 sm:p-8">
+            <p className="mb-1 text-xs uppercase tracking-widest text-mist-400">Жишээ үр дүн</p>
             <h3 className="mb-5 font-display text-lg font-semibold text-mist-50">Төлсний дараа ийм үр дүн гарна</h3>
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-brand/40 bg-brand/15 font-display text-2xl font-semibold text-brand">

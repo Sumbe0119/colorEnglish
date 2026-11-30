@@ -5,7 +5,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Bot, Flag, Play, RotateCcw, Timer, Trophy, X } from 'lucide-react';
+import { ArrowRight, Bot, Flag, Play, RotateCcw, Timer, Trophy, X } from 'lucide-react';
 import {
   BOT_LEVELS,
   botProfile,
@@ -38,7 +38,9 @@ import {
 import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { submitGameScore, type SubmitScoreResult } from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge } from '@/components/games/play-access';
 import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, Rule, SectionLabel, Stat, type Mode } from '@/components/type-rush/game-ui';
+import { PlayBlockedOverlay, type GamePlay } from '@/components/type-rush/play-gate';
 import { QuestionCard, type CardFeedback } from './question-card';
 import { TugScene, type TugSceneHandle } from './tug-scene';
 
@@ -51,12 +53,20 @@ export function SoloTug({
   mode,
   onMode,
   onFinale,
+  play,
 }: {
   playerName: string;
   mode: Mode;
   onMode: (m: Mode) => void;
   onFinale: () => void;
+  /** Тоглолтын эрх — тоглолт бүрийн өмнө begin() (POST /games/plays); зочны оноо илгээхгүй */
+  play: GamePlay;
 }) {
+  const { refresh: refreshPlay, begin: beginPlay } = play;
+  const isGuestRef = useRef(play.isGuest);
+  isGuestRef.current = play.isGuest;
+  /** begin() хүлээж байх үед давхар дарахаас (2 тоглолт бүртгэхээс) сэргийлнэ */
+  const startingRef = useRef(false);
   const [phase, setPhase] = useState<Phase>('select');
   const [team, setTeam] = useState<Team>('red');
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
@@ -148,6 +158,12 @@ export function SoloTug({
         onFinale();
       } else if (w === 'draw') sfx.finish();
       else sfx.timeout();
+      // Зочны оноо хадгалагдахгүй — туршилт дууссан тул эрхийг шинэчилнэ (дараагийнхын оронд GamePlayBlocker)
+      if (isGuestRef.current) {
+        void refreshPlay();
+        later(() => setShowResults(true), RESULTS_DELAY_MS);
+        return;
+      }
       submitGameScore('TUG_OF_WAR', s, {
         mode: 'solo',
         difficulty,
@@ -166,7 +182,7 @@ export function SoloTug({
         .catch(() => undefined);
       later(() => setShowResults(true), RESULTS_DELAY_MS);
     },
-    [clearTimers, difficulty, duration, later, myWrong, onFinale],
+    [clearTimers, difficulty, duration, later, myWrong, onFinale, refreshPlay],
   );
 
   /** Олсыг тухайн баг руу татна; шугам давбал тоглоом дуусна. */
@@ -258,8 +274,20 @@ export function SoloTug({
     return () => window.clearInterval(id);
   }, [phase, duration, finishGame]);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
+    if (startingRef.current) return;
     unlockAudio();
+    // Тоглолтын эрх: гишүүнд POST /games/plays (оноо илгээхэд шаардлагатай), зочинд 1 туршилтыг тэмдэглэнэ.
+    // Эрхгүй бол сонголтын дэлгэц рүү — тэнд GamePlayBlocker гарна.
+    startingRef.current = true;
+    const allowed = await beginPlay().finally(() => {
+      startingRef.current = false;
+    });
+    if (!allowed) {
+      clearTimers();
+      setPhase('select');
+      return;
+    }
     clearTimers();
     savePrefs({ team, difficulty, duration });
     // Нэг жагсаалт: тоглогч эхнээс, бот голоос эхэлнэ (ижил асуулт зэрэг гарахгүй)
@@ -309,7 +337,7 @@ export function SoloTug({
       setLocked(false);
       scheduleBot();
     }, COUNTDOWN_MS);
-  }, [clearTimers, difficulty, duration, later, scheduleBot, team]);
+  }, [beginPlay, clearTimers, difficulty, duration, later, scheduleBot, team]);
 
   const quit = useCallback(() => {
     clearTimers();
@@ -350,11 +378,17 @@ export function SoloTug({
       <div className="relative min-h-[150px] flex-1">
         <TugScene ref={sceneRef} running={playing} showHud={inGame} />
 
-        {phase === 'select' && (
+        {/* ── Эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+        {phase === 'select' && play.blocked && <PlayBlockedOverlay game="TUG_OF_WAR" play={play} />}
+
+        {phase === 'select' && !play.blocked && (
           <Overlay size="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
-              <ModeSwitch mode={mode} onMode={onMode} />
+              <div className="flex flex-wrap items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
+                <ModeSwitch mode={mode} onMode={onMode} />
+              </div>
             </div>
             <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ</h1>
             <p className="mt-2 text-center text-sm text-mist-300">
@@ -432,7 +466,7 @@ export function SoloTug({
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <GameButton onClick={start} autoFocus className="px-8 py-3 text-base">
+              <GameButton onClick={() => void start()} autoFocus className="px-8 py-3 text-base">
                 <Play className="h-5 w-5" /> ТОГЛОХ
               </GameButton>
               <MuteButton />
@@ -481,13 +515,23 @@ export function SoloTug({
                 Leaderboard: <span className="font-mono font-semibold text-brand">#{serverResult.rank}</span> · шилдэг {serverResult.best} оноо · {serverResult.plays} тоглолт
               </p>
             )}
+            {play.isGuest && <p className="mt-2 text-center text-xs text-mist-400">Зочны үр дүн leaderboard-д хадгалагдахгүй. Бүртгүүлбэл оноо тань тоологдоно.</p>}
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <GameButton onClick={start} autoFocus>
-                <RotateCcw className="h-4 w-4" /> Дахин тоглох
-              </GameButton>
-              <GameButton onClick={quit} tone="ghost">
-                Эхлэл рүү
-              </GameButton>
+              {play.blocked ? (
+                // Эрх дууссан — "Цааш" дарахад GamePlayBlocker (бүртгүүлэх / VIP)
+                <GameButton onClick={quit} autoFocus>
+                  Цааш <ArrowRight className="h-4 w-4" />
+                </GameButton>
+              ) : (
+                <>
+                  <GameButton onClick={() => void start()} autoFocus>
+                    <RotateCcw className="h-4 w-4" /> Дахин тоглох
+                  </GameButton>
+                  <GameButton onClick={quit} tone="ghost">
+                    Эхлэл рүү
+                  </GameButton>
+                </>
+              )}
             </div>
             <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} className="mt-4" />
           </Overlay>

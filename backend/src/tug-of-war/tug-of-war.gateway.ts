@@ -1,9 +1,10 @@
 // backend/src/tug-of-war/tug-of-war.gateway.ts
 // Socket.IO gateway: /tug-of-war namespace, path /api/socket.io.
-// Холболт бүр JWT access token (handshake.auth.token) + төхөөрөмжийн session шалгалт давна (type-rush-тэй ижил).
+// Холболт: JWT access token (handshake.auth.token) байвал token + төхөөрөмжийн session шалгалт давна (буруу бол татгалзана);
+// token-гүй бол зочин ("guest:<id>", "Зочин 1234") — тоглож болно, оноо нь бүртгэгдэхгүй (GameSocketIdentity).
+// Өдрийн лимит (VIP биш гишүүн — өдөрт 3): өрөө үүсгэх/нэгдэхэд шалгана, тоглолт эхлэхэд дахин шалгаж
+// эрхгүйг нь өрөөнөөс гаргаад ("play:limit"), хоёулаа эрхтэй бол эхлүүлж тоглолт бүртгэнэ (GamePlayGate).
 import { Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { JwtService } from '@nestjs/jwt';
 import {
   ConnectedSocket,
   MessageBody,
@@ -14,20 +15,21 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { GameKind, Role } from '@prisma/client';
+import { GameKind } from '@prisma/client';
 import { Namespace, Socket } from 'socket.io';
-import { GamesService } from '../games/games.service';
-import { PrismaService } from '../prisma/prisma.service';
-import { SessionsService } from '../sessions/sessions.service';
-import { JwtPayload } from '../auth/strategies/jwt.strategy';
+import { GamesService, type PlayAllowance } from '../games/games.service';
+import { GamePlayGate, PlayLimitError, type ExhaustedPlayer } from '../game-sockets/game-play-gate';
+import { GameSocketIdentity, isGuestId, type SessionMePayload, type SocketIdentity } from '../game-sockets/game-socket-identity';
 import { RoomError, TugOfWarService } from './tug-of-war.service';
-import { AnswerResult, Difficulty, RoomState, SocketUser, Team } from './tug-of-war.types';
+import { AnswerResult, Difficulty, RoomState, Team } from './tug-of-war.types';
 
-type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string };
+type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string; allowance?: PlayAllowance };
 
 interface AuthedSocket extends Socket {
-  data: { user: SocketUser };
+  data: { user: SocketIdentity; guestToken?: string };
 }
+
+const GAME = GameKind.TUG_OF_WAR;
 
 @WebSocketGateway({
   namespace: '/tug-of-war',
@@ -39,15 +41,15 @@ export class TugOfWarGateway
 {
   private readonly logger = new Logger(TugOfWarGateway.name);
   private sweepTimer: NodeJS.Timeout | null = null;
+  /** Эхлүүлж буй (эрх шалгаж, тоглолт бүртгэж буй) өрөөнүүд — давхар эхлүүлэх, энэ үед нэгдэхээс сэргийлнэ */
+  private readonly starting = new Set<string>();
 
   @WebSocketServer()
   server!: Namespace;
 
   constructor(
-    private readonly jwt: JwtService,
-    private readonly config: ConfigService,
-    private readonly sessions: SessionsService,
-    private readonly prisma: PrismaService,
+    private readonly identity: GameSocketIdentity,
+    private readonly gate: GamePlayGate,
     private readonly rooms: TugOfWarService,
     private readonly games: GamesService,
   ) {}
@@ -57,8 +59,10 @@ export class TugOfWarGateway
       this.emitRoom(room);
       if (room.status === 'finished') this.emitOpenRooms();
     };
-    this.rooms.onPlayerFinished = (i) =>
-      this.games.recordQuietly(i.userId, GameKind.TUG_OF_WAR, i.score, {
+    // Гишүүний оноог leaderboard-д бүртгэнэ (зочныг хэзээ ч биш)
+    this.rooms.onPlayerFinished = (i) => {
+      if (isGuestId(i.userId)) return;
+      this.games.recordQuietly(i.userId, GAME, i.score, {
         mode: 'online',
         code: i.code,
         difficulty: i.difficulty,
@@ -70,6 +74,7 @@ export class TugOfWarGateway
         durationSec: i.durationSec,
         reason: i.reason,
       });
+    };
     this.sweepTimer = setInterval(() => {
       const removed = this.rooms.sweep();
       if (removed.length) this.emitOpenRooms();
@@ -81,10 +86,12 @@ export class TugOfWarGateway
   }
 
   afterInit(server: Namespace) {
+    // Token буруу бол client талд connect_error ирнэ; token-гүй бол зочин
     server.use(async (socket, next) => {
       try {
-        const user = await this.authenticate(socket);
+        const { guestToken, ...user } = await this.identity.authenticate(socket);
         (socket as AuthedSocket).data.user = user;
+        (socket as AuthedSocket).data.guestToken = guestToken;
         next();
       } catch (err) {
         const message = err instanceof Error ? err.message : 'UNAUTHORIZED';
@@ -95,6 +102,8 @@ export class TugOfWarGateway
 
   handleConnection(client: AuthedSocket) {
     const user = client.data.user;
+    const me: SessionMePayload = { userId: user.id, name: user.name, guest: user.guest, guestToken: client.data.guestToken };
+    client.emit('session:me', me);
     const room = this.rooms.getRoomByUser(user.id);
     if (room) {
       try {
@@ -130,6 +139,7 @@ export class TugOfWarGateway
     @MessageBody() body: { difficulty?: Difficulty; durationSec?: number; team?: Team },
   ): Promise<Ack<RoomState>> {
     return this.guard(async () => {
+      await this.gate.assertCanEnter(client.data.user, GAME);
       await this.leaveCurrent(client);
       const room = this.rooms.createRoom(client.data.user, client.id, body ?? {});
       await client.join(room.code);
@@ -142,9 +152,15 @@ export class TugOfWarGateway
   @SubscribeMessage('room:join')
   async onJoin(@ConnectedSocket() client: AuthedSocket, @MessageBody() body: { code?: string }): Promise<Ack<RoomState>> {
     return this.guard(async () => {
+      const target = (body?.code ?? '').trim().toUpperCase();
       const current = this.rooms.getRoomByUser(client.data.user.id);
-      if (current && current.code !== (body?.code ?? '').trim().toUpperCase()) await this.leaveCurrent(client);
-      const room = this.rooms.joinRoom(client.data.user, client.id, body?.code ?? '');
+      // Өөрийн өрөөндөө дахин холбогдох нь шинэ тоглолт биш — лимит шалгахгүй
+      if (current?.code !== target) {
+        if (this.starting.has(target)) throw new RoomError('IN_PROGRESS', 'Энэ өрөөнд тоглолт эхэлж байна');
+        await this.gate.assertCanEnter(client.data.user, GAME);
+      }
+      if (current && current.code !== target) await this.leaveCurrent(client);
+      const room = this.rooms.joinRoom(client.data.user, client.id, target);
       await client.join(room.code);
       this.emitRoom(room);
       this.emitOpenRooms();
@@ -184,14 +200,43 @@ export class TugOfWarGateway
     });
   }
 
+  /**
+   * Тоглолт эхлүүлэх: (1) хоёр тоглогчийн өдрийн эрхийг дахин шалгана — эрхгүй болсон нь өрөөнөөс гарч
+   * "play:limit" авна (эзэн эрхгүй бол эзэн нь шилжинэ; өрсөлдөгч эрхгүй бол эзэн шинэ өрсөлдөгч хүлээнэ);
+   * (2) хоёулаа эрхтэй бол эхлүүлнэ; (3) гишүүн бүрт тоглолт бүртгэнэ (зочинд биш).
+   */
   @SubscribeMessage('room:start')
-  onStart(@ConnectedSocket() client: AuthedSocket, @MessageBody() body: { questions: unknown }): Ack<RoomState> {
-    return this.guardSync(() => {
-      const room = this.rooms.start(client.data.user.id, body?.questions);
-      this.emitRoom(room);
-      this.emitOpenRooms();
-      return room;
-    });
+  async onStart(@ConnectedSocket() client: AuthedSocket, @MessageBody() body: { questions: unknown }): Promise<Ack<RoomState>> {
+    const uid = client.data.user.id;
+    const current = this.rooms.getRoomByUser(uid);
+    if (!current) return this.toAckError(new RoomError('NO_ROOM', 'Та ямар ч өрөөнд байхгүй байна'));
+    if (current.hostUserId !== uid) return this.toAckError(new RoomError('NOT_HOST', 'Зөвхөн өрөөний эзэн үүнийг хийнэ'));
+    const code = current.code;
+    if (this.starting.has(code)) return this.toAckError(new RoomError('IN_PROGRESS', 'Тоглолт эхэлж байна'));
+    this.starting.add(code);
+    try {
+      return await this.guard(async () => {
+        const ids = current.players.filter((p) => p.connected).map((p) => p.userId);
+        const exhausted = await this.gate.findExhausted(ids, GAME);
+        await this.removeExhausted(code, exhausted);
+        const mine = exhausted.find((e) => e.userId === uid);
+        if (mine) throw mine.error;
+        if (exhausted.length) {
+          throw new RoomError('OPPONENT_LIMIT', 'Өрсөлдөгчийн өнөөдрийн тоглолт дууссан тул өрөөнөөс гарлаа. Өөр тоглогч хүлээнэ үү.');
+        }
+
+        const room = this.rooms.start(uid, body?.questions);
+        await this.gate.recordMatchStart(
+          room.players.filter((p) => p.connected).map((p) => p.userId),
+          GAME,
+        );
+        this.emitRoom(room);
+        this.emitOpenRooms();
+        return room;
+      });
+    } finally {
+      this.starting.delete(code);
+    }
   }
 
   @SubscribeMessage('room:again')
@@ -218,24 +263,19 @@ export class TugOfWarGateway
 
   // ---------- Туслах ----------
 
-  private async authenticate(socket: Socket): Promise<SocketUser> {
-    const auth = socket.handshake.auth as { token?: string } | undefined;
-    const header = socket.handshake.headers.authorization;
-    const token = auth?.token ?? (header?.startsWith('Bearer ') ? header.slice(7) : undefined);
-    if (!token) throw new Error('UNAUTHORIZED');
-
-    const secret = this.config.get<string>('JWT_ACCESS_SECRET');
-    const payload = await this.jwt.verifyAsync<JwtPayload>(token, { secret });
-    if (!payload?.sub || !payload.sid) throw new Error('UNAUTHORIZED');
-    await this.sessions.assertActive(payload.sid, payload.sub, payload.role as Role);
-
-    const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { id: true, firstName: true, email: true, isActive: true },
-    });
-    if (!user || !user.isActive) throw new Error('UNAUTHORIZED');
-    const name = user.firstName?.trim() || user.email.split('@')[0];
-    return { id: user.id, name };
+  /** Өдрийн эрх нь дууссан тоглогчдыг өрөөнөөс гаргаж, тэдний socket-д "play:limit" илгээнэ */
+  private async removeExhausted(code: string, exhausted: ExhaustedPlayer[]) {
+    for (const { userId, error } of exhausted) {
+      const { room } = this.rooms.leaveRoom(userId);
+      for (const s of this.server.sockets.values()) {
+        if ((s as AuthedSocket).data?.user?.id !== userId) continue;
+        await s.leave(code);
+        s.emit('play:limit', { code: error.code, message: error.message, allowance: error.allowance, roomCode: code });
+      }
+      if (room) this.emitRoom(room);
+      else this.server.to(code).emit('room:closed', { code });
+    }
+    if (exhausted.length) this.emitOpenRooms();
   }
 
   private async leaveCurrent(client: AuthedSocket) {
@@ -275,6 +315,7 @@ export class TugOfWarGateway
 
   private toAckError(err: unknown): Ack<never> {
     if (err instanceof RoomError) return { ok: false, code: err.code, message: err.message };
+    if (err instanceof PlayLimitError) return { ok: false, code: err.code, message: err.message, allowance: err.allowance };
     this.logger.error(err instanceof Error ? err.stack ?? err.message : String(err));
     return { ok: false, code: 'INTERNAL', message: 'Алдаа гарлаа, дахин оролдоно уу' };
   }

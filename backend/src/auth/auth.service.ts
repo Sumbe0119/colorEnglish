@@ -3,6 +3,7 @@ import {
   ConflictException,
   ForbiddenException,
   UnauthorizedException,
+  ServiceUnavailableException,
   Logger,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -18,6 +19,8 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { VerifyEmailDto } from './dto/verify-email.dto';
 import { ResendVerificationDto } from './dto/resend-verification.dto';
 import { LoginReplaceDto } from './dto/login-replace.dto';
+import { GoogleLoginDto } from './dto/google-login.dto';
+import { verifyGoogleIdToken } from './google-id-token';
 import { SessionsService } from '../sessions/sessions.service';
 import { Role } from '@prisma/client';
 
@@ -194,6 +197,66 @@ export class AuthService {
 
     // Төхөөрөмжийн лимит дүүрсэн бол 409 SESSION_LIMIT_REACHED шидэгдэнэ.
     // Нууц үг зөв тул frontend-д "хаах төхөөрөмжөө сонго" ticket өгнө.
+    let tokens: TokenPair;
+    try {
+      tokens = await this.startSession(user, meta);
+    } catch (err) {
+      throw await this.attachReplaceTicket(err, user.id, meta);
+    }
+
+    await this.prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+    return { user: this.sanitizeUser(user), ...tokens };
+  }
+
+  /**
+   * Google-ээр нэвтрэх / бүртгүүлэх. ID token-ийг шалгаад, и-мэйлээр нь хэрэглэгчийг олно эсвэл шинээр үүсгэнэ.
+   * Google и-мэйлийн эзэмшлийг баталгаажуулсан тул и-мэйл баталгаажуулах код шаардахгүй.
+   * Session/төхөөрөмжийн лимит нь энгийн login-той адил (409 үед replace ticket).
+   */
+  async loginWithGoogle(dto: GoogleLoginDto, meta: ClientMeta = {}) {
+    const clientId = this.config.get<string>('GOOGLE_CLIENT_ID');
+    if (!clientId) {
+      throw new ServiceUnavailableException('Google-ээр нэвтрэх боломж одоогоор тохируулагдаагүй байна.');
+    }
+    const claims = await verifyGoogleIdToken(this.jwt, dto.credential, clientId);
+    const email = claims.email.trim().toLowerCase();
+
+    let user = await this.prisma.user.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' } },
+      include: { profile: true },
+    });
+
+    if (!user) {
+      // Нууц үг нь хэнд ч мэдэгдэхгүй санамсаргүй утга — хүсвэл "нууц үг сэргээх"-ээр тохируулна
+      const passwordHash = await argon2.hash(randomUUID() + randomUUID());
+      user = await this.prisma.user.create({
+        data: {
+          email,
+          passwordHash,
+          firstName: claims.given_name?.trim() || null,
+          lastName: claims.family_name?.trim() || null,
+          avatarUrl: claims.picture ?? null,
+          isEmailVerified: true,
+          profile: { create: {} },
+          streak: { create: {} },
+          subscription: { create: { plan: 'FREE', status: 'ACTIVE' } },
+        },
+        include: { profile: true },
+      });
+    } else {
+      if (!user.isActive) throw new UnauthorizedException('Таны бүртгэл идэвхгүй болсон байна');
+      if (!user.isEmailVerified || (!user.avatarUrl && claims.picture)) {
+        user = await this.prisma.user.update({
+          where: { id: user.id },
+          data: {
+            isEmailVerified: true,
+            ...(!user.avatarUrl && claims.picture ? { avatarUrl: claims.picture } : {}),
+          },
+          include: { profile: true },
+        });
+      }
+    }
+
     let tokens: TokenPair;
     try {
       tokens = await this.startSession(user, meta);

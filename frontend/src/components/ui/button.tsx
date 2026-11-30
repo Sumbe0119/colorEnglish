@@ -6,13 +6,32 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref' | 'children'> {
-  variant?: 'primary' | 'secondary' | 'ghost';
+  /** chunky = globals.css-ийн .btn-chunky (дарахад доош суудаг, тоглоомжуулсан) */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'chunky' | 'chunky-ghost';
   isLoading?: boolean;
   children?: ReactNode;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', isLoading, children, disabled, ...props }, ref) => {
+    if (variant === 'chunky' || variant === 'chunky-ghost') {
+      // Суурь class-ууд (font-medium, rounded-xl, whileTap scale) chunky эффектийг дарахаас сэргийлж тусад нь
+      return (
+        <motion.button
+          ref={ref}
+          disabled={disabled || isLoading}
+          className={cn(
+            variant === 'chunky' ? 'btn-chunky' : 'btn-chunky-ghost',
+            'disabled:cursor-not-allowed disabled:opacity-60',
+            className,
+          )}
+          {...props}
+        >
+          {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+          {children}
+        </motion.button>
+      );
+    }
     return (
       <motion.button
         ref={ref}

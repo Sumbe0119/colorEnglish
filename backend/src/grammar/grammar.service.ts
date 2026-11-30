@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable } from '@nestjs/common';
+import type { GrammarRuleProgress as GrammarRuleProgressRow } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { GrammarQuizResultDto } from './grammar.dto';
@@ -12,6 +13,9 @@ import {
 } from './grammar-curriculum';
 
 type GrammarAccess = { isPro: boolean; staffAccess: boolean };
+
+/** Нэвтрээгүй зочин = VIP-гүй, ажилтан биш шинэ хэрэглэгч */
+const GUEST_ACCESS: GrammarAccess = { isPro: false, staffAccess: false };
 
 export type GrammarRuleState = {
   ruleId: number;
@@ -44,7 +48,9 @@ export class GrammarService {
     private subscriptions: SubscriptionsService,
   ) {}
 
-  getProgress(userId: string, level: GrammarLevelSlug) {
+  /** userId байхгүй (зочин) бол шинэ, VIP-гүй хэрэглэгчийн явцыг буцаана — DB-д юу ч бичихгүй, уншихгүй */
+  getProgress(userId: string | null | undefined, level: GrammarLevelSlug) {
+    if (!userId) return Promise.resolve(this.composeProgress(level, GUEST_ACCESS, []));
     return this.access(userId).then((access) => this.buildProgress(userId, level, access));
   }
 
@@ -148,6 +154,15 @@ export class GrammarService {
     const rows = await this.prisma.grammarRuleProgress.findMany({
       where: { userId, level: GRAMMAR_LEVELS[level] },
     });
+    return this.composeProgress(level, access, rows);
+  }
+
+  /** Явцын мөрүүдээс (зочинд хоосон) хичээл тус бүрийн төлөвийг тооцно — DB хандалтгүй */
+  private composeProgress(
+    level: GrammarLevelSlug,
+    access: GrammarAccess,
+    rows: Pick<GrammarRuleProgressRow, 'ruleId' | 'viewedAt' | 'passedAt' | 'bestCorrect' | 'bestTotal' | 'attempts'>[],
+  ): GrammarLevelProgress {
     const byRule = new Map(rows.map((row) => [row.ruleId, row]));
 
     const rules: GrammarRuleState[] = [];

@@ -1,3 +1,9 @@
+/**
+ * Өнгөнүүд CSS хувьсагчаас (globals.css :root = бараан, .theme-light = цайвар).
+ * `rgb(var(--x) / <alpha-value>)` хэлбэр нь bg-brand/10 гэх мэт opacity-г хадгална.
+ */
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -7,40 +13,43 @@ module.exports = {
       colors: {
         // Гадаргуу — давхарга бүр илүү ялгагдана (хар-саарал биш, хөхөвтөр)
         ink: {
-          950: '#070A12',
-          900: '#0C1220',
-          800: '#141C2E',
-          700: '#1E2A40',
-          600: '#2A3A55',
-          500: '#3D5070',
+          950: v('ink-950'),
+          900: v('ink-900'),
+          800: v('ink-800'),
+          700: v('ink-700'),
+          600: v('ink-600'),
+          500: v('ink-500'),
         },
         // Текст — secondary ч уншигдахуйц тод
         mist: {
-          500: '#6B7A94',
-          400: '#8B9BB5',
-          300: '#A8B6CC',
-          200: '#CDD6E4',
-          100: '#E6ECF5',
-          50: '#F5F8FC',
+          500: v('mist-500'),
+          400: v('mist-400'),
+          300: v('mist-300'),
+          200: v('mist-200'),
+          100: v('mist-100'),
+          50: v('mist-50'),
         },
         // Өгүүлбэрийн гишүүдийг ялгах "color-coding" систем
-        subject: { DEFAULT: '#6EA8FF', dim: '#2A4A7A' },
-        verb: { DEFAULT: '#FF9A6B', dim: '#6B4536' },
-        object: { DEFAULT: '#3DDC97', dim: '#1F5C45' },
-        modifier: { DEFAULT: '#FFD166', dim: '#6B5A2C' },
+        subject: { DEFAULT: v('subject'), dim: '#2A4A7A' },
+        verb: { DEFAULT: v('verb'), dim: '#6B4536' },
+        object: { DEFAULT: v('object'), dim: '#1F5C45' },
+        modifier: { DEFAULT: v('modifier'), dim: '#6B5A2C' },
         // Brand — тод цэнхэр, хар дээр илүү ялгарна
         brand: {
-          DEFAULT: '#4F8CFF',
-          hover: '#6BA0FF',
-          muted: '#1A335F',
+          DEFAULT: v('brand'),
+          hover: v('brand-hover'),
+          muted: v('brand-muted'),
+          // "chunky" товчны доод ирмэг (дарахад доош суух сүүдэр)
+          shade: v('brand-shade'),
         },
-        danger: '#FF6B7A',
-        success: '#3DDC97',
-        warning: '#FFB020',
+        danger: v('danger'),
+        success: v('success'),
+        warning: v('warning'),
       },
       fontFamily: {
-        display: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'monospace'],
-        body: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'monospace'],
+        // globals.css-ийн @font-face (fontpool). Гарчиг: Nunito 700/800, бичвэр: Andika 400/700
+        display: ['Nunito', 'system-ui', 'sans-serif'],
+        body: ['Andika', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
@@ -64,8 +73,14 @@ module.exports = {
           from: { width: '0%' },
           to: { width: '100%' },
         },
+        // Footer-ийн цэгэн газрын зураг — цэгүүд зөөлөн анивчина
+        'dot-blink': {
+          '0%, 100%': { opacity: '0.25' },
+          '50%': { opacity: '1' },
+        },
       },
       animation: {
+        'dot-blink': 'dot-blink 3.2s ease-in-out infinite',
         'fade-up': 'fade-up 0.5s ease-out forwards',
         'lazy-skill-fill': 'lazy-skill-fill 4.5s linear forwards',
       },

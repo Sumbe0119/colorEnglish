@@ -6,7 +6,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Flag, Keyboard, Pencil, Play, RotateCcw, Shuffle, Timer, Trophy, X, Zap } from 'lucide-react';
+import { ArrowRight, Flag, Keyboard, Pencil, Play, RotateCcw, Shuffle, Timer, Trophy, X, Zap } from 'lucide-react';
 import {
   BOT_NAMES,
   BotProfile,
@@ -34,6 +34,8 @@ import {
 import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { submitGameScore, type SubmitScoreResult } from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge } from '@/components/games/play-access';
+import { PlayBlockedOverlay, type GamePlay } from './play-gate';
 import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, Rule, SectionLabel, type Mode } from './game-ui';
 import { CarIcon, RaceScene, type RaceSceneHandle, type SceneLane } from './race-scene';
 import { ResultsPanel, formatSeconds, type StandingRow } from './results-panel';
@@ -67,13 +69,21 @@ export function SoloRace({
   mode,
   onMode,
   onFinale,
+  play,
 }: {
   playerName: string;
   mode: Mode;
   onMode: (m: Mode) => void;
   /** 1-р байр — бүтэн дэлгэцийн салют */
   onFinale: () => void;
+  /** Тоглолтын эрх — уралдаан бүрийн өмнө begin() (POST /games/plays); зочны оноо илгээхгүй */
+  play: GamePlay;
 }) {
+  const { refresh: refreshPlay, begin: beginPlay } = play;
+  const isGuestRef = useRef(play.isGuest);
+  isGuestRef.current = play.isGuest;
+  /** begin() хүлээж байх үед давхар дарахаас (2 тоглолт бүртгэхээс) сэргийлнэ */
+  const startingRef = useRef(false);
   const [phase, setPhase] = useState<Phase>('select');
   const [level, setLevel] = useState<RaceLevel>('A1');
   const [limit, setLimit] = useState<TimeLimit>(0);
@@ -152,9 +162,11 @@ export function SoloRace({
     // Өөрийн өгүүлбэрээр уралдсан бол рекордод тооцохгүй (текстийн урт өөр өөр).
     setIsNewBest(!customRaceRef.current && saveBestIfBetter(level, { ms, wpm }, limit));
     setBest(loadBest(level, limit));
-    // Leaderboard: WPM-ийг серверт бүртгэнэ (өөрийн текстээр уралдсан бол тооцохгүй; алдаа бол чимээгүй)
+    // Leaderboard: WPM-ийг серверт бүртгэнэ (өөрийн текстээр уралдсан бол тооцохгүй; алдаа бол чимээгүй).
+    // Зочны оноо хадгалагдахгүй — туршилт дууссан тул эрхийг шинэчилнэ (дараагийн уралдааны оронд GamePlayBlocker).
     setServerResult(null);
-    if (!customRaceRef.current) {
+    if (isGuestRef.current) void refreshPlay();
+    else if (!customRaceRef.current) {
       submitGameScore('TYPE_RUSH', wpm, { mode: 'solo', level, limit, ms: Math.round(ms), rank: place })
         .then((res) => {
           setServerResult(res);
@@ -162,7 +174,7 @@ export function SoloRace({
         })
         .catch(() => undefined);
     }
-  }, [level, limit, onFinale]);
+  }, [level, limit, onFinale, refreshPlay]);
 
   /** Цаг дуусав: уралдааныг тэр мөчид зогсооно. */
   const timeUp = useCallback(() => {
@@ -177,7 +189,8 @@ export function SoloRace({
     sceneRef.current?.timeUp();
     sfx.timeout();
     setLiveWpm(computeWpm(correctRef.current, ms));
-  }, []);
+    if (isGuestRef.current) void refreshPlay();
+  }, [refreshPlay]);
 
   const typing = useTypingRace({
     text,
@@ -202,7 +215,8 @@ export function SoloRace({
     sceneRef.current?.setHud({ accuracy: typing.accuracy });
   }, [typing.accuracy]);
 
-  const startRace = useCallback(() => {
+  const startRace = useCallback(async () => {
+    if (startingRef.current) return;
     unlockAudio();
     let nextText: string;
     if (useCustom) {
@@ -216,6 +230,16 @@ export function SoloRace({
       setCustomError(null);
     } else {
       nextText = buildRaceText(level, textRef.current, limit);
+    }
+    // Тоглолтын эрх: гишүүнд POST /games/plays (оноо илгээхэд шаардлагатай), зочинд 1 туршилтыг тэмдэглэнэ.
+    // Эрхгүй бол сонголтын дэлгэц рүү — тэнд GamePlayBlocker гарна.
+    startingRef.current = true;
+    const allowed = await beginPlay().finally(() => {
+      startingRef.current = false;
+    });
+    if (!allowed) {
+      setPhase('select');
+      return;
     }
 
     const profiles = buildBotProfiles(level, LANES - 1);
@@ -245,7 +269,7 @@ export function SoloRace({
     setResultsReady(false);
     setCustomRace(useCustom);
     setPhase('countdown');
-  }, [carIdx, customRaw, level, limit, useCustom]);
+  }, [beginPlay, carIdx, customRaw, level, limit, useCustom]);
 
   /** Уралдааныг болиод сонголт руу буцна */
   const quit = useCallback(() => {
@@ -447,12 +471,18 @@ export function SoloRace({
           onTap={() => inRace && inputRef.current?.focus()}
         />
 
+        {/* ── Эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+        {phase === 'select' && play.blocked && <PlayBlockedOverlay game="TYPE_RUSH" play={play} />}
+
         {/* ── Сонголтын дэлгэц ── */}
-        {phase === 'select' && (
+        {phase === 'select' && !play.blocked && (
           <Overlay size="xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <ModeSwitch mode={mode} onMode={onMode} />
-              <MuteButton />
+              <div className="flex items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
+                <MuteButton />
+              </div>
             </div>
             <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
             <h1 className="mt-1 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">БИЧИХ УРАЛДААН</h1>
@@ -579,7 +609,7 @@ export function SoloRace({
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <GameButton onClick={startRace} autoFocus className="px-8 py-3 text-base">
+              <GameButton onClick={() => void startRace()} autoFocus className="px-8 py-3 text-base">
                 <Play className="h-5 w-5" /> УРАЛДААН ЭХЛЭХ
               </GameButton>
             </div>
@@ -607,16 +637,29 @@ export function SoloRace({
               isNewBest={isNewBest}
               standings={standings}
               playerName={playerName}
-              footnote={customRace ? 'Өөрийн өгүүлбэрээр уралдсан тул рекордод тооцогдоогүй.' : undefined}
+              footnote={
+                play.isGuest
+                  ? 'Зочны үр дүн leaderboard-д хадгалагдахгүй. Бүртгүүлбэл оноо тань тоологдоно.'
+                  : customRace
+                    ? 'Өөрийн өгүүлбэрээр уралдсан тул рекордод тооцогдоогүй.'
+                    : undefined
+              }
               actions={
-                <>
-                  <GameButton onClick={startRace} autoFocus>
-                    <RotateCcw className="h-4 w-4" /> Дахин уралдах
+                play.blocked ? (
+                  // Эрх дууссан — "Цааш" дарахад GamePlayBlocker (бүртгүүлэх / VIP)
+                  <GameButton onClick={quit} autoFocus>
+                    Цааш <ArrowRight className="h-4 w-4" />
                   </GameButton>
-                  <GameButton onClick={quit} tone="ghost">
-                    Тохиргоо солих
-                  </GameButton>
-                </>
+                ) : (
+                  <>
+                    <GameButton onClick={() => void startRace()} autoFocus>
+                      <RotateCcw className="h-4 w-4" /> Дахин уралдах
+                    </GameButton>
+                    <GameButton onClick={quit} tone="ghost">
+                      Тохиргоо солих
+                    </GameButton>
+                  </>
+                )
               }
             />
             {serverResult && (

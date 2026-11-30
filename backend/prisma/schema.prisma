@@ -144,6 +144,7 @@ model User {
   grammarQuizAttempts GrammarQuizAttempt[]
   gameScores         GameScore[]
   gameBests          GameBest[]
+  gamePlays          GamePlay[]
   sentenceMastery    SentenceMastery[]
   placementTests     PlacementTest[]
   listeningAttempts  ListeningAttempt[]
@@ -875,6 +876,20 @@ model GameScore {
   @@index([userId, game])
   @@index([game, score])
   @@map("game_scores")
+}
+
+/// Тоглолт эхэлсэн бүртгэл — VIP биш хэрэглэгчийн өдрийн лимит (тоглоом тус бүрт 3) эндээс тоологдоно.
+/// Оноо илгээхэд тухайн өдрийн оноо аваагүй (scoredAt = null) тоглолтыг "оноотой" болгоно.
+model GamePlay {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      GameKind
+  createdAt DateTime  @default(now())
+  scoredAt  DateTime?
+
+  @@index([userId, game, createdAt])
+  @@map("game_plays")
 }
 
 /// Хэрэглэгч бүрийн тоглоом тус бүрийн шилдэг оноо — leaderboard эндээс эрэмбэлнэ

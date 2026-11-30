@@ -10,8 +10,12 @@ import {
   type GrammarLevelProgress,
   type GrammarQuizResult,
 } from '@/lib/grammar/progress';
+import { useAuthStore } from '@/store/auth-store';
 
 type Status = 'loading' | 'ready' | 'error';
+
+/** Зочны явц — бүх хичээл түгжээтэй (RuleNav guest + GuestRulePreview харуулна) */
+const GUEST_PROGRESS: GrammarLevelProgress = { isPro: false, staffAccess: false, freeRuleCount: 3, passPercent: 75, rules: {} };
 
 /**
  * DB дэх явц зөвхөн өсдөг (үзсэн, тэнцсэн, нээгдсэн нь буцахгүй; шилдэг оноо буурахгүй) тул
@@ -46,7 +50,15 @@ export function useGrammarProgress(level: GrammarLevel) {
   // Нэг хичээлийг давхар "үзсэн" гэж илгээхгүй
   const viewRequests = useRef(new Set<number>());
 
+  const isGuest = useAuthStore((s) => !s.isLoading && !s.user);
+
   const load = useCallback(async () => {
+    // Зочин — хичээлүүд бүгд түгжээтэй (нэр л харагдана), тиймээс явцыг backend-ээс асуухгүй
+    if (isGuest) {
+      setData(GUEST_PROGRESS);
+      setStatus('ready');
+      return;
+    }
     setStatus('loading');
     try {
       setData(await fetchGrammarProgress(level));
@@ -54,7 +66,7 @@ export function useGrammarProgress(level: GrammarLevel) {
     } catch {
       setStatus('error');
     }
-  }, [level]);
+  }, [level, isGuest]);
 
   useEffect(() => {
     viewRequests.current.clear();
@@ -63,6 +75,8 @@ export function useGrammarProgress(level: GrammarLevel) {
 
   const markViewed = useCallback(
     (ruleId: number) => {
+      // Зочны үзсэн төлөвийг хадгалахгүй (POST нь нэвтрэлт шаарддаг)
+      if (!useAuthStore.getState().user) return;
       const rule = data?.rules[ruleId];
       if (!rule?.canOpen || rule.viewed || viewRequests.current.has(ruleId)) return;
       viewRequests.current.add(ruleId);

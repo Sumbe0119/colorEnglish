@@ -1,7 +1,7 @@
 // frontend/src/components/placement/placement-header.tsx
 'use client';
 
-import Image from 'next/image';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from 'next/link';
 import { ArrowRight, LayoutDashboard } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
@@ -13,8 +13,8 @@ export function PlacementHeader({ label = 'Түвшин тогтоох тест'
   return (
     <header className="sticky top-0 z-40 border-b border-ink-700 bg-ink-950/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="relative block h-8 w-[140px] sm:h-9 sm:w-[160px]">
-          <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" priority />
+        <Link href="/" className="inline-flex" aria-label="Color English — нүүр">
+          <BrandLogo priority />
         </Link>
         <nav className="flex items-center gap-3 sm:gap-5">
           <span className="hidden text-xs uppercase tracking-widest text-mist-500 md:inline">{label}</span>

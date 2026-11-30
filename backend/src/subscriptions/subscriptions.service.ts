@@ -136,6 +136,14 @@ export class SubscriptionsService implements OnModuleInit, OnModuleDestroy {
     return true;
   }
 
+  /** VIP эрхтэй (эсвэл admin/editor) эсэх — тоглоомын өдрийн лимит зэрэгт ашиглана */
+  async hasProAccess(userId: string): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+    if (user?.role === 'ADMIN' || user?.role === 'EDITOR') return true;
+    const sub = await this.resolveActiveSubscription(userId).catch(() => null);
+    return this.isPro(sub);
+  }
+
   async getMine(userId: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },

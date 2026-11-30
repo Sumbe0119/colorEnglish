@@ -34,6 +34,18 @@ export class SubmitScoreDto {
   meta?: Record<string, unknown>;
 }
 
+/** Тоглолт эхлүүлэх (өдрийн лимит) */
+export class StartPlayDto {
+  @IsEnum(GameKind)
+  game!: GameKind;
+}
+
+export class PlayAllowanceQueryDto {
+  @IsOptional()
+  @IsEnum(GameKind)
+  game?: GameKind;
+}
+
 export const LEADERBOARD_SCOPES = ['ALL', ...Object.values(GameKind)] as const;
 export type LeaderboardScope = (typeof LEADERBOARD_SCOPES)[number];
 

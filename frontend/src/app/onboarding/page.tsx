@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -265,8 +265,8 @@ export default function OnboardingPage() {
     <div className="flex min-h-screen flex-col">
       {/* Logo */}
       <div className="p-8">
-        <Link href="/" className="relative block h-9 w-[160px]">
-          <Image src="/logo/logo.png" alt="Color English" fill className="object-contain object-left" priority />
+        <Link href="/" className="inline-flex" aria-label="Color English — нүүр">
+          <BrandLogo priority />
         </Link>
       </div>
 

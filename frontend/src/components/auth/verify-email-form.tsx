@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { verifyEmailSchema, VerifyEmailFormValues } from '@/lib/auth-schemas';
 import { resendVerification, verifyEmail } from '@/lib/services';
 import { getApiErrorMessage } from '@/lib/api-error';
+import { safeNextPath } from '@/lib/safe-next';
 import { useAuthStore } from '@/store/auth-store';
 import { toast } from '@/store/toast-store';
 
@@ -59,7 +60,8 @@ export function VerifyEmailForm({ email, onVerified, onBack }: VerifyEmailFormPr
       setSession(data.user, data.accessToken);
       toast.success('И-мэйл баталгаажлаа. Тавтай морил!');
       if (onVerified) onVerified();
-      else router.push('/onboarding');
+      // ?next= (жишээ нь VIP авах → /billing) байвал тийш, үгүй бол onboarding
+      else router.push(safeNextPath(params.get('next')) ?? '/onboarding');
     } catch (err) {
       setServerError(getApiErrorMessage(err, 'Код буруу эсвэл хугацаа дууссан байна'));
     }

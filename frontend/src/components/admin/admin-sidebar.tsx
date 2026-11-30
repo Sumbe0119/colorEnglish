@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from 'next/link';
 import { AdminBackToAppLink, AdminNavLinks } from '@/components/admin/admin-nav-links';
 
@@ -8,14 +8,8 @@ export function AdminSidebar({ role }: { role: string }) {
   return (
     <aside className="hidden w-[255px] shrink-0 flex-col border-r border-ink-600/80 bg-ink-900/95 lg:flex">
       <div className="border-b border-ink-700 p-5">
-        <Link href="/dashboard" className="relative mb-4 block h-8 w-[150px]">
-          <Image
-            src="/logo/logo.png"
-            alt="Color English"
-            fill
-            className="object-contain object-left"
-            priority
-          />
+        <Link href="/dashboard" className="mb-4 inline-flex" aria-label="Color English">
+          <BrandLogo size="sm" priority />
         </Link>
         <div>
           <h1 className="font-display text-lg font-semibold">Admin</h1>

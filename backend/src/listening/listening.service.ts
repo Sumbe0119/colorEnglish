@@ -62,14 +62,17 @@ export class ListeningService implements OnModuleInit {
 
   // ---------- Хэрэглэгч ----------
 
-  async listPublished(userId: string) {
+  /** userId байхгүй (зочин) бол оролдлого уншихгүй — wordDone = 0. undefined userId-г Prisma where-д хэзээ ч дамжуулахгүй (шүүлтгүй болно). */
+  async listPublished(userId: string | null | undefined) {
     const [clips, attempts] = await Promise.all([
       this.prisma.listeningClip.findMany({
         where: { isPublished: true },
         orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
         select: { id: true, title: true, description: true, youtubeId: true, startSec: true, endSec: true, levelCode: true, wordCounts: true },
       }),
-      this.prisma.listeningAttempt.findMany({ where: { userId, correct: true }, select: { clipId: true, word: true }, distinct: ['clipId', 'word'] }),
+      userId
+        ? this.prisma.listeningAttempt.findMany({ where: { userId, correct: true }, select: { clipId: true, word: true }, distinct: ['clipId', 'word'] })
+        : Promise.resolve([] as { clipId: string; word: string }[]),
     ]);
     const mastered = new Map<string, Set<string>>();
     for (const a of attempts) {
@@ -93,14 +96,17 @@ export class ListeningService implements OnModuleInit {
     });
   }
 
-  async getClip(id: string, userId: string) {
+  /** userId байхгүй (зочин) бол оролдлого уншихгүй — mastered / attempts хоосон. */
+  async getClip(id: string, userId: string | null | undefined) {
     const clip = await this.prisma.listeningClip.findFirst({ where: { id, isPublished: true } });
     if (!clip) throw new NotFoundException('Клип олдсонгүй');
-    const attempts = await this.prisma.listeningAttempt.findMany({
-      where: { userId, clipId: id },
-      orderBy: { createdAt: 'desc' },
-      select: { word: true, correct: true, expected: true, clicked: true, createdAt: true },
-    });
+    const attempts = userId
+      ? await this.prisma.listeningAttempt.findMany({
+          where: { userId, clipId: id },
+          orderBy: { createdAt: 'desc' },
+          select: { word: true, correct: true, expected: true, clicked: true, createdAt: true },
+        })
+      : [];
     const mastered = [...new Set(attempts.filter((a) => a.correct).map((a) => a.word))];
     return {
       id: clip.id,
@@ -117,14 +123,26 @@ export class ListeningService implements OnModuleInit {
     };
   }
 
-  async submitAttempt(userId: string, dto: SubmitAttemptDto) {
-    const clip = await this.prisma.listeningClip.findFirst({ where: { id: dto.clipId, isPublished: true } });
+  /** Оролдлогыг үнэлнэ (DB-д бичихгүй) */
+  private async evaluate(dto: SubmitAttemptDto) {
+    const clip = await this.prisma.listeningClip.findFirst({ where: { id: dto.clipId, isPublished: true }, select: { id: true, segments: true } });
     if (!clip) throw new NotFoundException('Клип олдсонгүй');
     const word = dto.word.trim().toLowerCase();
     const expected = countOf(clip.segments as unknown as Segment[], word);
     if (expected === 0) throw new BadRequestException('Энэ үг клипт байхгүй');
     const correct = dto.clicked === expected;
     const score = correct ? BASE_POINTS + POINTS_PER_OCCURRENCE * expected : 0;
+    return { clip, word, expected, correct, score };
+  }
+
+  /** Зочны оролдлого: ижил хэлбэрийн үр дүн, гэхдээ юу ч хадгалахгүй, оноо бүртгэхгүй (game = null). */
+  async evaluateGuestAttempt(dto: SubmitAttemptDto) {
+    const { word, expected, correct, score } = await this.evaluate(dto);
+    return { word, expected, clicked: dto.clicked, correct, score, game: null, guest: true as const };
+  }
+
+  async submitAttempt(userId: string, dto: SubmitAttemptDto) {
+    const { clip, word, expected, correct, score } = await this.evaluate(dto);
     await this.prisma.listeningAttempt.create({ data: { userId, clipId: clip.id, word, expected, clicked: dto.clicked, correct } });
     const game = score > 0 ? await this.games.submitScore(userId, GameKind.LISTENING, score, { clipId: clip.id, word, expected, clicked: dto.clicked }) : null;
     return { word, expected, clicked: dto.clicked, correct, score, game };

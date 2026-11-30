@@ -17,6 +17,15 @@ export async function login(email: string, password: string) {
 }
 
 /** Төхөөрөмжийн лимит дүүрсэн үед сонгосон төхөөрөмжүүдээс гаргаад нэвтрэх. */
+/** Google Identity Services-ийн credential (ID token)-оор нэвтрэх / бүртгүүлэх */
+export async function loginWithGoogle(credential: string) {
+  const { data } = await api.post<AuthResponse>('/auth/google', {
+    credential,
+    deviceId: getDeviceId(),
+  });
+  return data;
+}
+
 export async function loginReplace(ticket: string, revokeSessionIds: string[]) {
   const { data } = await api.post<AuthResponse>('/auth/login/replace', { ticket, revokeSessionIds });
   return data;

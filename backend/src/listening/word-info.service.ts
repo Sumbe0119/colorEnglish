@@ -98,6 +98,17 @@ export class WordInfoService {
   }
 
   /**
+   * Зочинд: кэштэй бол кэшийг, үгүй бол энгийн (basic) тайлбарыг буцаана — Claude дуудахгүй, DB-д бичихгүй.
+   * (Нийтэлсэн клипийн үгс ихэвчлэн warmAll-аар урьдчилан кэшлэгдсэн байдаг.)
+   */
+  async getForGuest(rawWord: string, context?: string): Promise<{ info: WordInfo; source: string }> {
+    const word = rawWord.trim().toLowerCase();
+    const cached = await this.prisma.listeningWordInfo.findUnique({ where: { word } });
+    if (cached) return { info: cached.info as unknown as WordInfo, source: cached.source };
+    return { info: await this.basicInfo(word, context), source: 'basic' };
+  }
+
+  /**
    * Урьдчилан бэлтгэх: клипийн санал болгох үгсийн тайлбарыг сервер дээр нэг удаа үүсгэж кэшилнэ
    * (хэрэглэгч тоглох үед Claude дуудагдахгүй). Дараалан, нэг зэрэг нэгийг л — rate limit / зардал хэмнэнэ.
    * Аль хэдийн claude тайлбартай үгийг алгасна. Буцаах: шинээр үүсгэсэн тоо.

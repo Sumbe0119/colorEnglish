@@ -7,5 +7,6 @@ import { DrawGuessGame } from '@/components/draw-guess/draw-guess-game';
 
 export default function DrawGuessPage() {
   const user = useAuthStore((s) => s.user);
-  return <DrawGuessGame userId={user?.id ?? ''} playerName={user?.firstName?.trim() || 'Та'} />;
+  // Нэвтрэх / гарахад socket-ийг шинэ таних тэмдгээр (гишүүн ↔ зочин) дахин холбоно
+  return <DrawGuessGame key={user?.id ?? 'guest'} userId={user?.id ?? ''} playerName={user?.firstName?.trim() || 'Та'} />;
 }

@@ -38,7 +38,8 @@ const KIND_PROMPT: Record<QuizKind, string> = {
 
 /** Шалгалтын оноог DB-д хадгалсан байдал ба шинээр нээгдсэн хичээлүүд */
 export type QuizSaveState = {
-  status: 'saving' | 'saved' | 'error';
+  /** guest — нэвтрээгүй тул хадгалаагүй (бүртгүүлэх урилга) */
+  status: 'saving' | 'saved' | 'error' | 'guest';
   passPercent: number;
   /** passed — энэ оролдлого тэнцсэн; lessonPassed — хичээл (өмнө нь эсвэл одоо) тэнцсэн */
   results: { ruleId: number; correct: number; total: number; passed: boolean; lessonPassed: boolean }[];
@@ -470,6 +471,25 @@ function QuizSaveBanner({
       <p className="mx-auto mt-4 flex max-w-md items-center justify-center gap-2 text-sm text-mist-400">
         <Loader2 className="h-4 w-4 animate-spin" /> Үр дүнг хадгалж байна…
       </p>
+    );
+  }
+
+  if (save.status === 'guest') {
+    const correct = save.results.reduce((s, r) => s + r.correct, 0);
+    const total = save.results.reduce((s, r) => s + r.total, 0);
+    return (
+      <div className="mx-auto mt-4 flex max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-brand/30 bg-brand/5 p-4 text-center text-sm text-mist-200">
+        <p>
+          <span className="font-display text-base font-extrabold text-mist-50">
+            {correct}/{total} зөв
+          </span>
+          <br />
+          Бүртгүүлбэл оноо тань хадгалагдаж, дараагийн хичээлүүд нээгдэнэ.
+        </p>
+        <Link href={`/register?next=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '/rule')}`} className="btn-chunky px-5 py-2 text-sm">
+          Үнэгүй бүртгүүлэх
+        </Link>
+      </div>
     );
   }
 

@@ -1,27 +1,21 @@
 // frontend/src/app/mbti/layout.tsx
+// Зан чанарын тест — үр дүнг профайлд хадгалдаг тул бүртгэл шаардана; зочинд тайлбар + урилга.
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuthStore } from '@/store/auth-store';
-import { AppShell } from '@/components/layout/app-shell';
+import { Sparkles } from 'lucide-react';
+import { AccountRequiredLayout } from '@/components/layout/guest-access';
 
 export default function MbtiLayout({ children }: { children: React.ReactNode }) {
-  const { user, isLoading } = useAuthStore();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (isLoading) return;
-    if (!user) router.push('/login?next=/mbti');
-  }, [user, isLoading, router]);
-
-  if (isLoading || !user) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
-      </div>
-    );
-  }
-
-  return <AppShell>{children}</AppShell>;
+  return (
+    <AccountRequiredLayout
+      gate={{
+        icon: Sparkles,
+        title: 'Зан чанарын тест',
+        description: 'Зан чанарын төрлөө тодорхойлж, өөрт тохирох суралцах зөвлөмж аваарай. Үр дүн профайлд тань хадгалагдана.',
+        points: ['Богино асуултууд', 'Зан чанарын төрөл, тайлбар', 'Суралцахад өгөх зөвлөмж'],
+      }}
+    >
+      {children}
+    </AccountRequiredLayout>
+  );
 }

@@ -2,7 +2,9 @@
 // Тоглоом — онлайн уралдааны Socket.IO client + backend-тэй ижил төрлүүд (backend/src/type-rush/type-rush.types.ts).
 import { io, Socket } from 'socket.io-client';
 import { api, getAccessToken, setAccessToken } from '@/lib/api';
+import type { PlayAllowance } from '@/lib/games-services';
 import type { RaceLevel } from '@/lib/type-rush';
+import { useAuthStore } from '@/store/auth-store';
 
 export type RoomStatus = 'lobby' | 'countdown' | 'racing' | 'finished';
 
@@ -47,7 +49,24 @@ export interface OpenRoomSummary {
   maxPlayers: number;
 }
 
-export type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string };
+/** code === 'DAILY_PLAY_LIMIT' үед allowance ирнэ (өдрийн тоглолт дууссан) */
+export type Ack<T> = { ok: true; data: T } | { ok: false; code: string; message: string; allowance?: PlayAllowance };
+
+/** Холбогдсон даруйд серверээс ирэх таних тэмдэг — зочинд "guest:<id>" + "Зочин 1234" */
+export interface SessionMe {
+  userId: string;
+  name: string;
+  guest: boolean;
+  guestToken?: string;
+}
+
+/** Тоглолт эхлэхэд өдрийн эрх дууссан тул сервер өрөөнөөс гаргасан ("play:limit") */
+export interface PlayLimitEvent {
+  code: string;
+  message: string;
+  allowance?: PlayAllowance;
+  roomCode: string;
+}
 
 export interface RoomStatePayload {
   room: RoomState;
@@ -80,17 +99,61 @@ export function socketBaseUrl(): string {
   return window.location.origin;
 }
 
-export function createTypeRushSocket(): Socket {
-  return io(`${socketBaseUrl()}/type-rush`, {
+const GUEST_SOCKET_TOKEN_KEY = 'ce:guest-socket';
+
+function readGuestSocketToken(): string {
+  try {
+    return sessionStorage.getItem(GUEST_SOCKET_TOKEN_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function storeGuestSocketToken(token: string) {
+  try {
+    sessionStorage.setItem(GUEST_SOCKET_TOKEN_KEY, token);
+  } catch {
+    /* хувийн горим — дахин холбогдоход шинэ зочин болно */
+  }
+}
+
+/**
+ * Онлайн тоглоомын socket-ийн handshake auth. Функц хэлбэрээр өгдөг тул дахин холбогдох бүрт шинээр уншина.
+ * - Нэвтэрсэн: access token (дууссан бол сервер UNAUTHORIZED → component refresh хийгээд дахин холбогдоно).
+ * - Нэвтрээгүй: token илгээхгүй → сервер зочин болгоно. Өмнө нь авсан guestToken-оо (sessionStorage)
+ *   илгээвэл ижил зочны id-гаа хадгалж өрөөндөө буцаж орно. localStorage-д үлдсэн хуучин token-ыг
+ *   нэвтрээгүй үед илгээхгүй (тэгвэл зочин биш "буруу token" болж татгалзагдана).
+ */
+export function gameSocketAuth(cb: (data: object) => void) {
+  const loggedIn = !!useAuthStore.getState().user;
+  const send = () => {
+    const token = loggedIn ? getAccessToken() : null;
+    cb(token ? { token } : { guestToken: readGuestSocketToken() });
+  };
+  // Нэвтэрсэн ч token алга (санах ойгоос арилсан) — зочин болж орохоос өмнө refresh хийнэ
+  if (loggedIn && !getAccessToken()) void refreshAccessToken().finally(send);
+  else send();
+}
+
+/** Онлайн тоглоомын socket — зочны guestToken-ыг "session:me"-ээс хадгална */
+export function createGameSocket(namespace: string): Socket {
+  const socket = io(`${socketBaseUrl()}${namespace}`, {
     path: '/api/socket.io',
-    // Функц хэлбэрээр өгвөл дахин холбогдох бүрт шинэ token авна
-    auth: (cb) => cb({ token: getAccessToken() ?? '' }),
+    auth: gameSocketAuth,
     withCredentials: true,
     transports: ['websocket', 'polling'],
     reconnectionAttempts: 6,
     reconnectionDelay: 800,
     autoConnect: false,
   });
+  socket.on('session:me', (me: SessionMe) => {
+    if (me?.guest && me.guestToken) storeGuestSocketToken(me.guestToken);
+  });
+  return socket;
+}
+
+export function createTypeRushSocket(): Socket {
+  return createGameSocket('/type-rush');
 }
 
 /** Access token дууссан бол refresh хийгээд true буцаана. */

@@ -23,6 +23,8 @@ import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, SectionLabel, type
 import { CarIcon, RaceScene, type CountdownStep, type RaceSceneHandle, type SceneLane } from './race-scene';
 import { ResultsPanel, formatSeconds, type StandingRow } from './results-panel';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge } from '@/components/games/play-access';
+import { bindPlaySocketEvents, canEnterMatch, handlePlayLimitAck, PlayBlockedOverlay, useOnlineMatchGate, type GamePlay } from './play-gate';
 import { TypingPanel } from './typing-panel';
 import { useTypingRace } from './use-typing-race';
 
@@ -34,18 +36,26 @@ const RESULTS_DELAY_MS = 1500;
 
 export function OnlineRace({
   playerName,
-  userId,
+  userId: accountId,
   mode,
   onMode,
   onFinale,
+  play,
 }: {
   playerName: string;
+  /** Нэвтэрсэн хэрэглэгчийн id (зочинд '') — socket холбогдмогц серверийн "session:me"-ээр солигдоно */
   userId: string;
   mode: Mode;
   onMode: (m: Mode) => void;
   /** 1-р байр — бүтэн дэлгэцийн салют */
   onFinale: () => void;
+  /** Тоглолтын эрх — тоглолтыг сервер бүртгэнэ, энд зөвхөн шалгаж блоклоно */
+  play: GamePlay;
 }) {
+  /** Өрөөн дэх өөрийн id — зочинд серверийн өгсөн "guest:<id>" */
+  const [userId, setUserId] = useState(accountId);
+  const playRef = useRef(play);
+  playRef.current = play;
   const socketRef = useRef<Socket | null>(null);
   const [conn, setConn] = useState<Conn>('connecting');
   const [connError, setConnError] = useState<string | null>(null);
@@ -130,6 +140,7 @@ export function OnlineRace({
       const prev = targetsRef.current.get(uid) ?? 0;
       if (progress > prev) targetsRef.current.set(uid, progress);
     });
+    bindPlaySocketEvents(socket, { onSelf: setUserId, onRemoved: () => setRoom(null), play: () => playRef.current });
     socket.connect();
 
     return () => {
@@ -149,7 +160,8 @@ export function OnlineRace({
     try {
       const ack = await emitAck<T>(socket, event, payload);
       if (!ack.ok) {
-        toast.error(ack.message);
+        // Өдрийн лимит — эрхийг шинэчилнэ, GamePlayBlocker тайлбарлана
+        if (!handlePlayLimitAck(ack, playRef.current)) toast.error(ack.message);
         return null;
       }
       return ack.data;
@@ -396,26 +408,42 @@ export function OnlineRace({
   }, [inRace, userId]);
 
   // ---------- Үйлдлүүд ----------
-  const createRoom = () => {
+  // Өрөөнд орох / эхлүүлэхийн өмнө эрхийг шалгана (тоглолтыг сервер уралдаан эхлэхэд бүртгэнэ)
+  const createRoom = async () => {
     unlockAudio();
-    void call<RoomState>('room:create', { level: createLevel }).then((r) => r && setRoom(r));
+    if (!(await canEnterMatch(play))) return;
+    const r = await call<RoomState>('room:create', { level: createLevel });
+    if (r) setRoom(r);
   };
-  const joinRoom = (code: string) => {
+  const joinRoom = async (code: string) => {
     unlockAudio();
     const c = code.trim().toUpperCase();
     if (c.length < 4) return toast.error('Өрөөний кодоо оруулна уу');
-    void call<RoomState>('room:join', { code: c }).then((r) => r && setRoom(r));
+    if (!(await canEnterMatch(play))) return;
+    const r = await call<RoomState>('room:join', { code: c });
+    if (r) setRoom(r);
   };
-  const leaveRoom = () => void call<null>('room:leave').then(() => setRoom(null));
+  const leaveRoom = useCallback(() => void call<null>('room:leave').then(() => setRoom(null)), [call]);
+  useOnlineMatchGate({
+    game: 'TYPE_RUSH',
+    play,
+    roomCode: room?.code ?? null,
+    inMatch: room?.status === 'countdown' || room?.status === 'racing',
+    finished: room?.status === 'finished',
+    inLobby: room?.status === 'lobby',
+    leave: leaveRoom,
+  });
   const pickLane = (lane: number) => {
     sfx.ui();
     void call<RoomState>('room:pickLane', { lane });
   };
   const setLevel = (level: RaceLevel) => void call<RoomState>('room:setLevel', { level });
-  const startRace = () => {
+  const startRace = async () => {
     if (!room) return;
     unlockAudio();
-    void call<RoomState>('room:start', { text: buildRaceText(room.level) });
+    // Эзний эрх дууссан бол өрөөнөөс гарна — GamePlayBlocker гарна (сервер ч мөн адил шалгана)
+    if (!play.isGuest && !(await play.begin({ record: false }))) return leaveRoom();
+    await call<RoomState>('room:start', { text: buildRaceText(room.level) });
   };
   const again = () => void call<RoomState>('room:again');
   const copyCode = () => {
@@ -493,6 +521,14 @@ export function OnlineRace({
     </span>
   );
 
+  // Уралдаан дууссаны дараах тайлбар — эрх дууссан бол "Цааш" дарахад GamePlayBlocker гарна
+  const doneNote = play.blocked
+    ? play.isGuest
+      ? 'Туршилтын уралдаан дууслаа. Зочны үр дүн leaderboard-д хадгалагдахгүй.'
+      : 'Өнөөдрийн тоглолт тань дууслаа.'
+    : isHost
+      ? 'Бүгд дууслаа. Дахин эхлүүлж болно.'
+      : 'Өрөөний эзэн дахин эхлүүлэхийг хүлээж байна.';
   const canType = inRace && myLane != null && myFinishMs == null && room?.status !== 'finished';
   const waitingOthers = inRace && myFinishMs != null && room?.status !== 'finished';
   const levelForScene: RaceLevel = room?.level ?? createLevel;
@@ -512,12 +548,18 @@ export function OnlineRace({
           onTap={() => canType && inputRef.current?.focus()}
         />
 
+        {/* ── Эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+        {!room && play.blocked && <PlayBlockedOverlay game="TYPE_RUSH" play={play} />}
+
         {/* ── Өрөө сонгох ── */}
-        {!room && (
+        {!room && !play.blocked && (
           <Overlay size="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <ModeSwitch mode={mode} onMode={onMode} />
-              <MuteButton />
+              <div className="flex items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
+                <MuteButton />
+              </div>
             </div>
             <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
             <h1 className="mt-1 text-center font-display text-2xl font-bold tracking-wide text-mist-50 sm:text-3xl">ОНЛАЙН УРАЛДААН</h1>
@@ -546,7 +588,7 @@ export function OnlineRace({
                     </Choice>
                   ))}
                 </div>
-                <GameButton onClick={createRoom} disabled={busy || conn !== 'online'} className="mt-3 w-full">
+                <GameButton onClick={() => void createRoom()} disabled={busy || conn !== 'online'} className="mt-3 w-full">
                   <Plus className="h-4 w-4" /> Өрөө үүсгэх
                 </GameButton>
               </div>
@@ -558,7 +600,7 @@ export function OnlineRace({
                   className="mt-2 flex gap-2"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    joinRoom(joinCode);
+                    void joinRoom(joinCode);
                   }}
                 >
                   <input
@@ -606,7 +648,7 @@ export function OnlineRace({
                       <button
                         type="button"
                         disabled={busy || conn !== 'online'}
-                        onClick={() => joinRoom(r.code)}
+                        onClick={() => void joinRoom(r.code)}
                         className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover disabled:opacity-50"
                       >
                         Нэгдэх
@@ -636,6 +678,7 @@ export function OnlineRace({
                 {room.players.length}/{room.maxPlayers} тоглогч
               </span>
               <div className="ml-auto flex items-center gap-2">
+                <PlaysLeftBadge access={play.access} />
                 <MuteButton compact />
                 <button
                   type="button"
@@ -706,7 +749,7 @@ export function OnlineRace({
                       </Choice>
                     ))}
                   </div>
-                  <GameButton onClick={startRace} disabled={busy || conn !== 'online'} className="px-6 py-3">
+                  <GameButton onClick={() => void startRace()} disabled={busy || conn !== 'online'} className="px-6 py-3">
                     <Flag className="h-4 w-4" /> Уралдаан эхлэх
                   </GameButton>
                 </div>
@@ -740,16 +783,16 @@ export function OnlineRace({
                   totalChars={text.length}
                   timedOut={myLane != null}
                   standings={standings}
-                  footnote={isHost ? 'Бүгд дууслаа. Дахин эхлүүлж болно.' : 'Өрөөний эзэн дахин эхлүүлэхийг хүлээж байна.'}
+                  footnote={doneNote}
                   actions={
                     <>
-                      {isHost && (
+                      {isHost && !play.blocked && (
                         <GameButton onClick={again} disabled={busy || room.status !== 'finished'} autoFocus>
                           <RefreshCw className="h-4 w-4" /> Дахин уралдах
                         </GameButton>
                       )}
-                      <GameButton onClick={leaveRoom} tone="ghost">
-                        <LogOut className="h-4 w-4" /> Өрөөнөөс гарах
+                      <GameButton onClick={leaveRoom} tone={play.blocked ? 'brand' : 'ghost'}>
+                        <LogOut className="h-4 w-4" /> {play.blocked ? 'Цааш' : 'Өрөөнөөс гарах'}
                       </GameButton>
                     </>
                   }
@@ -767,13 +810,11 @@ export function OnlineRace({
                 footnote={
                   room.status !== 'finished'
                     ? 'Бусад тоглогч бариа хүрэхийг хүлээж байна…'
-                    : isHost
-                      ? 'Бүгд дууслаа. Дахин эхлүүлж болно.'
-                      : 'Өрөөний эзэн дахин эхлүүлэхийг хүлээж байна.'
+                    : doneNote
                 }
                 actions={
                   <>
-                    {isHost && (
+                    {isHost && !play.blocked && (
                       <GameButton onClick={again} disabled={busy || room.status !== 'finished'} autoFocus>
                         <RefreshCw className="h-4 w-4" /> Дахин уралдах
                       </GameButton>
@@ -783,8 +824,8 @@ export function OnlineRace({
                         Уралдааныг үзэх
                       </GameButton>
                     )}
-                    <GameButton onClick={leaveRoom} tone="ghost">
-                      <LogOut className="h-4 w-4" /> Өрөөнөөс гарах
+                    <GameButton onClick={leaveRoom} tone={play.blocked ? 'brand' : 'ghost'}>
+                      <LogOut className="h-4 w-4" /> {play.blocked ? 'Цааш' : 'Өрөөнөөс гарах'}
                     </GameButton>
                   </>
                 }

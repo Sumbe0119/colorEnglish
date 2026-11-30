@@ -104,7 +104,8 @@ async function ensureElevenLabsEnabled() {
   return preferElevenLabs;
 }
 
-function speakBrowser(text: string, options: SpeakOptions = {}) {
+/** Зөвхөн browser TTS — нэвтрээгүй зочны demo-д ElevenLabs кредит зарцуулахгүй. */
+export function speakBrowser(text: string, options: SpeakOptions = {}) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     options.onError?.();
     return;

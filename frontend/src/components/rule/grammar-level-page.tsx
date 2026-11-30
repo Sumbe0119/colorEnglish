@@ -17,6 +17,9 @@ import { RuleDetail } from '@/components/rule/rule-detail';
 import { LockedRule } from '@/components/rule/locked-rule';
 import { PracticePicker } from '@/components/rule/practice-picker';
 import { PracticeQuiz, type QuizSaveState } from '@/components/rule/practice-quiz';
+import { useIsGuest } from '@/components/layout/guest-access';
+import { GuestRulePreview } from '@/components/rule/guest-rule-preview';
+import { usePathname } from 'next/navigation';
 import { ScrollToTopButton } from '@/components/ui/scroll-to-top-button';
 
 type Tab = 'learn' | 'practice';
@@ -71,6 +74,8 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
   const [session, setSession] = useState<Session | null>(null);
   const [quizSave, setQuizSave] = useState<QuizSave | null>(null);
   const { progress, meta, status, reload, markViewed, recordQuiz } = useGrammarProgress(level);
+  const isGuest = useIsGuest();
+  const pathname = usePathname();
   const topRef = useRef<HTMLDivElement>(null);
   const userPickedRule = useRef(false);
   // Шалгалт бүрт давтагдахгүй key — хоцорсон хадгалалтын хариу шинэ шалгалтын төлөвийг дарахгүй
@@ -179,6 +184,11 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
 
   const saveQuiz = useCallback(
     async (sessionKey: number, results: GrammarQuizResult[]) => {
+      // Зочин — DB-д хадгалахгүй, бүртгүүлэх урилга харуулна (401 → /login руу шидэхээс сэргийлнэ)
+      if (isGuest) {
+        setQuizSave({ sessionKey, results, status: 'guest', newlyUnlocked: [] });
+        return;
+      }
       setQuizSave({ sessionKey, results, status: 'saving', newlyUnlocked: [] });
       try {
         const outcome = await recordQuiz(results);
@@ -193,7 +203,7 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
         );
       }
     },
-    [recordQuiz],
+    [recordQuiz, isGuest],
   );
 
   const handleFinish = useCallback(
@@ -336,11 +346,14 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
           {tab === 'learn' && (
             <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
               <aside className="min-w-0 lg:sticky lg:top-0 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
-                <RuleNav rules={rules} activeId={activeRule.id} progress={progress} onSelect={openRule} />
+                <RuleNav rules={rules} activeId={activeRule.id} progress={progress} onSelect={openRule} guest={isGuest} />
               </aside>
 
               <div className="min-w-0">
-                {activeState?.canOpen ? (
+                {isGuest ? (
+                  // Зочин — ерөнхий сэдэв, агуулгыг л харна; хичээлийн өөрийн агуулга бүртгүүлсний дараа
+                  <GuestRulePreview key={activeRule.id} rule={activeRule} index={activeIndex} total={rules.length} />
+                ) : activeState?.canOpen ? (
                   <>
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <PartLegend compact />
@@ -397,7 +410,24 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
 
           {/* ── Шалгалт ────────────────────────────────────────────── */}
           {tab === 'practice' &&
-            (session ? (
+            (isGuest ? (
+              // Шалгалтын асуулт нь хичээлийн агуулга тул зочинд харуулахгүй
+              <div className="card-chunky mx-auto max-w-lg p-6 text-center sm:p-8">
+                <Target className="mx-auto h-8 w-8 text-brand" aria-hidden />
+                <p className="mt-4 font-display text-lg font-extrabold text-mist-50">Шалгалт бүртгүүлсний дараа нээгдэнэ</p>
+                <p className="mt-2 text-sm text-mist-300">
+                  Хичээл бүрийн дараа шалгалт өгч, оноо тань хадгалагдаж, дараагийн хичээл нээгдэнэ.
+                </p>
+                <div className="mt-6 flex justify-center gap-2">
+                  <Link href={`/register?next=${encodeURIComponent(pathname || '/rule')}`} className="btn-chunky px-5 py-2 text-sm">
+                    Бүртгүүлэх
+                  </Link>
+                  <Link href={`/login?next=${encodeURIComponent(pathname || '/rule')}`} className="btn-chunky-ghost px-5 py-2 text-sm">
+                    Нэвтрэх
+                  </Link>
+                </div>
+              </div>
+            ) : session ? (
               <PracticeQuiz
                 key={session.key}
                 questions={session.questions}

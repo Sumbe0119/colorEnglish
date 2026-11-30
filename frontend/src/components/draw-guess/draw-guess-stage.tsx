@@ -43,6 +43,8 @@ import { DrawCanvas, type CanvasHandle } from './draw-canvas';
 import { GuessFeed, type FeedItem } from './guess-feed';
 import { PlayerChips, Scoreboard } from './scoreboard';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge } from '@/components/games/play-access';
+import { PlayBlockedOverlay, type GamePlay } from '@/components/type-rush/play-gate';
 import { StudioScene, type Conn, type SceneLayout, type ScenePlayer } from './studio-scene';
 
 /** Үг сонгох хугацаа (backend CHOOSE_MS) — цагийн тойргийн хувьд */
@@ -51,6 +53,8 @@ const CHOOSE_SECONDS = 15;
 const FINISHED_OVERLAY_DELAY_MS = 1400;
 
 export type DrawGuessStageProps = {
+  /** Тоглолтын эрх — өгөхгүй бол (mock preview) хязгааргүй гэж үзнэ */
+  play?: GamePlay;
   userId: string;
   playerName: string;
   conn: Conn;
@@ -99,7 +103,8 @@ const STYLES = `
 `;
 
 export function DrawGuessStage(props: DrawGuessStageProps) {
-  const { userId, playerName, conn, connError, room, openRooms, busy, secret, feed, remaining, chooseRemaining, nextHintIn, canvasRef } = props;
+  const { play, userId, playerName, conn, connError, room, openRooms, busy, secret, feed, remaining, chooseRemaining, nextHintIn, canvasRef } = props;
+  const blocked = !!play?.blocked;
   const [joinCode, setJoinCode] = useState('');
   const [layout, setLayout] = useState<SceneLayout | null>(null);
   const [toolbarHost, setToolbarHost] = useState<HTMLElement | null>(null);
@@ -330,8 +335,11 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
               </button>
             )}
 
+            {/* ── Эрх дууссан (зочны туршилт / өдрийн лимит) ── */}
+            {!room && play && blocked && <PlayBlockedOverlay game="DRAW_GUESS" play={play} />}
+
             {/* ── Өрөөнд ороогүй ── */}
-            {!room && (
+            {!room && !blocked && (
               <Overlay wide>
                 <p className="text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Multiplayer</p>
                 <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ЗУРАГ ТААХ</h1>
@@ -350,6 +358,7 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                       <RefreshCw className="h-3.5 w-3.5" /> Дахин холбогдох
                     </button>
                   )}
+                  {play && <PlaysLeftBadge access={play.access} />}
                   <MuteButton compact />
                 </div>
 
@@ -484,7 +493,10 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                 {isHost && room.players.length < MIN_PLAYERS && (
                   <p className="mt-3 text-center text-xs text-mist-500">Кодоо найздаа илгээ — дор хаяж {MIN_PLAYERS} хүн болоход эхлүүлж болно.</p>
                 )}
-                <div className="mt-3 flex justify-center">{connBadge}</div>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  {connBadge}
+                  {play && <PlaysLeftBadge access={play.access} />}
+                </div>
               </Overlay>
             )}
 
@@ -504,16 +516,23 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                   <Scoreboard players={room.players} drawerUserId={null} userId={userId} showTurnPoints={false} />
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {isHost && (
+                  {isHost && !blocked && (
                     <GameButton onClick={withAudio(props.onAgain)} disabled={busy} autoFocus>
                       <RefreshCw className="h-4 w-4" /> Дахин тоглох
                     </GameButton>
                   )}
-                  <GameButton onClick={props.onLeaveRoom} tone="ghost" disabled={busy}>
-                    <LogOut className="h-4 w-4" /> Өрөөнөөс гарах
+                  {/* Эрх дууссан бол "Цааш" — өрөөнөөс гарч GamePlayBlocker (бүртгүүлэх / VIP) */}
+                  <GameButton onClick={props.onLeaveRoom} tone={blocked ? 'brand' : 'ghost'} disabled={busy}>
+                    <LogOut className="h-4 w-4" /> {blocked ? 'Цааш' : 'Өрөөнөөс гарах'}
                   </GameButton>
                 </div>
-                {!isHost && <p className="mt-2 text-center text-xs text-mist-500">Өрөөний эзэн дахин эхлүүлэхийг хүлээж байна.</p>}
+                {blocked ? (
+                  <p className="mt-2 text-center text-xs text-mist-400">
+                    {play?.isGuest ? 'Туршилтын тоглоом дууслаа. Зочны оноо leaderboard-д хадгалагдахгүй.' : 'Өнөөдрийн тоглолт тань дууслаа.'}
+                  </p>
+                ) : (
+                  !isHost && <p className="mt-2 text-center text-xs text-mist-500">Өрөөний эзэн дахин эхлүүлэхийг хүлээж байна.</p>
+                )}
                 <LeaderboardPanel scope="DRAW_GUESS" limit={5} compact refreshKey={1} className="mt-4" />
               </Overlay>
             )}

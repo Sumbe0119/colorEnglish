@@ -44,6 +44,33 @@ export async function submitGameScore(game: GameKind, score: number, meta?: Reco
   return data;
 }
 
+// ── Өдрийн тоглолтын лимит (backend games.service: VIP биш — тоглоом тус бүрт өдөрт 3) ──────────
+export const DAILY_PLAY_LIMIT = 'DAILY_PLAY_LIMIT';
+export const NO_ACTIVE_PLAY = 'NO_ACTIVE_PLAY';
+
+export type PlayAllowance = {
+  game: GameKind;
+  /** VIP / admin / editor */
+  unlimited: boolean;
+  limit: number;
+  used: number;
+  /** null — хязгааргүй */
+  remaining: number | null;
+  /** Дараагийн Улаанбаатарын шөнө дунд (ISO) */
+  resetsAt: string;
+};
+
+export async function fetchPlayAllowance(game: GameKind) {
+  const { data } = await api.get<PlayAllowance>('/games/plays/allowance', { params: { game } });
+  return data;
+}
+
+/** Тоглолт эхлүүлэх — эрх дууссан бол 403 { code: DAILY_PLAY_LIMIT, allowance } */
+export async function startGamePlay(game: GameKind) {
+  const { data } = await api.post<PlayAllowance>('/games/plays', { game });
+  return data;
+}
+
 export async function fetchLeaderboard(game: LeaderboardScope = 'ALL', limit = 50) {
   const { data } = await api.get<LeaderboardResult>('/games/leaderboard', { params: { game, limit } });
   return data;

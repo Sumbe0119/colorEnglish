@@ -147,8 +147,9 @@ export default function ReadingListPage() {
             const cover = resolveMediaUrl(story.coverUrl);
             const chapters = story._count.chapters;
             const words = story._count.words;
+            // Зочин өгүүллэгийн хуудсанд GuestGate (бүртгүүлэх урилга) харна
             const href = !user
-              ? `/login?next=/reading/${story.id}`
+              ? `/reading/${story.id}`
               : gamesBlocked && access?.practiceStoryId
                 ? `/reading/${access.practiceStoryId}/practice`
                 : `/reading/${story.id}`;

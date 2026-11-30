@@ -1,7 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { SentenceShowcase } from './sentence-showcase';
+import { ArrowLeft, BookOpen, Gamepad2, GraduationCap, Headphones, Trophy, type LucideIcon } from 'lucide-react';
+import { ThemeToggle } from '@/components/home/theme-toggle';
 
+/** Бүртгүүлэхгүйгээр (зочноор) нээгдэх хэсгүүд */
+const GUEST_LINKS: { href: string; label: string; desc: string; icon: LucideIcon; tone: string }[] = [
+  { href: '/rule', label: 'Дүрмийн хичээл', desc: 'A1–C1, монгол тайлбартай', icon: GraduationCap, tone: 'border-subject/50 bg-subject/15 text-subject' },
+  { href: '/reading', label: 'Өгүүллэгүүд', desc: 'Сонирхолтой өгүүллэгийн сан', icon: BookOpen, tone: 'border-verb/50 bg-verb/15 text-verb' },
+  { href: '/listening', label: 'Сонсох дасгал', desc: 'Бодит ярианы бичлэгүүд', icon: Headphones, tone: 'border-object/50 bg-object/15 text-object' },
+  { href: '/sentence-builder', label: 'Тоглоомууд', desc: 'Тоглож байгаад сурна', icon: Gamepad2, tone: 'border-modifier/50 bg-modifier/15 text-modifier' },
+  { href: '/leaderboard', label: 'Leaderboard', desc: 'Шилдэг тоглогчид', icon: Trophy, tone: 'border-brand/50 bg-brand/15 text-brand' },
+];
+
+/** Нэвтрэх / бүртгүүлэх / нууц үг сэргээх / баталгаажуулах хуудсуудын нийтлэг layout (нүүр хуудастай ижил theme) */
 export function AuthLayout({
   children,
   footerText,
@@ -14,60 +25,66 @@ export function AuthLayout({
   footerLinkHref?: string;
 }) {
   return (
-    <div className="flex min-h-screen">
-      <div className="relative hidden w-1/2 overflow-hidden border-r border-ink-700 bg-ink-950/70 lg:block">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(124,158,255,0.15), transparent 40%), radial-gradient(circle at 80% 70%, rgba(95,217,164,0.12), transparent 45%)',
-          }}
-        />
-        <div className="relative z-10 flex h-full flex-col">
-          <div className="px-12 pt-10">
-            <Link href="/" className="relative block h-10 w-[180px]">
-              <Image
-                src="/logo/logo.png"
-                alt="Color English"
-                fill
-                className="object-contain object-left"
-                priority
-              />
-            </Link>
-          </div>
-          <div className="flex-1">
-            <SentenceShowcase />
-          </div>
-          <div className="px-12 pb-10 text-xs text-mist-400">
-            21 хоног · 8 төрлийн дадлага · A1–C2 · AI багш 24/7
-          </div>
-        </div>
-      </div>
-
-      <div className="flex w-full flex-col items-center justify-center px-6 py-12 lg:w-1/2">
-        <div className="mb-10 lg:hidden">
-          <Link href="/" className="relative mx-auto block h-10 w-[180px]">
-            <Image
-              src="/logo/logo.png"
-              alt="Color English"
-              fill
-              className="object-contain"
-              priority
-            />
+    <div className="themeable min-h-screen">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2" aria-label="Color English — нүүр">
+          <Image src="/logo/mobile-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" priority />
+          <span className="font-display text-lg font-extrabold text-mist-50">
+            Color<span className="text-brand">English</span>
+          </span>
+        </Link>
+        <div className="flex items-center gap-3">
+          <ThemeToggle className="hidden sm:inline-flex" />
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-bold text-mist-300 transition-colors hover:text-mist-50">
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Нүүр хуудас
           </Link>
         </div>
+      </header>
 
-        <div className="w-full max-w-sm">{children}</div>
+      <main className="mx-auto grid max-w-6xl items-start gap-10 px-4 pb-16 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:pt-10">
+        {/* Форм — mobile дээр эхэнд */}
+        <section className="order-1 mx-auto w-full max-w-md lg:order-2">
+          <div className="card-chunky p-6 sm:p-8">{children}</div>
+          {footerText && footerLinkText && footerLinkHref ? (
+            <p className="mt-6 text-center text-sm text-mist-400">
+              {footerText}{' '}
+              <Link href={footerLinkHref} className="font-bold text-brand hover:text-brand-hover">
+                {footerLinkText}
+              </Link>
+            </p>
+          ) : null}
+        </section>
 
-        {footerText && footerLinkText && footerLinkHref ? (
-          <p className="mt-8 text-center text-sm text-mist-400">
-            {footerText}{' '}
-            <Link href={footerLinkHref} className="font-medium text-brand hover:text-brand-hover">
-              {footerLinkText}
-            </Link>
+        {/* Зочноор үзэх */}
+        <section aria-labelledby="guest-title" className="order-2 lg:order-1">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Бүртгүүлэхгүйгээр</p>
+          <h2 id="guest-title" className="text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">
+            Эхлээд үзээд, дараа нь шийд
+          </h2>
+          <p className="mt-3 max-w-md text-pretty text-mist-300">
+            Хичээл, өгүүллэг, тоглоомуудыг зочноор үзэж болно. Явцаа хадгалж, тоглоомд оноо авахдаа бүртгүүлээрэй.
           </p>
-        ) : null}
-      </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {GUEST_LINKS.map(({ href, label, desc, icon: Icon, tone }) => (
+              <li key={href}>
+                <Link href={href} className="card-chunky group flex h-full items-center gap-3 p-4 transition-colors hover:border-ink-500">
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-b-4 ${tone}`}>
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display font-extrabold text-mist-50">{label}</span>
+                    <span className="block text-xs text-mist-400">{desc}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 sm:hidden">
+            <ThemeToggle showLabels />
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

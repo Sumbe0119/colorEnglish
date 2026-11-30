@@ -9,10 +9,12 @@ import { fetchClips, type ClipSummary } from '@/lib/listening-services';
 import { formatTime, LEVEL_LABELS } from '@/lib/listening';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { PlaysLeftBadge, useGamePlayAccess } from '@/components/games/play-access';
 
 export default function ListeningPage() {
   const [clips, setClips] = useState<ClipSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { access } = useGamePlayAccess('LISTENING');
 
   useEffect(() => {
     fetchClips()
@@ -27,7 +29,10 @@ export default function ListeningPage() {
           <Headphones className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="font-display text-2xl font-semibold text-mist-50">Сонсох тоглоом</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-display text-2xl font-semibold text-mist-50">Сонсох тоглоом</h1>
+            <PlaysLeftBadge access={access} />
+          </div>
           <p className="mt-1 text-sm text-mist-400">
             Богино ярилцлага, подкаст, илтгэлийн хэсгээс нэг үг сонгоод, тэр үгийг сонсох бүртээ дар. Бичлэг дуусахад хэдэн удаа хэлэгдсэнийг
             тулгана. Үг бүрийн орчуулга, дүрэм, дуудлагыг хамт сур.

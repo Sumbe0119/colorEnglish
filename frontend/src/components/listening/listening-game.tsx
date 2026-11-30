@@ -2,17 +2,22 @@
 // "Сонсох" тоглоом — нэг клип. Урсгал: 1–4 үг сонгох → үгийн тайлбар харах → видео тоглуулж, аль үгийг сонссоноо
 // тухайн үгийн товчоор дарах → видео дуусахад үг бүрийн "нийт хэдэн удаа хэлэгдсэн / хэдэн удаа дарсан"-ыг харуулах →
 // бүгд таарвал баяр хүргэж дараагийн үгс рүү; таараагүй бол CC (хадмал) дээр үг бүрийг өөрийн өнгөөр, хаана алдсаныг харуулна.
+// Тоглолтын эрх: нэг тоглолт = нэг клипийн сесс — энэ хуудсанд анх «Эхлэх» дарахад begin() (дараагийн үгс / дахин оролдох нь
+// тэр сессийн дотор, нэмэлт тоглолт зарцуулахгүй). Зочин нэг клип туршина — үнэлгээ авна, юу ч хадгалагдахгүй.
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Captions, Check, ChevronRight, Ear, Headphones, Loader2, Pause, Play, RotateCcw, Shuffle, Trophy, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ArrowLeft, Captions, Check, ChevronRight, Ear, Headphones, Loader2, Pause, Play, RotateCcw, Shuffle, Trophy, UserPlus, X } from 'lucide-react';
 import { fetchClip, submitAttempt, type AttemptResult, type ClipDetail } from '@/lib/listening-services';
 import { formatTime, LEVEL_LABELS, matchClicks, MAX_WORDS, occurrencesOf, tokenize, WORD_COLORS, type WordOutcome } from '@/lib/listening';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { Fireworks } from '@/components/sentence-builder/fireworks';
 import { TR_STYLES } from '@/components/type-rush/game-ui';
+import { GamePlayBlocker, PlaysLeftBadge, useGamePlayAccess } from '@/components/games/play-access';
+import { useIsGuest } from '@/components/layout/guest-access';
 import { YoutubePlayer, type PlayerStatus, type YoutubePlayerHandle } from './youtube-player';
 import { WordInfoPanel } from './word-info-panel';
 import { TranscriptView } from './transcript-view';
@@ -27,6 +32,14 @@ type Outcome = {
 };
 
 export function ListeningGame({ clipId }: { clipId: string }) {
+  /** Layout (GuestFriendlyLayout) auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
+  const isGuest = useIsGuest();
+  const { access, blocked, begin } = useGamePlayAccess('LISTENING');
+  /** Энэ клипийн сесс эхэлсэн (begin() амжилттай) — дараа нь лимит 0 болсон ч сесс үргэлжилнэ */
+  const [sessionStarted, setSessionStarted] = useState(false);
+  const sessionStartedRef = useRef(false);
+  const [starting, setStarting] = useState(false);
+  const startingRef = useRef(false);
   const [clip, setClip] = useState<ClipDetail | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>('pick');
@@ -110,12 +123,28 @@ export function ListeningGame({ clipId }: { clipId: string }) {
     playerRef.current?.pause();
   }, [resetRound, words]);
 
-  const startListening = useCallback(() => {
+  const startListening = useCallback(async () => {
     unlockAudio();
+    if (!sessionStartedRef.current) {
+      // Клипийн сессийн эхний тоглолт = нэг тоглолт. Эрхгүй бол blocked болж GamePlayBlocker харагдана.
+      if (startingRef.current) return;
+      startingRef.current = true;
+      setStarting(true);
+      let ok = false;
+      try {
+        ok = await begin();
+      } finally {
+        startingRef.current = false;
+        setStarting(false);
+      }
+      if (!ok) return;
+      sessionStartedRef.current = true;
+      setSessionStarted(true);
+    }
     resetRound();
     setPhase('playing');
     playerRef.current?.restart();
-  }, [resetRound]);
+  }, [begin, resetRound]);
 
   const heard = useCallback((i: number) => {
     if (phaseRef.current !== 'playing' || i < 0 || i >= wordsRef.current.length) return;
@@ -158,10 +187,17 @@ export function ListeningGame({ clipId }: { clipId: string }) {
       ),
     ).then((subs) =>
       setOutcome((o) =>
-        o ? { ...o, submits: subs, submitError: subs.some((s) => s == null) ? 'Зарим үр дүнг серверт хадгалж чадсангүй' : null } : o,
+        o
+          ? {
+              ...o,
+              submits: subs,
+              // Зочинд юу ч хадгалагддаггүй тул "хадгалж чадсангүй" гэж харуулахгүй
+              submitError: !isGuest && subs.some((s) => s == null) ? 'Зарим үр дүнг серверт хадгалж чадсангүй' : null,
+            }
+          : o,
       ),
     );
-  }, [clip]);
+  }, [clip, isGuest]);
 
   const onStatus = useCallback(
     (s: PlayerStatus) => {
@@ -209,6 +245,17 @@ export function ListeningGame({ clipId }: { clipId: string }) {
   }, [resetRound, unmastered, words]);
 
   // ---------- Render ----------
+  // Эрх дууссан (зочны туршилт / өдрийн лимит) — сесс эхлээгүй бол тоглоомын оронд
+  if (blocked && !sessionStarted) {
+    return (
+      <div>
+        <Link href="/listening" className="inline-flex items-center gap-1.5 text-sm text-mist-400 hover:text-mist-50">
+          <ArrowLeft className="h-4 w-4" /> Бүх клип
+        </Link>
+        <GamePlayBlocker game="LISTENING" access={access} />
+      </div>
+    );
+  }
   if (loadError) {
     return (
       <div className="rounded-2xl border border-danger/40 bg-danger/10 p-6 text-center text-sm text-danger">
@@ -262,7 +309,10 @@ export function ListeningGame({ clipId }: { clipId: string }) {
         <Link href="/listening" className="inline-flex items-center gap-1.5 text-sm text-mist-400 hover:text-mist-50">
           <ArrowLeft className="h-4 w-4" /> Бүх клип
         </Link>
-        <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">{LEVEL_LABELS[clip.levelCode] ?? clip.levelCode}</span>
+        <span className="flex items-center gap-2">
+          <PlaysLeftBadge access={access} />
+          <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">{LEVEL_LABELS[clip.levelCode] ?? clip.levelCode}</span>
+        </span>
       </div>
       <h1 className="mt-2 font-display text-2xl font-semibold text-mist-50">{clip.title}</h1>
       {clip.description && <p className="mt-1 text-sm text-mist-400">{clip.description}</p>}
@@ -301,10 +351,13 @@ export function ListeningGame({ clipId }: { clipId: string }) {
                 <p className="mt-2 text-xs text-mist-500">
                   Видео эхлэхэд аль үгийг сонссоноо тэр үгийн товчоор дар (гар дээр 1–{Math.max(1, words.length)}{words.length === 1 ? ' эсвэл Space' : ''}).
                 </p>
+                {isGuest && !sessionStarted && (
+                  <p className="mt-2 text-xs text-mist-400">Зочноор нэг клип туршиж тоглоно — оноо, явц хадгалагдахгүй.</p>
+                )}
                 <button
                   type="button"
-                  onClick={startListening}
-                  disabled={status === 'loading' || status === 'error'}
+                  onClick={() => void startListening()}
+                  disabled={status === 'loading' || status === 'error' || starting}
                   className="mt-3 inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-semibold text-white shadow-[0_4px_0_#2A5BB8] transition-all hover:bg-brand-hover active:translate-y-[2px] active:shadow-[0_2px_0_#2A5BB8] disabled:opacity-50"
                 >
                   <Play className="h-5 w-5" /> {status === 'loading' ? 'Видео ачаалж байна…' : 'Эхлэх'}
@@ -406,11 +459,14 @@ export function ListeningGame({ clipId }: { clipId: string }) {
                         хэлэгдсэн <span className="font-bold text-mist-50">{r.expected}</span> · дарсан <span className="font-bold text-mist-50">{r.clicked}</span>
                       </span>
                       {r.correct ? <Check className="h-4 w-4 shrink-0 text-success" /> : <X className="h-4 w-4 shrink-0 text-danger" />}
-                      {outcome.submits[i] && outcome.submits[i]!.score > 0 && <span className="text-xs text-modifier">+{outcome.submits[i]!.score}</span>}
+                      {outcome.submits[i] && !outcome.submits[i]!.guest && outcome.submits[i]!.score > 0 && (
+                        <span className="text-xs text-modifier">+{outcome.submits[i]!.score}</span>
+                      )}
                     </li>
                   ))}
                 </ul>
                 {outcome.submitError && <p className="mt-1 text-xs text-danger">{outcome.submitError}</p>}
+                {isGuest && <GuestSignupPrompt />}
 
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                   {outcome.allCorrect && !allDone && (
@@ -429,7 +485,7 @@ export function ListeningGame({ clipId }: { clipId: string }) {
                   )}
                   <button
                     type="button"
-                    onClick={startListening}
+                    onClick={() => void startListening()}
                     className="inline-flex items-center gap-2 rounded-xl border border-ink-500 bg-ink-800 px-4 py-2.5 text-sm font-semibold text-mist-200 hover:bg-ink-700"
                   >
                     <RotateCcw className="h-4 w-4" /> Дахин оролдох
@@ -543,6 +599,33 @@ export function ListeningGame({ clipId }: { clipId: string }) {
             </>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Зочны үр дүнгийн доорх зөөлөн урилга — энэ клипийг дуустал тоглож болно, дараагийнх нь бүртгэл шаардана */
+function GuestSignupPrompt() {
+  const pathname = usePathname();
+  const next = encodeURIComponent(pathname || '/listening');
+  return (
+    <div className="mx-auto mt-4 max-w-md rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-center">
+      <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-mist-50">
+        <UserPlus className="h-4 w-4 text-brand" aria-hidden /> Зочноор тоглож байна — оноо хадгалагдахгүй
+      </p>
+      <p className="mt-1 text-xs text-mist-300">
+        Энэ клипийг дуустал туршиж болно. Үнэгүй бүртгүүлбэл өдөр бүр 3 клип, эзэмшсэн үг тань хадгалагдаж, оноо leaderboard-д орно.
+      </p>
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        <Link href={`/register?next=${next}`} className="inline-flex items-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover">
+          Үнэгүй бүртгүүлэх
+        </Link>
+        <Link
+          href={`/login?next=${next}`}
+          className="inline-flex items-center rounded-xl border border-ink-500 bg-ink-800 px-4 py-2 text-sm font-semibold text-mist-200 hover:bg-ink-700"
+        >
+          Нэвтрэх
+        </Link>
       </div>
     </div>
   );

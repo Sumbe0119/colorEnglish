@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { formatMnt, getPricingPlans, type PricingPlan } from "@/lib/billing-services";
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/store/auth-store";
 
 function formatDuration(days: number) {
   if (days % 30 === 0) {
@@ -25,18 +26,23 @@ export function PublicPricingGrid({
   /** 0-based; default 2 дахь багцыг онцлох */
   highlightIndex?: number;
 }) {
+  // Нэвтэрсэн бол шууд төлбөрийн хуудас руу, зочныг бүртгүүлсний дараа тийш нь
+  const user = useAuthStore((s) => s.user);
   const [plans, setPlans] = useState<PricingPlan[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setFailed(false);
     (async () => {
       try {
         const data = await getPricingPlans();
         if (!cancelled) setPlans(data);
       } catch {
-        if (!cancelled) setError("Багцын мэдээлэл ачаалж чадсангүй");
+        if (!cancelled) setFailed(true);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -44,22 +50,38 @@ export function PublicPricingGrid({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   if (loading) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+      <div role="status" className="flex justify-center py-12">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" aria-hidden />
+        <span className="sr-only">Багцын мэдээлэл ачаалж байна</span>
       </div>
     );
   }
 
-  if (error) {
-    return <p className="text-center text-sm text-mist-400">{error}</p>;
+  if (failed) {
+    return (
+      <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6 text-center">
+        <p className="text-sm text-mist-300">Багцын мэдээлэл түр харагдахгүй байна. Интернэт холболтоо шалгаад дахин оролдоно уу.</p>
+        <button
+          type="button"
+          onClick={() => setAttempt((n) => n + 1)}
+          className="mt-4 rounded-xl border border-ink-600 px-4 py-2 text-sm font-medium text-mist-200 transition-colors hover:bg-ink-700"
+        >
+          Дахин ачаалах
+        </button>
+      </div>
+    );
   }
 
   if (plans.length === 0) {
-    return <p className="text-center text-sm text-mist-400">Идэвхтэй багц байхгүй. Admin → Төлбөрийн багц хэсгээс тохируулна уу.</p>;
+    return (
+      <div className="rounded-2xl border border-ink-700 bg-ink-800 p-6 text-center">
+        <p className="text-sm text-mist-300">Одоогоор нээлттэй багц алга. Удахгүй нэмэгдэнэ.</p>
+      </div>
+    );
   }
 
   return (
@@ -73,33 +95,36 @@ export function PublicPricingGrid({
         return (
           <div
             key={plan.id}
-            className={`flex flex-col justify-between rounded-2xl border p-7 ${highlight ? "border-brand bg-brand/5" : "border-ink-700 bg-ink-800"}`}
+            className={`flex flex-col justify-between rounded-3xl border-2 border-b-[5px] p-7 ${highlight ? "border-brand bg-brand/5" : "border-ink-700 bg-ink-800"}`}
           >
             <div>
               {highlight && (
                 <p className="mb-4 inline-block rounded-full bg-brand/20 px-3 py-1 text-xs font-medium text-brand">Санал болгох</p>
               )}
               <h3 className="mb-1 font-display text-xl font-semibold text-mist-50">{plan.name}</h3>
-              {plan.discountPercent > 0 && <p className="text-sm text-mist-500 line-through">{formatMnt(plan.priceMnt)}</p>}
+              {plan.discountPercent > 0 && <p className="text-sm text-mist-400 line-through">{formatMnt(plan.priceMnt)}</p>}
               <p className="mb-1 font-display text-3xl font-semibold text-mist-50">{formatMnt(plan.amountMnt)}</p>
               <p className="mb-1 text-xs text-mist-400">{formatDuration(plan.durationDays)}</p>
-              {plan.discountPercent > 0 && <p className="mb-2 text-xs font-medium text-emerald-400">−{plan.discountPercent}% хямдрал</p>}
+              {plan.discountPercent > 0 && <p className="mb-2 text-xs font-medium text-success">−{plan.discountPercent}% хямдрал</p>}
               {plan.description && <p className="mt-3 text-sm leading-relaxed text-mist-300">{plan.description}</p>}
               <ul className="mb-8 mt-4 space-y-2">
-                <li className="flex items-start gap-2 text-sm text-mist-300">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-                  Бүх өгүүллэг нээлттэй
-                </li>
-                <li className="flex items-start gap-2 text-sm text-mist-300">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-                  {plan.durationDays} хоног VIP
-                </li>
+                {[
+                  "Бүх өгүүллэг нээлттэй",
+                  "A1–C1 бүх дүрмийн хичээл",
+                  "Тоглоом хязгааргүй (VIP биш: өдөрт 3)",
+                  `${plan.durationDays} хоног VIP`,
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-sm text-mist-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
+                    {f}
+                  </li>
+                ))}
               </ul>
             </div>
             <Link
-              href={ctaHref}
+              href={user ? "/billing" : ctaHref}
               className={`block rounded-xl px-5 py-3 text-center text-sm font-semibold transition-colors ${
-                highlight ? "bg-brand text-ink-950 hover:bg-brand-hover" : "border border-ink-600 text-mist-200 hover:bg-ink-700"
+                highlight ? "btn-chunky w-full" : "btn-chunky-ghost w-full"
               }`}
             >
               {ctaLabel}

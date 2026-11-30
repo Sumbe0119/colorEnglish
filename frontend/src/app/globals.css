@@ -15,6 +15,80 @@
     --ce-scroll-track: transparent;
     --ce-scroll-thumb: rgba(42, 58, 85, 0.85);
     --ce-scroll-thumb-hover: rgba(79, 140, 255, 0.55);
+
+    /* Tailwind өнгөний token-ууд (RGB гурвал) — бараан theme (апп даяар анхдагч) */
+    --c-ink-950: 7 10 18;
+    --c-ink-900: 12 18 32;
+    --c-ink-800: 20 28 46;
+    --c-ink-700: 30 42 64;
+    --c-ink-600: 42 58 85;
+    --c-ink-500: 61 80 112;
+    --c-mist-500: 107 122 148;
+    --c-mist-400: 139 155 181;
+    --c-mist-300: 168 182 204;
+    --c-mist-200: 205 214 228;
+    --c-mist-100: 230 236 245;
+    --c-mist-50: 245 248 252;
+    --c-subject: 110 168 255;
+    --c-verb: 255 154 107;
+    --c-object: 61 220 151;
+    --c-modifier: 255 209 102;
+    --c-brand: 79 140 255;
+    --c-brand-hover: 107 160 255;
+    --c-brand-muted: 26 51 95;
+    --c-brand-shade: 47 99 200;
+    --c-danger: 255 107 122;
+    --c-success: 61 220 151;
+    --c-warning: 255 176 32;
+    /* body-ийн цэгэн хээ */
+    --c-dot: 255 255 255 / 0.14;
+    color-scheme: dark;
+  }
+
+  /*
+   * Цайвар theme — бүх апп html[data-theme]-ийг дагана (ThemeProvider: light/dark/system; init script <head>-д).
+   * :root дээр тавьдаг тул body-д залгагддаг portal (modal, toast) ч дагана.
+   * Бүх ink/mist token эсрэгээр эргэнэ: ink-950 = хуудасны дэвсгэр (цагаан), mist-50 = хамгийн бараан текст.
+   * Өнгөт token-ууд цагаан дээр ≥ 4.5:1 contrast-тай бараан хувилбартай.
+   * .theme-light — data-theme-ээс үл хамааран үргэлж цайвар байх хэсэгт.
+   */
+  :root[data-theme='light'],
+  .theme-light {
+    color-scheme: light;
+    --c-dot: 15 23 42 / 0.07;
+    --ce-scroll-thumb: rgba(148, 163, 184, 0.7);
+    --ce-scroll-thumb-hover: rgba(37, 99, 235, 0.55);
+    --c-ink-950: 255 255 255;
+    --c-ink-900: 246 247 251;
+    --c-ink-800: 255 255 255;
+    --c-ink-700: 227 231 239;
+    --c-ink-600: 205 213 225;
+    --c-ink-500: 169 180 198;
+    --c-mist-500: 100 116 139;
+    --c-mist-400: 82 96 117;
+    --c-mist-300: 64 78 99;
+    --c-mist-200: 51 65 85;
+    --c-mist-100: 30 41 59;
+    --c-mist-50: 15 23 42;
+    --c-subject: 37 99 235;
+    --c-verb: 194 65 12;
+    --c-object: 4 120 87;
+    --c-modifier: 161 98 7;
+    --c-brand: 37 99 235;
+    --c-brand-hover: 29 78 216;
+    --c-brand-muted: 219 234 254;
+    --c-brand-shade: 30 64 175;
+    --c-danger: 220 38 38;
+    --c-success: 4 120 87;
+    --c-warning: 180 83 9;
+  }
+
+  /* .theme-light нь html-ээс тусдаа элемент дээр байвал өөрийн дэвсгэр, өнгийг тавина */
+  .theme-light {
+    color: rgb(var(--c-mist-50));
+    background-color: rgb(var(--c-ink-950));
+    background-image: radial-gradient(rgb(var(--c-dot)) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   html {
@@ -23,9 +97,9 @@
 
   body {
     @apply text-mist-50 font-body antialiased;
-    /* n8n canvas шиг — хар бараан дэвсгэр + жижиг цагаан точкууд */
-    background-color: #070a12;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    /* n8n canvas шиг — дэвсгэр + жижиг точкууд (theme-ээр солигдоно) */
+    background-color: rgb(var(--c-ink-950));
+    background-image: radial-gradient(rgb(var(--c-dot)) 1px, transparent 1px);
     background-size: 22px 22px;
     background-attachment: fixed;
   }
@@ -92,6 +166,46 @@
     @apply rounded-xl border border-ink-600/70 bg-ink-800/80;
   }
 
+  /*
+   * Тоглоомжуулсан "chunky" товч: доод ирмэг нь хатуу сүүдэр, дарахад доош сууна.
+   * Зөвхөн transform + box-shadow transition хийнэ (reduced-motion үед globals дүрмээр унтарна).
+   */
+  .btn-chunky {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-brand px-6 py-3 font-display text-base font-extrabold text-ink-950;
+    box-shadow: 0 4px 0 0 rgb(var(--c-brand-shade));
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  .btn-chunky:hover {
+    @apply bg-brand-hover;
+  }
+  .btn-chunky:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 rgb(var(--c-brand-shade));
+  }
+
+  /* Хоёрдогч chunky товч — хүрээтэй */
+  .btn-chunky-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-ink-600 bg-ink-900 px-6 py-3 font-display text-base font-extrabold text-mist-100;
+    box-shadow: 0 4px 0 0 rgb(var(--c-ink-600));
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  .btn-chunky-ghost:hover {
+    @apply bg-ink-800;
+  }
+  .btn-chunky-ghost:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 rgb(var(--c-ink-600));
+  }
+
+  /* Бөөрөнхий, зузаан хүрээтэй card — доод ирмэг илүү зузаан */
+  .card-chunky {
+    @apply rounded-3xl border-2 border-b-[5px] border-ink-700 bg-ink-800;
+  }
+
   /* Гол контентын scroll бүс */
   .ce-scroll {
     scrollbar-gutter: stable;
@@ -121,4 +235,171 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Фонтууд — fontpool-оор self-host хийсэн (public/fonts). Монгол Ө/Ү нь cyrillic-ext subset-д байдаг.
+ * Andika: бичвэр, UI (SIL, уншиж сурагчдад зориулсан). Nunito 700/800: гарчиг (бөөрөнхий, найрсаг).
+ */
+
+/* Andika — via fontsource */
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-normal-cyrillic-f8bcc94b.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-normal-cyrillic-b258251b.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-italic-cyrillic-2842bc6b.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-italic-cyrillic-9a7b896b.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-normal-cyrillic-ext-144c33c6.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-normal-cyrillic-ext-48593a8b.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-italic-cyrillic-ext-0703c233.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-italic-cyrillic-ext-203d838a.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-normal-latin-e4fe2ae5.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-normal-latin-caccb8d9.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-italic-latin-38d9f1e2.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-italic-latin-4f923fb1.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-normal-latin-ext-2607e0a3.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-normal-latin-ext-92800f89.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/andika-400-italic-latin-ext-0582a9dd.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Andika';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/andika-700-italic-latin-ext-b80f6cf3.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Nunito — via fontshare */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/nunito-700-normal-0a5a4485.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/nunito-800-normal-a8e33b62.woff2') format('woff2');
 }
