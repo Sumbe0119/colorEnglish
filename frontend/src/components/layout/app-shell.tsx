@@ -3,7 +3,8 @@
 // app/(app)/layout.tsx нэг л удаа render хийдэг тул хуудас солигдоход sidebar-ын төлөв хадгалагдана.
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, LogOut, Menu, X } from "lucide-react";
@@ -18,6 +19,7 @@ import { GuestShellCta } from "@/components/layout/guest-shell-cta";
 import { VipUpsellCard } from "@/components/billing/vip-upsell-card";
 import { ThemeToggle } from "@/components/home/theme-toggle";
 import { AppNav } from "@/components/layout/app-nav";
+import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button";
 
 /** Лого — үргэлж нийтийн нүүр хуудас руу */
 function HomeLogoLink({ priority }: { priority?: boolean }) {
@@ -68,11 +70,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
   // Хуудас солигдоход mobile цэсийг хаана
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  // Esc дарахад mobile цэсийг хаана
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen]);
 
   const handleLogoutConfirm = async () => {
     setLoggingOut(true);
@@ -146,45 +159,62 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
 
         <main
+          ref={mainRef}
           className={`ce-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto ${isImmersiveReader ? "p-0 md:p-10" : "p-4 sm:p-6 md:p-10"}`}
         >
           <div className={`mx-auto ${isImmersiveReader ? "max-w-none md:max-w-6xl" : "max-w-6xl"}`}>{children}</div>
         </main>
+        {/* Бүтэн дэлгэцийн уншигчид өөрийн удирдлагатай тул давхардуулахгүй */}
+        {!isImmersiveReader && <ScrollToTopButton scrollerRef={mainRef} />}
       </div>
 
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-[90] flex justify-end bg-ink-950/75 backdrop-blur-sm lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Цэс"
-        >
-          <div className="flex h-full w-[80%] max-w-[300px] flex-col bg-ink-900 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex shrink-0 items-center justify-between border-b border-ink-600/80 p-4">
-              <HomeLogoLink />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-mist-400 hover:bg-ink-800 hover:text-mist-50"
-                aria-label="Хаах"
-              >
-                <X className="h-4 w-4" aria-hidden />
-              </button>
-            </div>
-            <div className="ce-scroll flex-1 overflow-y-auto">
-              <AppNav onNavigate={() => setMobileMenuOpen(false)} />
-            </div>
-            <ShellFooter
-              onNavigate={() => setMobileMenuOpen(false)}
-              onLogout={() => {
-                setMobileMenuOpen(false);
-                setLogoutOpen(true);
-              }}
-            />
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="app-drawer-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[90] flex justify-end bg-ink-950/75 backdrop-blur-sm lg:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Цэс"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
+              className="flex h-full w-[80%] max-w-[300px] flex-col bg-ink-900 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-ink-600/80 p-4">
+                <HomeLogoLink />
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg p-1.5 text-mist-400 hover:bg-ink-800 hover:text-mist-50"
+                  aria-label="Хаах"
+                >
+                  <X className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+              <div className="ce-scroll flex-1 overflow-y-auto">
+                <AppNav onNavigate={() => setMobileMenuOpen(false)} />
+              </div>
+              <ShellFooter
+                onNavigate={() => setMobileMenuOpen(false)}
+                onLogout={() => {
+                  setMobileMenuOpen(false);
+                  setLogoutOpen(true);
+                }}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <ConfirmDialog
         open={logoutOpen}

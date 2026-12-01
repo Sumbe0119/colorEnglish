@@ -20,7 +20,6 @@ import { PracticeQuiz, type QuizSaveState } from '@/components/rule/practice-qui
 import { useIsGuest } from '@/components/layout/guest-access';
 import { GuestRulePreview } from '@/components/rule/guest-rule-preview';
 import { usePathname } from 'next/navigation';
-import { ScrollToTopButton } from '@/components/ui/scroll-to-top-button';
 
 type Tab = 'learn' | 'practice';
 
@@ -461,7 +460,6 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
         </>
       )}
 
-      <ScrollToTopButton targetRef={topRef} />
     </section>
   );
 }

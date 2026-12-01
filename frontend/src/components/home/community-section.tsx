@@ -1,16 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
-import { api } from "@/lib/api";
-
-/** GET /public/home-stats — нэвтрэлтгүй; зөвхөн нэрийн эхний үг + оноо (backend games.service publicHomeStats) */
-type HomeStats = {
-  totalLearners: number;
-  totalPlayers: number;
-  topPlayers: { rank: number; name: string; score: number; games: number }[];
-};
+import { useHomeStats } from "@/components/home/use-home-stats";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 const AVATAR_TONES = ["bg-subject/15 text-subject", "bg-verb/15 text-verb", "bg-object/15 text-object", "bg-modifier/15 text-modifier", "bg-brand/15 text-brand"];
@@ -19,23 +11,7 @@ const fmt = (n: number) => n.toLocaleString("mn-MN");
 
 /** Нийт суралцагч, тоглогч, leaderboard-ын эхний 5 — минимал */
 export function CommunitySection() {
-  const [stats, setStats] = useState<HomeStats | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    api
-      .get<HomeStats>("/public/home-stats")
-      .then(({ data }) => {
-        if (!cancelled) setStats(data);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { stats, failed } = useHomeStats();
 
   // Статистик ирээгүй бол хэсгийг бүхэлд нь нууна (хоосон тоо харуулахгүй)
   if (failed) return null;

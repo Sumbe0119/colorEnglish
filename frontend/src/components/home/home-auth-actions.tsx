@@ -40,7 +40,7 @@ export function HomeMobileAuth({ onNavigate }: { onNavigate: () => void }) {
   const signedIn = useSignedIn();
   if (signedIn) {
     return (
-      <div className="mx-auto mb-5 max-w-6xl sm:hidden">
+      <div className="mb-3">
         <Link href="/dashboard" onClick={onNavigate} className="btn-chunky flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm">
           <LayoutDashboard className="h-4 w-4" aria-hidden />
           Миний самбар
@@ -49,7 +49,7 @@ export function HomeMobileAuth({ onNavigate }: { onNavigate: () => void }) {
     );
   }
   return (
-    <div className="mx-auto mb-5 grid max-w-6xl grid-cols-2 gap-3 sm:hidden">
+    <div className="mb-3 grid grid-cols-2 gap-2">
       <Link href="/login" onClick={onNavigate} className="btn-chunky-ghost px-4 py-2.5 text-sm">
         Нэвтрэх
       </Link>
