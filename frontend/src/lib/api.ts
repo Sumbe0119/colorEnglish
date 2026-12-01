@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { isGuestBrowsablePath } from '@/lib/app-routes';
 
 const TOKEN_KEY = 'ce_access_token';
 
@@ -53,25 +54,8 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-/**
- * Зочин (нэвтрээгүй) ч үзэж болох хэсгүүд — session дууссан үед /login руу шидэхгүй, зочноор үргэлжилнэ.
- * Layout-ууд: app/{rule,reading,listening,leaderboard,sentence-builder,type-rush,draw-guess,tug-of-war,mbti}.
- */
-const GUEST_BROWSABLE_PREFIXES = [
-  '/rule',
-  '/reading',
-  '/listening',
-  '/leaderboard',
-  '/sentence-builder',
-  '/type-rush',
-  '/draw-guess',
-  '/tug-of-war',
-  '/mbti',
-];
-
-function isGuestBrowsable(path: string) {
-  return GUEST_BROWSABLE_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
-}
+/** Зочин (нэвтрээгүй) ч үзэж болох хэсгүүд — session дууссан үед /login руу шидэхгүй, зочноор үргэлжилнэ (lib/app-routes.ts) */
+const isGuestBrowsable = isGuestBrowsablePath;
 
 let isRefreshing = false;
 let lastActiveLimitToastAt = 0;

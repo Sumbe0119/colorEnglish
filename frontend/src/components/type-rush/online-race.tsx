@@ -561,8 +561,7 @@ export function OnlineRace({
                 <MuteButton />
               </div>
             </div>
-            <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
-            <h1 className="mt-1 text-center font-display text-2xl font-bold tracking-wide text-mist-50 sm:text-3xl">ОНЛАЙН УРАЛДААН</h1>
+            <h1 className="mt-4 text-center font-display text-2xl font-bold tracking-wide text-mist-50 sm:text-3xl">ОНЛАЙН УРАЛДААН</h1>
             <p className="mt-2 text-center text-sm text-mist-300">5 хүртэл хүн нэг өрөөнд уралдана.</p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               {connBadge}
@@ -595,7 +594,6 @@ export function OnlineRace({
 
               <div className="rounded-xl border border-ink-600/70 bg-ink-800/50 p-3">
                 <SectionLabel>Кодоор нэгдэх</SectionLabel>
-                <p className="mt-1 text-[11px] text-mist-500">5 оронтой код оруул.</p>
                 <form
                   className="mt-2 flex gap-2"
                   onSubmit={(e) => {

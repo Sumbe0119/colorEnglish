@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { HomeMobileAuth } from "@/components/home/home-auth-actions";
 import { Menu, X } from "lucide-react";
 import { HOME_NAV_GROUPS } from "@/components/home/home-nav-links";
 import { ThemeToggle } from "@/components/home/theme-toggle";
@@ -48,14 +49,7 @@ export function HomeMobileNav() {
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b-2 border-ink-700 bg-ink-950 px-4 py-4 lg:hidden"
       >
         {/* Утсан дээр header-т "Нэвтрэх" харагдахгүй тул drawer-ийн хамгийн дээр — гүйлгэхгүйгээр харагдана */}
-        <div className="mx-auto mb-5 grid max-w-6xl grid-cols-2 gap-3 sm:hidden">
-          <Link href="/login" onClick={close} className="btn-chunky-ghost px-4 py-2.5 text-sm">
-            Нэвтрэх
-          </Link>
-          <Link href="/register" onClick={close} className="btn-chunky px-4 py-2.5 text-sm">
-            Бүртгүүлэх
-          </Link>
-        </div>
+        <HomeMobileAuth onNavigate={close} />
         <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2">
           {HOME_NAV_GROUPS.map((g) => (
             <section key={g.id} aria-labelledby={`${panelId}-${g.id}`}>

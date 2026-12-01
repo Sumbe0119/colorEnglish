@@ -16,12 +16,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Check,
-  Flame,
   Keyboard,
   LayoutGrid,
   Lightbulb,
   Lock,
-  MousePointerClick,
   Play,
   RotateCcw,
   Skull,
@@ -68,6 +66,7 @@ import {
   type SubmitScoreResult,
 } from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { StartMore, StartRules } from '@/components/games/start-more';
 import { GamePlayBlocker, PlaysLeftBadge, useGamePlayAccess } from '@/components/games/play-access';
 import { useIsGuest } from '@/components/layout/guest-access';
 import { Fireworks } from './fireworks';
@@ -197,7 +196,7 @@ function GameButton({
 }
 
 function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; onFinale: () => void }) {
-  /** Layout (GuestFriendlyLayout) auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
+  /** (app)/layout auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
   const isGuest = useIsGuest();
   const { access, blocked, begin, refresh } = useGamePlayAccess('SENTENCE_BUILDER');
   /** begin() хүлээж байх үед давхар дарахаас сэргийлнэ */
@@ -720,84 +719,72 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
         {/* ── Эхлэх дэлгэц ── */}
         {phase === 'idle' && !blocked && (
           <Overlay wide>
-            <div className="flex justify-center">
+            <div className="flex items-center justify-between gap-2">
               <PlaysLeftBadge access={access} />
+              <MuteButton />
             </div>
-            <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
-            <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ӨГҮҮЛБЭР БҮТЭЭХ</h1>
-            <p className="mt-3 text-center text-sm text-mist-300">
-              Бэлэн үү, <span className="font-semibold text-mist-50">{playerName}</span>? Level {level} — {levelInfo(level).title}. Роботоо {ROUNDS_PER_GAME} тавцан давуул.
-            </p>
+            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ӨГҮҮЛБЭР БҮТЭЭХ</h1>
+            <p className="mt-1 text-center text-sm text-mist-300">Үгсийг зөв дарааллаар дарж өгүүлбэр бүтээ.</p>
 
-            {/* Дүрэм — богино, нэг мөрт */}
-            <div className="mt-4 grid gap-1.5 text-xs text-mist-300 sm:grid-cols-2">
-              <Rule icon={<MousePointerClick className="h-3.5 w-3.5 text-subject" />}>Үгсийг зөв дарааллаар дарж өгүүлбэр бүтээ.</Rule>
-              <Rule icon={<Flame className="h-3.5 w-3.5 text-verb" />}>{ROUNDS_PER_GAME} тавцан бүгд нэг level. Давбал дараагийн level нээгдэж үг нэмэгдэнэ.</Rule>
-              <Rule icon={<Skull className="h-3.5 w-3.5 text-danger" />}>Цаг дуусвал робот унана. Tip = {POINTS_WITH_TIP} оноо.</Rule>
-              <Rule icon={<Check className="h-3.5 w-3.5 text-success" />}>Алдаагүй бүтээсэн өгүүлбэр дахин ирэхгүй.</Rule>
+            {/* Level сонгох — нүд бүрийн ногоон дүүргэлт = эзэмшсэн өгүүлбэр */}
+            <div className="mt-5 grid grid-cols-10 gap-1" role="radiogroup" aria-label="Level сонгох">
+              {masteryByLevel(masteredRef.current).map((lv) => {
+                const k = lv.total ? lv.done / lv.total : 0;
+                const locked = lv.level > unlocked;
+                const active = lv.level === level;
+                return (
+                  <button
+                    key={lv.level}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    disabled={locked}
+                    onClick={() => setLevel(lv.level)}
+                    className={`group text-center transition-opacity ${locked ? 'cursor-not-allowed opacity-40' : ''}`}
+                    title={locked ? `Level ${lv.level}: өмнөх level-ийг давбал нээгдэнэ` : `Level ${lv.level} · ${levelInfo(lv.level).title}: ${lv.done}/${lv.total}`}
+                  >
+                    <div
+                      className={`relative h-7 w-full overflow-hidden rounded-md border bg-ink-900 ${
+                        active ? 'border-brand ring-2 ring-brand/50' : 'border-transparent group-hover:border-ink-500'
+                      }`}
+                    >
+                      <div className="w-full bg-success/70" style={{ height: `${Math.round(k * 100)}%`, marginTop: `${Math.round((1 - k) * 100)}%` }} />
+                      {locked && <Lock className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 text-mist-400" />}
+                    </div>
+                    <span className={`text-[9px] ${active ? 'font-semibold text-brand' : 'text-mist-500'}`}>{lv.level}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-5 flex justify-center">
               <GameButton onClick={() => void startGame(level)} disabled={starting} autoFocus className="px-8 py-3 text-base">
                 <Play className="h-5 w-5" /> ТОГЛОХ · LEVEL {level}
               </GameButton>
-              <MuteButton />
             </div>
-            {isGuest && (
-              <p className="mt-3 text-center text-xs text-mist-400">Зочноор нэг удаа туршиж тоглоно — оноо, эзэмшил хадгалагдахгүй.</p>
-            )}
             {best && !isGuest && (
-              <p className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-xs text-modifier">
+              <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs text-modifier">
                 <Trophy className="h-3.5 w-3.5" />
                 Шилдэг: {best.score} оноо · {best.correct}/{ROUNDS_PER_GAME} тавцан
               </p>
             )}
 
-            {/* Level сонгох + эзэмшсэн өгүүлбэрийн явц — level бүрээр */}
-            <div className="mt-4 rounded-xl border border-ink-600/70 bg-ink-800/50 px-3 py-2.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold uppercase tracking-wider text-mist-400">Level сонгох · эзэмшсэн өгүүлбэр</span>
-                <span className="font-mono text-mist-200">
-                  {masteredCount}/{SENTENCE_PUZZLES.length}
-                </span>
-              </div>
-              <div className="mt-2 grid grid-cols-10 gap-1" role="radiogroup" aria-label="Level сонгох">
-                {masteryByLevel(masteredRef.current).map((lv) => {
-                  const k = lv.total ? lv.done / lv.total : 0;
-                  const locked = lv.level > unlocked;
-                  const active = lv.level === level;
-                  return (
-                    <button
-                      key={lv.level}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      disabled={locked}
-                      onClick={() => setLevel(lv.level)}
-                      className={`group text-center transition-opacity ${locked ? 'cursor-not-allowed opacity-40' : ''}`}
-                      title={locked ? `Level ${lv.level}: өмнөх level-ийг давбал нээгдэнэ` : `Level ${lv.level} · ${levelInfo(lv.level).title}: ${lv.done}/${lv.total}`}
-                    >
-                      <div
-                        className={`relative h-7 w-full overflow-hidden rounded-md border bg-ink-900 ${
-                          active ? 'border-brand ring-2 ring-brand/50' : 'border-transparent group-hover:border-ink-500'
-                        }`}
-                      >
-                        <div className="w-full bg-success/70" style={{ height: `${Math.round(k * 100)}%`, marginTop: `${Math.round((1 - k) * 100)}%` }} />
-                        {locked && <Lock className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 text-mist-400" />}
-                      </div>
-                      <span className={`text-[9px] ${active ? 'font-semibold text-brand' : 'text-mist-500'}`}>{lv.level}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <StartMore>
+              <StartRules
+                items={[
+                  `Level ${level} — ${levelInfo(level).title}. Роботоо ${ROUNDS_PER_GAME} тавцан давуул; давбал дараагийн level нээгдэнэ.`,
+                  `Цаг дуусвал робот унана. Tip ашиглавал ${POINTS_WITH_TIP} оноо.`,
+                  'Алдаагүй бүтээсэн өгүүлбэр дахин ирэхгүй.',
+                  isGuest ? 'Зочноор нэг удаа туршина — оноо, явц хадгалагдахгүй.' : `Эзэмшсэн өгүүлбэр: ${masteredCount}/${SENTENCE_PUZZLES.length}`,
+                ]}
+              />
               {masteredCount > 0 && !isGuest && (
-                <button type="button" onClick={() => void resetMastered()} className="mt-1.5 text-[10px] text-mist-500 underline-offset-2 hover:text-danger hover:underline">
+                <button type="button" onClick={() => void resetMastered()} className="text-[11px] text-mist-500 underline-offset-2 hover:text-danger hover:underline">
                   Эзэмшсэнийг цэвэрлэж бүх өгүүлбэрийг дахин харуулах
                 </button>
               )}
-            </div>
-
-            <LeaderboardPanel scope="SENTENCE_BUILDER" limit={5} compact refreshKey={lbRefresh} className="mt-3" />
+              <LeaderboardPanel scope="SENTENCE_BUILDER" limit={5} compact refreshKey={lbRefresh} />
+            </StartMore>
           </Overlay>
         )}
 
@@ -1116,15 +1103,6 @@ function GuestSignupPrompt() {
         </Link>
       </div>
     </div>
-  );
-}
-
-function Rule({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <p className="flex items-start gap-2 rounded-lg border border-ink-600/60 bg-ink-800/60 px-2.5 py-2">
-      <span className="mt-0.5 shrink-0">{icon}</span>
-      <span>{children}</span>
-    </p>
   );
 }
 

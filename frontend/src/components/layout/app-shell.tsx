@@ -1,11 +1,13 @@
 // frontend/src/components/layout/app-shell.tsx
+// Нэвтэрсний дараах апп-ын хүрээ — sidebar (lg+), mobile header + drawer, гарах баталгаажуулалт.
+// app/(app)/layout.tsx нэг л удаа render хийдэг тул хуудас солигдоход sidebar-ын төлөв хадгалагдана.
 "use client";
 
 import { useEffect, useState } from "react";
-import { BrandLogo } from '@/components/ui/brand-logo';
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, BookOpen, Car, ChevronDown, Gamepad2, GraduationCap, Headphones, Library, LogOut, Menu, Palette, Puzzle, Settings, Swords, Trophy, UserRound, X } from "lucide-react";
+import { ArrowLeft, LogOut, Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { useAuthStore } from "@/store/auth-store";
 import { logout } from "@/lib/services";
 import { clearOnboardingDraft } from "@/lib/onboarding-draft";
@@ -15,14 +17,62 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { GuestShellCta } from "@/components/layout/guest-shell-cta";
 import { VipUpsellCard } from "@/components/billing/vip-upsell-card";
 import { ThemeToggle } from "@/components/home/theme-toggle";
+import { AppNav } from "@/components/layout/app-nav";
+
+/** Лого — үргэлж нийтийн нүүр хуудас руу */
+function HomeLogoLink({ priority }: { priority?: boolean }) {
+  return (
+    <Link href="/" className="inline-flex" aria-label="ColorEnglish — нүүр хуудас">
+      <BrandLogo size="sm" priority={priority} />
+    </Link>
+  );
+}
+
+/** Sidebar / drawer-ийн доод хэсэг — өнгөний горим, VIP, хэрэглэгч, гарах (зочинд бүртгүүлэх урилга) */
+function ShellFooter({ onNavigate, onLogout }: { onNavigate?: () => void; onLogout: () => void }) {
+  const pathname = usePathname();
+  const user = useAuthStore((s) => s.user);
+  return (
+    <div className="mt-auto shrink-0 border-t border-ink-600/80 p-4">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <span className="text-xs font-bold text-mist-400">Өнгө</span>
+        <ThemeToggle />
+      </div>
+      {user ? (
+        <>
+          <VipUpsellCard onNavigate={onNavigate} />
+          <Link href="/profile" onClick={onNavigate} className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
+            <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
+            <p className="truncate text-xs text-mist-400">{user.email}</p>
+          </Link>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
+          >
+            <LogOut className="h-4 w-4" aria-hidden /> Гарах
+          </button>
+        </>
+      ) : (
+        <GuestShellCta next={pathname} onNavigate={onNavigate} />
+      )}
+    </div>
+  );
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, clearSession } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
+  const clearSession = useAuthStore((s) => s.clearSession);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Хуудас солигдоход mobile цэсийг хаана
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const handleLogoutConfirm = async () => {
     setLoggingOut(true);
@@ -38,218 +88,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const isStories = pathname === "/reading" || (pathname.startsWith("/reading/") && !pathname.startsWith("/reading/words"));
-  const isMyWords = pathname.startsWith("/reading/words");
-  const isTypeRush = pathname.startsWith("/type-rush");
-  const isDrawGuess = pathname.startsWith("/draw-guess");
-  const isSentenceBuilder = pathname.startsWith("/sentence-builder");
-  const isTugOfWar = pathname.startsWith("/tug-of-war");
-  const isListening = pathname.startsWith("/listening");
-  const isLeaderboard = pathname.startsWith("/leaderboard");
-  const isGames = isTypeRush || isDrawGuess || isSentenceBuilder || isTugOfWar || isListening || isLeaderboard;
-  // "Тоглоомнууд" дэд цэс — тоглоомын хуудсан дээр байвал автоматаар нээлттэй
-  const [gamesOpen, setGamesOpen] = useState(isGames);
-  useEffect(() => {
-    if (isGames) setGamesOpen(true);
-  }, [isGames]);
-  const isProfile = pathname.startsWith("/profile");
-  const isRuleA2 = pathname.startsWith("/rule/a2");
-  const isRuleB1 = pathname.startsWith("/rule/b1");
-  const isRuleB2 = pathname.startsWith("/rule/b2");
-  const isRuleC1 = pathname.startsWith("/rule/c1");
-  const isRule = pathname.startsWith("/rule") && !isRuleA2 && !isRuleB1 && !isRuleB2 && !isRuleC1;
-  // "Grammar" дэд цэс — дүрмийн хуудсан дээр байвал автоматаар нээлттэй
-  const isGrammar = pathname.startsWith("/rule");
-  const [grammarOpen, setGrammarOpen] = useState(isGrammar);
-  useEffect(() => {
-    if (isGrammar) setGrammarOpen(true);
-  }, [isGrammar]);
-  const grammarLinks = [
-    { href: "/rule", code: "A1", label: "Анхан шат", active: isRule },
-    { href: "/rule/a2", code: "A2", label: "Дунд анхан", active: isRuleA2 },
-    { href: "/rule/b1", code: "B1", label: "Дунд шат", active: isRuleB1 },
-    { href: "/rule/b2", code: "B2", label: "Ахисан дунд", active: isRuleB2 },
-    { href: "/rule/c1", code: "C1", label: "Ахисан шат", active: isRuleC1 },
-  ];
-  const isAdmin = pathname.startsWith("/admin");
   const isImmersiveReader = /\/reading\/[^/]+\/read\//.test(pathname);
-  const isStoryOverview = /^\/reading\/[^/]+$/.test(pathname);
+  const isStoryOverview = /^\/reading\/[^/]+$/.test(pathname) && pathname !== "/reading/words";
 
   return (
     <div className="flex h-dvh overflow-hidden font-body text-mist-50">
       {/* Sidebar — viewport өндөртэй, контент scroll-оос тусдаа */}
       <aside className="ce-scroll hidden h-full w-[255px] shrink-0 flex-col overflow-y-auto border-r border-ink-600/80 bg-ink-900/90 backdrop-blur-sm lg:flex">
         <div className="shrink-0 border-b border-ink-600/80 p-5">
-          <Link href="/dashboard" className="inline-flex" aria-label="Color English">
-            <BrandLogo size="sm" priority />
-          </Link>
-          <p className="mt-3 text-xs text-mist-400">Reading — унших дадлага</p>
+          <HomeLogoLink priority />
+          <p className="mt-3 text-xs text-mist-400">Англи хэлийг өнгөөр нь ойлго</p>
         </div>
-        <nav className="flex-1 space-y-1 p-3">
-          <Link
-            href="/reading"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isStories ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            Өгүүллэгүүд
-          </Link>
-          <Link
-            href="/reading/words"
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isMyWords ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <Library className="h-4 w-4" />
-            Цээжилсэн үгс
-          </Link>
-          <button
-            type="button"
-            onClick={() => setGamesOpen((o) => !o)}
-            aria-expanded={gamesOpen}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isGames && !gamesOpen ? "bg-brand/20 text-brand shadow-glow" : isGames ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <Gamepad2 className="h-4 w-4" />
-            Тоглоомнууд
-            <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${gamesOpen ? "rotate-180" : ""}`} />
-          </button>
-          {gamesOpen && (
-            <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
-              <Link
-                href="/type-rush"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isTypeRush ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Car className="h-4 w-4" />
-                Бичих уралдаан
-              </Link>
-              <Link
-                href="/draw-guess"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isDrawGuess ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Palette className="h-4 w-4" />
-                Зураг таах
-              </Link>
-              <Link
-                href="/sentence-builder"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isSentenceBuilder ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Puzzle className="h-4 w-4" />
-                Өгүүлбэр бүтээх
-              </Link>
-              <Link
-                href="/tug-of-war"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isTugOfWar ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Swords className="h-4 w-4" />
-                Олс татах
-              </Link>
-              <Link
-                href="/listening"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isListening ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Headphones className="h-4 w-4" />
-                Сонсох
-              </Link>
-              <Link
-                href="/leaderboard"
-                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                  isLeaderboard ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Trophy className="h-4 w-4" />
-                Leaderboard
-              </Link>
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => setGrammarOpen((o) => !o)}
-            aria-expanded={grammarOpen}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-              isGrammar && !grammarOpen ? "bg-brand/20 text-brand shadow-glow" : isGrammar ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-            }`}
-          >
-            <GraduationCap className="h-4 w-4" />
-            Grammar
-            <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${grammarOpen ? "rotate-180" : ""}`} />
-          </button>
-          {grammarOpen && (
-            <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
-              {grammarLinks.map((g) => (
-                <Link
-                  key={g.href}
-                  href={g.href}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                    g.active ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                  }`}
-                >
-                  <span className="w-6 font-mono text-xs font-semibold">{g.code}</span>
-                  {g.label}
-                </Link>
-              ))}
-            </div>
-          )}
-          {user && (
-            <Link
-              href="/profile"
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-              }`}
-            >
-              <UserRound className="h-4 w-4" />
-              Профайл
-            </Link>
-          )}
-          {(user?.role === "ADMIN" || user?.role === "EDITOR") && (
-            <Link
-              href="/admin"
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                isAdmin ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-              }`}
-            >
-              <Settings className="h-4 w-4" />
-              Admin
-            </Link>
-          )}
-        </nav>
-
-        <div className="mt-auto shrink-0 border-t border-ink-600/80 p-4">
-          {/* Өнгөний горим — цайвар / бараан / системийн */}
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-mist-400">Өнгө</span>
-            <ThemeToggle />
-          </div>
-          {user ? (
-            <>
-              <VipUpsellCard />
-              <Link href="/profile" className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
-                <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
-                <p className="truncate text-xs text-mist-400">{user.email}</p>
-              </Link>
-              <button
-                onClick={() => setLogoutOpen(true)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
-              >
-                <LogOut className="h-4 w-4" /> Гарах
-              </button>
-            </>
-          ) : (
-            <GuestShellCta next={pathname} />
-          )}
+        <div className="flex-1">
+          <AppNav />
         </div>
+        <ShellFooter onLogout={() => setLogoutOpen(true)} />
       </aside>
 
       {/* Баруун багана — header бэхлэгдсэн, зөвхөн main scroll хийнэ */}
@@ -259,19 +112,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <header className="flex items-center gap-3 px-4 py-3 lg:hidden">
               {isStoryOverview ? (
                 <Link href="/reading" className="inline-flex min-w-0 items-center gap-2 text-sm text-mist-400 hover:text-mist-50">
-                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
                   <span className="truncate">Бүх өгүүллэг</span>
                 </Link>
               ) : (
-                <BrandLogo size="sm" />
+                <HomeLogoLink />
               )}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 className="ml-auto rounded-lg p-1.5 text-mist-300 hover:bg-ink-800 hover:text-mist-50"
                 aria-label="Цэс нээх"
+                aria-expanded={mobileMenuOpen}
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5" aria-hidden />
               </button>
             </header>
 
@@ -279,7 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="hidden border-b border-ink-600/60 px-4 py-2.5 sm:px-6 md:px-10 lg:block lg:px-10">
                 <div className="mx-auto max-w-6xl">
                   <Link href="/reading" className="inline-flex items-center gap-2 text-sm text-mist-400 hover:text-mist-50">
-                    <ArrowLeft className="h-4 w-4" /> Бүх өгүүллэг
+                    <ArrowLeft className="h-4 w-4" aria-hidden /> Бүх өгүүллэг
                   </Link>
                 </div>
               </div>
@@ -304,201 +158,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onClick={() => setMobileMenuOpen(false)}
           role="dialog"
           aria-modal="true"
+          aria-label="Цэс"
         >
           <div className="flex h-full w-[80%] max-w-[300px] flex-col bg-ink-900 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex shrink-0 items-center justify-between border-b border-ink-600/80 p-4">
-              <BrandLogo size="sm" />
+              <HomeLogoLink />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg p-1.5 text-mist-400 hover:bg-ink-800 hover:text-mist-50"
                 aria-label="Хаах"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden />
               </button>
             </div>
-
-            <nav className="flex-1 space-y-1 overflow-y-auto p-3">
-              <Link
-                href="/reading"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isStories ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                Өгүүллэгүүд
-              </Link>
-              <Link
-                href="/reading/words"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isMyWords ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Library className="h-4 w-4" />
-                Цээжилсэн үгс
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setGamesOpen((o) => !o)}
-                aria-expanded={gamesOpen}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isGames && !gamesOpen ? "bg-brand/20 text-brand shadow-glow" : isGames ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <Gamepad2 className="h-4 w-4" />
-                Тоглоомнууд
-                <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${gamesOpen ? "rotate-180" : ""}`} />
-              </button>
-              {gamesOpen && (
-                <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
-                  <Link
-                    href="/type-rush"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isTypeRush ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Car className="h-4 w-4" />
-                    Бичих уралдаан
-                  </Link>
-                  <Link
-                    href="/draw-guess"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isDrawGuess ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Palette className="h-4 w-4" />
-                    Зураг таах
-                  </Link>
-                  <Link
-                    href="/sentence-builder"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isSentenceBuilder ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Puzzle className="h-4 w-4" />
-                    Өгүүлбэр бүтээх
-                  </Link>
-                  <Link
-                    href="/tug-of-war"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isTugOfWar ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Swords className="h-4 w-4" />
-                    Олс татах
-                  </Link>
-                  <Link
-                    href="/listening"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isListening ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Headphones className="h-4 w-4" />
-                    Сонсох
-                  </Link>
-                  <Link
-                    href="/leaderboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                      isLeaderboard ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                    }`}
-                  >
-                    <Trophy className="h-4 w-4" />
-                    Leaderboard
-                  </Link>
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setGrammarOpen((o) => !o)}
-                aria-expanded={grammarOpen}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                  isGrammar && !grammarOpen ? "bg-brand/20 text-brand shadow-glow" : isGrammar ? "text-brand" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                }`}
-              >
-                <GraduationCap className="h-4 w-4" />
-                Grammar
-                <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${grammarOpen ? "rotate-180" : ""}`} />
-              </button>
-              {grammarOpen && (
-                <div className="ml-5 space-y-1 border-l border-ink-600/80 pl-2">
-                  {grammarLinks.map((g) => (
-                    <Link
-                      key={g.href}
-                      href={g.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
-                        g.active ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                      }`}
-                    >
-                      <span className="w-6 font-mono text-xs font-semibold">{g.code}</span>
-                      {g.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {user && (
-                <Link
-                  href="/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                    isProfile ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                  }`}
-                >
-                  <UserRound className="h-4 w-4" />
-                  Профайл
-                </Link>
-              )}
-              {(user?.role === "ADMIN" || user?.role === "EDITOR") && (
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                    isAdmin ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50"
-                  }`}
-                >
-                  <Settings className="h-4 w-4" />
-                  Admin
-                </Link>
-              )}
-            </nav>
-
-            <div className="mt-auto shrink-0 border-t border-ink-600/80 p-4">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-mist-400">Өнгө</span>
-                <ThemeToggle />
-              </div>
-              {user ? (
-                <>
-                  <VipUpsellCard onNavigate={() => setMobileMenuOpen(false)} />
-                  <Link href="/profile" onClick={() => setMobileMenuOpen(false)} className="mb-3 block rounded-lg p-1 hover:bg-ink-800/80">
-                    <p className="truncate text-sm font-medium text-mist-100">{user.firstName ?? "Хэрэглэгч"}</p>
-                    <p className="truncate text-xs text-mist-400">{user.email}</p>
-                  </Link>
-                  <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      setLogoutOpen(true);
-                    }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-mist-400 hover:bg-ink-800 hover:text-mist-50"
-                  >
-                    <LogOut className="h-4 w-4" /> Гарах
-                  </button>
-                </>
-              ) : (
-                <GuestShellCta next={pathname} onNavigate={() => setMobileMenuOpen(false)} />
-              )}
+            <div className="ce-scroll flex-1 overflow-y-auto">
+              <AppNav onNavigate={() => setMobileMenuOpen(false)} />
             </div>
+            <ShellFooter
+              onNavigate={() => setMobileMenuOpen(false)}
+              onLogout={() => {
+                setMobileMenuOpen(false);
+                setLogoutOpen(true);
+              }}
+            />
           </div>
         </div>
       )}

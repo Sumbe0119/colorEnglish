@@ -32,7 +32,7 @@ type Outcome = {
 };
 
 export function ListeningGame({ clipId }: { clipId: string }) {
-  /** Layout (GuestFriendlyLayout) auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
+  /** (app)/layout auth ачаалсны дараа л render хийдэг тул энд зочин эсэх тодорхой */
   const isGuest = useIsGuest();
   const { access, blocked, begin } = useGamePlayAccess('LISTENING');
   /** Энэ клипийн сесс эхэлсэн (begin() амжилттай) — дараа нь лимит 0 болсон ч сесс үргэлжилнэ */

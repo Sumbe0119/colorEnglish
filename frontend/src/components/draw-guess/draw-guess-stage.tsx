@@ -11,8 +11,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Copy,
-  Crown,
-  Lightbulb,
   LogOut,
   Palette,
   Pencil,
@@ -43,6 +41,7 @@ import { DrawCanvas, type CanvasHandle } from './draw-canvas';
 import { GuessFeed, type FeedItem } from './guess-feed';
 import { PlayerChips, Scoreboard } from './scoreboard';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { StartMore, StartRules } from '@/components/games/start-more';
 import { PlaysLeftBadge } from '@/components/games/play-access';
 import { PlayBlockedOverlay, type GamePlay } from '@/components/type-rush/play-gate';
 import { StudioScene, type Conn, type SceneLayout, type ScenePlayer } from './studio-scene';
@@ -341,11 +340,8 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
             {/* ── Өрөөнд ороогүй ── */}
             {!room && !blocked && (
               <Overlay wide>
-                <p className="text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Multiplayer</p>
-                <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ЗУРАГ ТААХ</h1>
-                <p className="mt-2 text-center text-sm text-mist-300">
-                  Сайн уу, <span className="font-semibold text-mist-50">{playerName}</span>! Найзуудтайгаа ээлжлэн зурж, таа.
-                </p>
+                <h1 className="text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ЗУРАГ ТААХ</h1>
+                <p className="mt-1 text-center text-sm text-mist-300">Найзуудтайгаа ээлжлэн зурж, таа.</p>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   {connBadge}
                   {connError && <span className="text-xs text-danger">{connError}</span>}
@@ -367,7 +363,7 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                     <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-mist-50">
                       <Plus className="h-4 w-4 text-brand" /> Шинэ өрөө үүсгэх
                     </p>
-                    <p className="mt-1 flex-1 text-xs text-mist-400">2–8 хүн, кодоо найзууддаа илгээ.</p>
+                    <div className="flex-1" />
                     <GameButton onClick={withAudio(props.onCreateRoom)} disabled={busy || conn !== 'online'} className="mt-3 w-full">
                       <Palette className="h-4 w-4" /> Өрөө үүсгэх
                     </GameButton>
@@ -383,7 +379,6 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                     <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-mist-50">
                       <Users className="h-4 w-4 text-success" /> Кодоор нэгдэх
                     </p>
-                    <p className="mt-1 text-xs text-mist-400">5 оронтой код оруул.</p>
                     <div className="mt-3 flex gap-2">
                       <input
                         value={joinCode}
@@ -433,15 +428,19 @@ export function DrawGuessStage(props: DrawGuessStageProps) {
                   )}
                 </div>
 
-                {/* Дүрэм — богино */}
-                <div className="mt-3 grid gap-1.5 text-xs text-mist-300 sm:grid-cols-2">
-                  <Rule icon={<Pencil className="h-3.5 w-3.5 text-brand" />}>Нэг нь {TURN_SECONDS} сек зурна, бусад нь англиар таана.</Rule>
-                  <Rule icon={<Lightbulb className="h-3.5 w-3.5 text-modifier" />}>{HINT_EVERY_SECONDS} сек тутамд нэг үсэг нээгдэнэ.</Rule>
-                  <Rule icon={<Trophy className="h-3.5 w-3.5 text-success" />}>Түрүүлж таасан нь их оноо, зурагч +10.</Rule>
-                  <Rule icon={<Crown className="h-3.5 w-3.5 text-modifier" />}>Хүн бүр 3 удаа зурна — хамгийн их оноотой нь ялна.</Rule>
-                </div>
-                {/* Тоглоом бүрийн эцсийн оноог сервер leaderboard-д бүртгэнэ */}
-                <LeaderboardPanel scope="DRAW_GUESS" limit={5} compact className="mt-4" />
+                <StartMore>
+                  <StartRules
+                    items={[
+                      `2–8 хүн. Өрөө үүсгээд кодоо найзууддаа илгээ.`,
+                      `Нэг нь ${TURN_SECONDS} сек зурна, бусад нь англиар таана.`,
+                      `${HINT_EVERY_SECONDS} сек тутамд нэг үсэг нээгдэнэ.`,
+                      'Түрүүлж таасан нь их оноо, зурагч +10.',
+                      'Хүн бүр 3 удаа зурна — хамгийн их оноотой нь ялна.',
+                    ]}
+                  />
+                  {/* Тоглоом бүрийн эцсийн оноог сервер leaderboard-д бүртгэнэ */}
+                  <LeaderboardPanel scope="DRAW_GUESS" limit={5} compact />
+                </StartMore>
               </Overlay>
             )}
 
@@ -690,14 +689,5 @@ function Overlay({
     >
       <div className={`dg-rise w-full ${wide ? 'max-w-xl' : 'max-w-md'} rounded-2xl border-2 ${border} bg-ink-900/95 p-4 ${glow} sm:p-6`}>{children}</div>
     </div>
-  );
-}
-
-function Rule({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <p className="flex items-start gap-2 rounded-lg border border-ink-600/60 bg-ink-800/60 px-2.5 py-2">
-      <span className="mt-0.5 shrink-0">{icon}</span>
-      <span>{children}</span>
-    </p>
   );
 }

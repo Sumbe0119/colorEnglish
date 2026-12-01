@@ -35,6 +35,7 @@ import {
 import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { toast } from '@/store/toast-store';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
+import { StartMore, StartRules } from '@/components/games/start-more';
 import { PlaysLeftBadge } from '@/components/games/play-access';
 import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, SectionLabel, Stat, type Mode } from '@/components/type-rush/game-ui';
 import {
@@ -468,13 +469,13 @@ export function OnlineTug({
         {!room && !play.blocked && (
           <Overlay size="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
+              <ModeSwitch mode={mode} onMode={onMode} />
               <div className="flex flex-wrap items-center gap-2">
                 <PlaysLeftBadge access={play.access} />
-                <ModeSwitch mode={mode} onMode={onMode} />
+                <MuteButton />
               </div>
             </div>
-            <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ · ОНЛАЙН</h1>
+            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ · ОНЛАЙН</h1>
             <p className="mt-2 flex items-center justify-center gap-2 text-center text-sm text-mist-300">Найзтайгаа 1 vs 1 олс тат. {connBadge}</p>
             {connError && <p className="mt-2 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-center text-xs text-danger">{connError}</p>}
 
@@ -545,7 +546,7 @@ export function OnlineTug({
                 </button>
               </div>
               {openRooms.length === 0 ? (
-                <p className="mt-2 text-xs text-mist-500">Одоогоор нээлттэй өрөө алга. Өөрөө үүсгээд кодоо найздаа илгээ.</p>
+                <p className="mt-2 text-xs text-mist-500">Нээлттэй өрөө алга.</p>
               ) : (
                 <ul className="mt-2 space-y-1.5">
                   {openRooms.map((r) => (
@@ -563,10 +564,16 @@ export function OnlineTug({
                 </ul>
               )}
             </div>
-            <div className="mt-3 flex justify-center">
-              <MuteButton />
-            </div>
-            <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} className="mt-3" />
+            <StartMore>
+              <StartRules
+                items={[
+                  'Өрөө үүсгээд кодоо найздаа илгээ, эсвэл нээлттэй өрөөнд нэгд.',
+                  'Өгүүлбэрийн хоосон зайг зөв нөхөх бүрт олс таны тал руу татагдана.',
+                  'Улаан тууз таны шугамыг давбал хожно; цаг дуусвал тууз аль талд байгаа нь хожно.',
+                ]}
+              />
+              <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} />
+            </StartMore>
           </Overlay>
         )}
 

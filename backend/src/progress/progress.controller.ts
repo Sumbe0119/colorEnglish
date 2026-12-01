@@ -1,11 +1,21 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { ProgressService } from './progress.service';
+import { LearningOverviewService } from './learning-overview.service';
 import { SubmitLessonDto } from './progress.dto';
 
 @Controller('progress')
 export class ProgressController {
-  constructor(private progressService: ProgressService) {}
+  constructor(
+    private progressService: ProgressService,
+    private overview: LearningOverviewService,
+  ) {}
+
+  /** Хэрэглэгчийн dashboard — дүрэм, өгүүллэг, тоглоом, сонсох, тестийн явц нэг дор */
+  @Get('overview')
+  getOverview(@CurrentUser('userId') userId: string) {
+    return this.overview.getOverview(userId);
+  }
 
   @Get('dashboard')
   getDashboard(@CurrentUser('userId') userId: string) {

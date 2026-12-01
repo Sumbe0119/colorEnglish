@@ -22,7 +22,7 @@ type View = 'loading' | 'intro' | 'survey' | 'result' | 'error';
 
 function LearningStylePageInner() {
   const router = useRouter();
-  const next = safeNextPath(useSearchParams().get('next')) ?? '/reading';
+  const next = safeNextPath(useSearchParams().get('next')) ?? '/dashboard';
 
   const [view, setView] = useState<View>('loading');
   const [profile, setProfile] = useState<StudentProfile | null>(null);

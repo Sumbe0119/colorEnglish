@@ -38,7 +38,7 @@ export function AdminMobileNav({ role }: { role: string }) {
   return (
     <>
       <header className="flex shrink-0 items-center gap-3 border-b border-ink-600/80 bg-ink-900/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        <Link href="/admin" className="inline-flex shrink-0" aria-label="Color English admin">
+        <Link href="/" className="inline-flex shrink-0" aria-label="ColorEnglish — нүүр хуудас">
           <BrandLogo size="sm" />
         </Link>
         <div className="min-w-0 flex-1 border-l border-ink-600/80 pl-3">

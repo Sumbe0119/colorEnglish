@@ -6,7 +6,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Flag, Keyboard, Pencil, Play, RotateCcw, Shuffle, Timer, Trophy, X, Zap } from 'lucide-react';
+import { ArrowRight, Pencil, Play, RotateCcw, Shuffle, Timer, Trophy, X } from 'lucide-react';
 import {
   BOT_NAMES,
   BotProfile,
@@ -35,8 +35,9 @@ import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { submitGameScore, type SubmitScoreResult } from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
 import { PlaysLeftBadge } from '@/components/games/play-access';
+import { StartMore, StartRules } from '@/components/games/start-more';
 import { PlayBlockedOverlay, type GamePlay } from './play-gate';
-import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, Rule, SectionLabel, type Mode } from './game-ui';
+import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, SectionLabel, type Mode } from './game-ui';
 import { CarIcon, RaceScene, type RaceSceneHandle, type SceneLane } from './race-scene';
 import { ResultsPanel, formatSeconds, type StandingRow } from './results-panel';
 import { TypingPanel } from './typing-panel';
@@ -484,128 +485,41 @@ export function SoloRace({
                 <MuteButton />
               </div>
             </div>
-            <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
-            <h1 className="mt-1 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">БИЧИХ УРАЛДААН</h1>
-            <p className="mt-2 text-center text-sm text-mist-300">
-              Бэлэн үү, <span className="font-semibold text-mist-50">{playerName}</span>? Хурдан, зөв бич — машин урагшилна.
-            </p>
+            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">БИЧИХ УРАЛДААН</h1>
+            <p className="mt-1 text-center text-sm text-mist-300">Хурдан, зөв бич — машин урагшилна.</p>
 
-            <div className="mt-5">
-              <SectionLabel>Машинаа сонго</SectionLabel>
-              <div className="mt-2 grid grid-cols-5 gap-1.5 sm:gap-2">
-                {RACE_CARS.map((car, i) => {
-                  const active = i === carIdx;
-                  return (
-                    <button
-                      key={car.id}
-                      type="button"
-                      onClick={() => {
-                        setCarIdx(i);
-                        sfx.ui();
-                      }}
-                      className={`flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 transition-all sm:gap-2 sm:p-3 ${
-                        active ? 'border-brand bg-brand/10 shadow-glow' : 'border-ink-600/80 bg-ink-800/60 hover:border-ink-500 hover:bg-ink-800'
-                      }`}
-                      aria-pressed={active}
-                    >
-                      <CarIcon color={car.color} dark={car.dark} width={56} className="max-w-full" />
-                      <span className="w-full truncate text-center text-[11px] font-semibold text-mist-50 sm:text-sm">{car.name}</span>
-                      <span className="hidden text-[10px] uppercase tracking-wider text-mist-500 sm:block">{car.nick}</span>
-                      <span className="text-[10px] text-mist-500">{i + 1}-р зам</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div>
-                <SectionLabel>Түвшин</SectionLabel>
-                <div className="mt-2 flex gap-2">
-                  {RACE_LEVELS.map((l) => (
-                    <Choice key={l.code} active={l.code === level} onClick={() => setLevel(l.code)} className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{l.label}</span>
-                      <span className="block truncate text-[11px] text-mist-400">{useCustom ? 'Ботын хурд' : l.hint}</span>
-                    </Choice>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <SectionLabel>Цагийн хязгаар</SectionLabel>
-                <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
-                  {TIME_LIMITS.map((opt) => (
-                    <Choice key={opt.value} active={opt.value === limit} onClick={() => setLimit(opt.value)} className="px-2">
-                      <span className="block truncate text-sm font-medium">{opt.value === 0 ? '∞' : `${opt.value}с`}</span>
-                      <span className="block truncate text-[10px] text-mist-400">{opt.hint}</span>
-                    </Choice>
-                  ))}
-                </div>
-                <p className="mt-1.5 text-[11px] text-mist-500">
-                  {hasLimit ? `${limit} секундэд дуусгах ёстой. Цаг дуусвал уралдаан тасална.` : 'Хугацааны хязгааргүй — өгүүлбэрээ дуустал бич.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <SectionLabel>Өгүүлбэр</SectionLabel>
-                <div className="inline-flex rounded-lg border border-ink-600/80 bg-ink-950/70 p-0.5">
+            {/* Машин — зөвхөн зураг (нэр нь tooltip / screen reader) */}
+            <div className="mx-auto mt-5 flex max-w-md justify-center gap-1.5 sm:gap-2" role="group" aria-label="Машинаа сонго">
+              {RACE_CARS.map((car, i) => {
+                const active = i === carIdx;
+                return (
                   <button
+                    key={car.id}
                     type="button"
-                    onClick={() => setUseCustom(false)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors ${
-                      !useCustom ? 'bg-brand text-white' : 'text-mist-300 hover:text-mist-50'
-                    }`}
-                    aria-pressed={!useCustom}
-                  >
-                    <Shuffle className="h-3.5 w-3.5" /> Сангаас
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUseCustom(true)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors ${
-                      useCustom ? 'bg-brand text-white' : 'text-mist-300 hover:text-mist-50'
-                    }`}
-                    aria-pressed={useCustom}
-                  >
-                    <Pencil className="h-3.5 w-3.5" /> Өөрийн
-                  </button>
-                </div>
-              </div>
-              {useCustom ? (
-                <div className="mt-2">
-                  <textarea
-                    value={customRaw}
-                    onChange={(e) => {
-                      setCustomRaw(e.target.value.slice(0, CUSTOM_TEXT_MAX + 40));
-                      if (customError) setCustomError(null);
+                    onClick={() => {
+                      setCarIdx(i);
+                      sfx.ui();
                     }}
-                    rows={2}
-                    placeholder="Бичих өгүүлбэрээ энд оруул. Жишээ: The quick brown fox jumps over the lazy dog."
-                    className={`w-full resize-y rounded-xl border bg-ink-950 px-3 py-2 font-mono text-sm leading-6 text-mist-50 outline-none transition-colors placeholder:text-mist-500 ${
-                      customError ? 'border-danger focus:border-danger' : 'border-ink-600 focus:border-brand'
+                    className={`flex min-w-0 flex-1 items-center justify-center rounded-xl border p-2 transition-all ${
+                      active ? 'border-brand bg-brand/10 shadow-glow' : 'border-ink-600/80 bg-ink-800/60 hover:border-ink-500 hover:bg-ink-800'
                     }`}
-                  />
-                  <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className={customError ? 'text-danger' : 'text-mist-500'}>{customError ?? `${CUSTOM_TEXT_MIN}–${CUSTOM_TEXT_MAX} тэмдэгт.`}</span>
-                    <span className={`font-mono ${customPreview.length > CUSTOM_TEXT_MAX ? 'text-danger' : 'text-mist-500'}`}>
-                      {customPreview.length}/{CUSTOM_TEXT_MAX}
-                    </span>
-                  </div>
-                  {hasLimit && requiredWpm > 60 && (
-                    <p className="mt-1 text-[11px] text-modifier">{limit} секундэд ~{requiredWpm} WPM шаардана — цагаа нэм.</p>
-                  )}
-                </div>
-              ) : (
-                <p className="mt-1.5 text-[11px] text-mist-500">{levelCfg.code} түвшний санамсаргүй өгүүлбэр.</p>
-              )}
+                    aria-pressed={active}
+                    aria-label={`${car.name} машин`}
+                    title={car.name}
+                  >
+                    <CarIcon color={car.color} dark={car.dark} width={48} className="max-w-full" />
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Дүрэм — богино */}
-            <div className="mt-4 grid gap-1.5 text-xs text-mist-300 sm:grid-cols-3">
-              <Rule icon={<Keyboard className="h-3.5 w-3.5 text-brand" />}>Өгүүлбэрийг яг хэвээр нь бич.</Rule>
-              <Rule icon={<Zap className="h-3.5 w-3.5 text-modifier" />}>Хурдан бичвэл нитро асна.</Rule>
-              <Rule icon={<Flag className="h-3.5 w-3.5 text-success" />}>Бариа: секунд, WPM, байр.</Rule>
+            {/* Түвшин */}
+            <div className="mx-auto mt-3 flex max-w-md gap-2" role="group" aria-label="Түвшин">
+              {RACE_LEVELS.map((l) => (
+                <Choice key={l.code} active={l.code === level} onClick={() => setLevel(l.code)} className="min-w-0 flex-1 text-center">
+                  <span className="block truncate text-sm font-medium">{l.label}</span>
+                </Choice>
+              ))}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -619,7 +533,80 @@ export function SoloRace({
                 {levelCfg.code} · {limitCfg.label} шилдэг: {formatSeconds(best.ms)} сек · {best.wpm} WPM
               </p>
             )}
-            <LeaderboardPanel scope="TYPE_RUSH" limit={5} compact refreshKey={lbRefresh} className="mt-4" />
+
+            <StartMore
+              label={`Тохиргоо, дүрэм · ${hasLimit ? `${limit}с` : '∞'} · ${useCustom ? 'өөрийн өгүүлбэр' : 'сангаас'}`}
+              openWhen={Boolean(customError)}
+            >
+              <div>
+                <SectionLabel>Цагийн хязгаар</SectionLabel>
+                <div className="mt-2 grid grid-cols-5 gap-2">
+                  {TIME_LIMITS.map((opt) => (
+                    <Choice key={opt.value} active={opt.value === limit} onClick={() => setLimit(opt.value)} className="px-2 text-center">
+                      <span className="block truncate text-sm font-medium">{opt.value === 0 ? '∞' : `${opt.value}с`}</span>
+                    </Choice>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <SectionLabel>Өгүүлбэр</SectionLabel>
+                  <div className="inline-flex rounded-lg border border-ink-600/80 bg-ink-950/70 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setUseCustom(false)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors ${
+                        !useCustom ? 'bg-brand text-white' : 'text-mist-300 hover:text-mist-50'
+                      }`}
+                      aria-pressed={!useCustom}
+                    >
+                      <Shuffle className="h-3.5 w-3.5" /> Сангаас
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setUseCustom(true)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors ${
+                        useCustom ? 'bg-brand text-white' : 'text-mist-300 hover:text-mist-50'
+                      }`}
+                      aria-pressed={useCustom}
+                    >
+                      <Pencil className="h-3.5 w-3.5" /> Өөрийн
+                    </button>
+                  </div>
+                </div>
+                {useCustom ? (
+                  <div className="mt-2">
+                    <textarea
+                      value={customRaw}
+                      onChange={(e) => {
+                        setCustomRaw(e.target.value.slice(0, CUSTOM_TEXT_MAX + 40));
+                        if (customError) setCustomError(null);
+                      }}
+                      rows={2}
+                      placeholder="Бичих өгүүлбэрээ энд оруул. Жишээ: The quick brown fox jumps over the lazy dog."
+                      className={`w-full resize-y rounded-xl border bg-ink-950 px-3 py-2 font-mono text-sm leading-6 text-mist-50 outline-none transition-colors placeholder:text-mist-500 ${
+                        customError ? 'border-danger focus:border-danger' : 'border-ink-600 focus:border-brand'
+                      }`}
+                    />
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className={customError ? 'text-danger' : 'text-mist-500'}>{customError ?? `${CUSTOM_TEXT_MIN}–${CUSTOM_TEXT_MAX} тэмдэгт.`}</span>
+                      <span className={`font-mono ${customPreview.length > CUSTOM_TEXT_MAX ? 'text-danger' : 'text-mist-500'}`}>
+                        {customPreview.length}/{CUSTOM_TEXT_MAX}
+                      </span>
+                    </div>
+                    {hasLimit && requiredWpm > 60 && (
+                      <p className="mt-1 text-[11px] text-modifier">{limit} секундэд ~{requiredWpm} WPM шаардана — цагаа нэм.</p>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-mist-500">{levelCfg.code} түвшний санамсаргүй өгүүлбэр.</p>
+                )}
+              </div>
+              <StartRules
+                items={['Өгүүлбэрийг яг хэвээр нь бич.', 'Хурдан бичвэл нитро асна.', 'Барианд секунд, WPM, байраар дүгнэнэ.']}
+              />
+              <LeaderboardPanel scope="TYPE_RUSH" limit={5} compact refreshKey={lbRefresh} />
+            </StartMore>
           </Overlay>
         )}
 

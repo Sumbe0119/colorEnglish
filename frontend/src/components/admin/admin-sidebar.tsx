@@ -8,7 +8,7 @@ export function AdminSidebar({ role }: { role: string }) {
   return (
     <aside className="hidden w-[255px] shrink-0 flex-col border-r border-ink-600/80 bg-ink-900/95 lg:flex">
       <div className="border-b border-ink-700 p-5">
-        <Link href="/dashboard" className="mb-4 inline-flex" aria-label="Color English">
+        <Link href="/" className="mb-4 inline-flex" aria-label="ColorEnglish — нүүр хуудас">
           <BrandLogo size="sm" priority />
         </Link>
         <div>

@@ -554,8 +554,11 @@ export default function OnboardingPage() {
                   <p className="mt-2 max-w-sm text-sm leading-6 text-mist-400">
                     Хариултууд тань профайлд хадгалагдлаа. Үр дүн болон танд тохирох зөвлөмжийг профайл хэсгээс хараарай.
                   </p>
-                  <Button onClick={() => router.push("/profile#learning-style")} className="mt-8 w-full gap-2">
-                    Үр дүн харах <ChevronRight className="h-4 w-4" />
+                  <Button onClick={() => router.push("/dashboard")} className="mt-8 w-full gap-2">
+                    Суралцаж эхлэх <ChevronRight className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" onClick={() => router.push("/profile#learning-style")} className="mt-3 w-full">
+                    Үр дүнгээ харах
                   </Button>
                 </div>
               </motion.div>

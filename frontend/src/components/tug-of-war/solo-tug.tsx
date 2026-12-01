@@ -5,7 +5,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Bot, Flag, Play, RotateCcw, Timer, Trophy, X } from 'lucide-react';
+import { ArrowRight, Bot, Flag, Play, RotateCcw, Trophy, X } from 'lucide-react';
 import {
   BOT_LEVELS,
   botProfile,
@@ -39,7 +39,8 @@ import { sfx, unlockAudio } from '@/lib/type-rush-sfx';
 import { submitGameScore, type SubmitScoreResult } from '@/lib/games-services';
 import { LeaderboardPanel } from '@/components/games/leaderboard';
 import { PlaysLeftBadge } from '@/components/games/play-access';
-import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, Rule, SectionLabel, Stat, type Mode } from '@/components/type-rush/game-ui';
+import { StartMore, StartRules } from '@/components/games/start-more';
+import { Choice, GameButton, ModeSwitch, MuteButton, Overlay, SectionLabel, Stat, type Mode } from '@/components/type-rush/game-ui';
 import { PlayBlockedOverlay, type GamePlay } from '@/components/type-rush/play-gate';
 import { QuestionCard, type CardFeedback } from './question-card';
 import { TugScene, type TugSceneHandle } from './tug-scene';
@@ -384,92 +385,58 @@ export function SoloTug({
         {phase === 'select' && !play.blocked && (
           <Overlay size="lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">Color English · Game</p>
+              <ModeSwitch mode={mode} onMode={onMode} />
               <div className="flex flex-wrap items-center gap-2">
                 <PlaysLeftBadge access={play.access} />
-                <ModeSwitch mode={mode} onMode={onMode} />
+                <MuteButton />
               </div>
             </div>
-            <h1 className="mt-2 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ</h1>
-            <p className="mt-2 text-center text-sm text-mist-300">
-              Бэлэн үү, <span className="font-semibold text-mist-50">{playerName}</span>? Өгүүлбэрийг зөв нөхөж олсыг өөр тийшээ тат!
-            </p>
+            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ</h1>
+            <p className="mt-1 text-center text-sm text-mist-300">Өгүүлбэрийг зөв нөхөж олсыг өөр тийшээ тат!</p>
 
-            <div className="mt-4 grid gap-1.5 text-xs text-mist-300 sm:grid-cols-2">
-              <Rule icon={<Flag className="h-3.5 w-3.5 text-success" />}>Зөв хариулт бүрт олс таны тал руу татагдана.</Rule>
-              <Rule icon={<Timer className="h-3.5 w-3.5 text-modifier" />}>Улаан тууз таны шугамыг давбал хожно; цаг дуусвал тууз аль талд байгаа нь хожно.</Rule>
+            {/* Баг */}
+            <div className="mt-5 grid grid-cols-2 gap-2" role="group" aria-label="Баг сонгох">
+              {(['red', 'blue'] as Team[]).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => {
+                    sfx.ui();
+                    setTeam(t);
+                  }}
+                  aria-pressed={team === t}
+                  className={`flex items-center justify-center gap-2 rounded-xl border-2 px-3 py-2 transition-colors ${team === t ? 'bg-ink-800' : 'border-ink-600/80 bg-ink-800/50 hover:border-ink-500'}`}
+                  style={team === t ? { borderColor: TEAM_INFO[t].color, boxShadow: `0 0 0 3px ${TEAM_INFO[t].color}33` } : undefined}
+                >
+                  <span className="h-3 w-3 rounded-full" style={{ background: TEAM_INFO[t].color }} />
+                  <span className="text-sm font-semibold text-mist-50">{TEAM_INFO[t].label}</span>
+                </button>
+              ))}
             </div>
 
-            <div className="mt-4">
-              <SectionLabel>Баг</SectionLabel>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                {(['red', 'blue'] as Team[]).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => {
-                      sfx.ui();
-                      setTeam(t);
-                    }}
-                    aria-pressed={team === t}
-                    className={`rounded-xl border-2 px-3 py-2.5 text-left transition-colors ${team === t ? 'bg-ink-800' : 'border-ink-600/80 bg-ink-800/50 hover:border-ink-500'}`}
-                    style={team === t ? { borderColor: TEAM_INFO[t].color, boxShadow: `0 0 0 3px ${TEAM_INFO[t].color}33` } : undefined}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-full" style={{ background: TEAM_INFO[t].color }} />
-                      <span className="text-sm font-semibold text-mist-50">{TEAM_INFO[t].label}</span>
-                    </span>
-                    <span className="mt-0.5 block text-[11px] text-mist-400">{t === 'red' ? 'Зүүн тал' : 'Баруун тал'}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <SectionLabel>Ботын түвшин</SectionLabel>
-              <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {BOT_LEVELS.map((b) => (
-                  <Choice
-                    key={b.level}
-                    active={difficulty === b.level}
-                    onClick={() => {
-                      sfx.ui();
-                      setDifficulty(b.level);
-                    }}
-                  >
-                    <span className="flex items-center gap-1.5 text-sm font-semibold">
-                      <Bot className="h-3.5 w-3.5" /> {b.label}
-                    </span>
-                    <span className="mt-0.5 block text-[11px] text-mist-400">{b.hint}</span>
-                  </Choice>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <SectionLabel>Хугацаа</SectionLabel>
-              <div className="mt-1.5 grid grid-cols-4 gap-2">
-                {DURATIONS.map((d) => (
-                  <Choice
-                    key={d.value}
-                    active={duration === d.value}
-                    onClick={() => {
-                      sfx.ui();
-                      setDuration(d.value);
-                    }}
-                    className="text-center"
-                  >
-                    <span className="text-sm font-semibold">{d.label}</span>
-                  </Choice>
-                ))}
-              </div>
+            {/* Ботын түвшин */}
+            <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Ботын түвшин">
+              {BOT_LEVELS.map((b) => (
+                <Choice
+                  key={b.level}
+                  active={difficulty === b.level}
+                  onClick={() => {
+                    sfx.ui();
+                    setDifficulty(b.level);
+                  }}
+                  className="px-2 text-center"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold" title={b.hint}>
+                    <Bot className="h-3.5 w-3.5" aria-hidden /> {b.label}
+                  </span>
+                </Choice>
+              ))}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <GameButton onClick={() => void start()} autoFocus className="px-8 py-3 text-base">
                 <Play className="h-5 w-5" /> ТОГЛОХ
               </GameButton>
-              <MuteButton />
             </div>
             {best.plays > 0 && (
               <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs text-modifier">
@@ -477,7 +444,34 @@ export function SoloTug({
                 Шилдэг: {best.score} оноо · {best.wins}/{best.plays} ялалт
               </p>
             )}
-            <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} className="mt-3" />
+
+            <StartMore label={`Хугацаа, дүрэм · ${DURATIONS.find((d) => d.value === duration)?.label ?? ''}`}>
+              <div>
+                <SectionLabel>Хугацаа</SectionLabel>
+                <div className="mt-1.5 grid grid-cols-4 gap-2">
+                  {DURATIONS.map((d) => (
+                    <Choice
+                      key={d.value}
+                      active={duration === d.value}
+                      onClick={() => {
+                        sfx.ui();
+                        setDuration(d.value);
+                      }}
+                      className="text-center"
+                    >
+                      <span className="text-sm font-semibold">{d.label}</span>
+                    </Choice>
+                  ))}
+                </div>
+              </div>
+              <StartRules
+                items={[
+                  'Өгүүлбэрийн хоосон зайг 4 сонголтоос зөв нөх — олс таны тал руу татагдана.',
+                  'Улаан тууз таны шугамыг давбал хожно; цаг дуусвал тууз аль талд байгаа нь хожно.',
+                ]}
+              />
+              <LeaderboardPanel scope="TUG_OF_WAR" limit={5} compact refreshKey={lbRefresh} />
+            </StartMore>
           </Overlay>
         )}
 

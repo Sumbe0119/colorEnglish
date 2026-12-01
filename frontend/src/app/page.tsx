@@ -17,6 +17,7 @@ import { HomeMobileNav } from "@/components/home/home-mobile-nav";
 import { HomeMegaMenu } from "@/components/home/home-mega-menu";
 import { HomeFooter } from "@/components/home/home-footer";
 import { ThemeToggle } from "@/components/home/theme-toggle";
+import { HomeHeaderAuth } from "@/components/home/home-auth-actions";
 import { SantaHat } from "@/components/seasonal/santa-hat";
 import { NewYearRibbon } from "@/components/seasonal/new-year-ribbon";
 import { CommunitySection } from "@/components/home/community-section";
@@ -101,15 +102,7 @@ export default function HomePage() {
           <HomeMegaMenu />
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <ThemeToggle className="hidden xl:inline-flex" />
-            <Link href="/login" className="hidden whitespace-nowrap text-sm font-bold text-mist-300 transition-colors hover:text-mist-50 sm:inline">
-              Нэвтрэх
-            </Link>
-            <Link
-              href="/register"
-              className="btn-chunky whitespace-nowrap rounded-xl px-3 py-2 text-sm sm:px-4"
-            >
-              Бүртгүүлэх
-            </Link>
+            <HomeHeaderAuth />
             <HomeMobileNav />
           </div>
         </div>

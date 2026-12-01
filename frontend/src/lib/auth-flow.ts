@@ -9,7 +9,7 @@ import type { AuthResponse } from "@/types/auth";
 
 /**
  * Нэвтэрсний дараах чиглүүлэлт — и-мэйл/нууц үг ба Google нэвтрэлт хоёулаа ашиглана.
- * onboarding дуусаагүй → /onboarding, ?next= байвал тэнд, үгүй бол суралцах арга барил эсвэл /reading.
+ * onboarding дуусаагүй → /onboarding, ?next= байвал тэнд, үгүй бол суралцах арга барил эсвэл /dashboard (хаанаас эхлэхийг тэнд заана).
  */
 export function useFinishLogin() {
   const router = useRouter();
@@ -26,8 +26,8 @@ export function useFinishLogin() {
       // (Onboarding-ийн судалгааг нэвтрэхээс өмнө бөглөсөн бол next=/onboarding ирнэ.)
       if (next) router.push(next);
       else if (!profile?.onboardingCompleted) router.push("/onboarding");
-      else if (needsLearningStyleSurvey(profile)) router.push("/learning-style?next=/reading");
-      else router.push("/reading");
+      else if (needsLearningStyleSurvey(profile)) router.push("/learning-style?next=/dashboard");
+      else router.push("/dashboard");
     },
     [router, setSession],
   );
