@@ -3,6 +3,7 @@ import { JetBrains_Mono } from 'next/font/google';
 import { AuthProvider } from '@/components/providers/auth-provider';
 import { GuestGate } from '@/components/providers/guest-gate';
 import { MotionProvider } from '@/components/providers/motion-provider';
+import { SeasonalThemeProvider } from '@/components/providers/seasonal-theme-provider';
 import { THEME_INIT_SCRIPT, ThemeProvider } from '@/components/providers/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
@@ -34,11 +35,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <ThemeProvider>
-          <MotionProvider>
-            <AuthProvider>
-              <GuestGate>{children}</GuestGate>
-            </AuthProvider>
-          </MotionProvider>
+          <SeasonalThemeProvider>
+            <MotionProvider>
+              <AuthProvider>
+                <GuestGate>{children}</GuestGate>
+              </AuthProvider>
+            </MotionProvider>
+          </SeasonalThemeProvider>
         </ThemeProvider>
         <Toaster />
       </body>

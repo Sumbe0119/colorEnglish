@@ -17,6 +17,8 @@ import { HomeMobileNav } from "@/components/home/home-mobile-nav";
 import { HomeMegaMenu } from "@/components/home/home-mega-menu";
 import { HomeFooter } from "@/components/home/home-footer";
 import { ThemeToggle } from "@/components/home/theme-toggle";
+import { SantaHat } from "@/components/seasonal/santa-hat";
+import { NewYearRibbon } from "@/components/seasonal/new-year-ribbon";
 import { CommunitySection } from "@/components/home/community-section";
 import { FaqSection, type FaqItem } from "@/components/home/faq-section";
 
@@ -81,12 +83,17 @@ export default function HomePage() {
   return (
     // Theme (light / dark / system) нь html[data-theme]-ээр бүх апп-д үйлчилнэ — ThemeProvider
     <div className="themeable min-h-screen">
+      {/* Шинэ жилийн мэндчилгээ — admin-аас унтраавал гарахгүй */}
+      <NewYearRibbon />
       {/* Navbar */}
       <header className="sticky top-0 z-50 border-b border-ink-700 bg-ink-950/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-2 py-4 sm:gap-6 sm:px-4">
           {/* logo.png-ийн бичиг цагаан тул цайвар theme-д icon + текст */}
           <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Color English — нүүр">
-            <Image src="/logo/mobile-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" priority />
+            <span className="relative inline-flex shrink-0">
+              <Image src="/logo/mobile-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" priority />
+              <SantaHat />
+            </span>
             <span className="font-display text-lg font-extrabold leading-none text-mist-50">
               Color<span className="text-brand">English</span>
             </span>
@@ -117,10 +124,6 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
           {/* Зүүн: гарчиг, CTA, тоон үзүүлэлт */}
           <div className="text-center lg:text-left">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" aria-hidden />
-              Монгол тайлбартай Англи хэлний сургалт · A1–C1
-            </p>
             <h1 className="mb-6 text-balance font-display text-4xl font-extrabold leading-[1.1] text-mist-50 [overflow-wrap:break-word] sm:text-5xl lg:text-[3.5rem]">
               Сонирхолтой <span className="text-verb">өгүүллэгүүд</span> уншиж, <span className="text-brand">өгүүлбэрийн бүтцийг</span> ойлгоно
             </h1>

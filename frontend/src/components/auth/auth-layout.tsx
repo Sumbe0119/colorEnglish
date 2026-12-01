@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Gamepad2, GraduationCap, Headphones, Trophy, type LucideIcon } from 'lucide-react';
 import { ThemeToggle } from '@/components/home/theme-toggle';
+import { SantaHat } from '@/components/seasonal/santa-hat';
 
 /** Бүртгүүлэхгүйгээр (зочноор) нээгдэх хэсгүүд */
 const GUEST_LINKS: { href: string; label: string; desc: string; icon: LucideIcon; tone: string }[] = [
@@ -28,7 +29,10 @@ export function AuthLayout({
     <div className="themeable min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2" aria-label="Color English — нүүр">
-          <Image src="/logo/mobile-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" priority />
+          <span className="relative inline-flex shrink-0">
+            <Image src="/logo/mobile-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" priority />
+            <SantaHat />
+          </span>
           <span className="font-display text-lg font-extrabold text-mist-50">
             Color<span className="text-brand">English</span>
           </span>

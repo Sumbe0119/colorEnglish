@@ -226,6 +226,26 @@
   }
 }
 
+/* Шинэ жилийн theme — гирлянд (NewYearRibbon). Админаас унтраавал компонент огт render хийгдэхгүй. */
+.ce-garland span {
+  width: 5px;
+  height: 5px;
+  margin-bottom: 3px;
+  border-radius: 9999px;
+  box-shadow: 0 0 6px currentColor;
+  animation: ce-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes ce-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

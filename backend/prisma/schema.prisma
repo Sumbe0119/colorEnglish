@@ -1096,3 +1096,15 @@ model ListeningAttempt {
   @@index([userId, clipId])
   @@map("listening_attempts")
 }
+
+// ─── Сайтын тохиргоо (admin-аас солих key/value) ───
+
+/// Жишээ: key = "seasonal_theme", value = { newYear: true }
+model SiteSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("site_settings")
+}

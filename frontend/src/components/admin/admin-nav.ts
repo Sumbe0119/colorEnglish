@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, CreditCard, GraduationCap, Headphones, Percent, Plus, Receipt, Users } from 'lucide-react';
+import { BookOpen, ClipboardCheck, CreditCard, GraduationCap, Headphones, Percent, Plus, Receipt, Settings, Users } from 'lucide-react';
 
 export const ADMIN_BROWSE_NAV = {
   href: '/admin',
@@ -74,5 +74,16 @@ export const ADMIN_INBOX_NAV = [
     shortLabel: 'CV',
     icon: GraduationCap,
     isActive: (pathname: string) => pathname.startsWith('/admin/teacher-applications'),
+  },
+] as const;
+
+/** Зөвхөн ADMIN рольд харагдах — сайт даяарх тохиргоо (улирлын theme г.м.) */
+export const ADMIN_SITE_NAV = [
+  {
+    href: '/admin/site-settings',
+    label: 'Сайтын тохиргоо',
+    shortLabel: 'Тохиргоо',
+    icon: Settings,
+    isActive: (pathname: string) => pathname.startsWith('/admin/site-settings'),
   },
 ] as const;

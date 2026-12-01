@@ -23,6 +23,7 @@ import { ListeningModule } from './listening/listening.module';
 import { GamesModule } from './games/games.module';
 import { PlacementTestModule } from './placement-test/placement-test.module';
 import { TeacherApplicationsModule } from './teacher-applications/teacher-applications.module';
+import { SiteSettingsModule } from './site-settings/site-settings.module';
 import { AppController } from './app.controller';
 
 @Module({
@@ -57,6 +58,7 @@ import { AppController } from './app.controller';
     ListeningModule,
     PlacementTestModule,
     TeacherApplicationsModule,
+    SiteSettingsModule,
   ],
   controllers: [AppController],
 })
