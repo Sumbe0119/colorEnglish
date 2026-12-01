@@ -42,12 +42,12 @@ type QuizSave = {
 };
 
 /** Түвшин солих холбоосууд — толгой хэсэгт харагдана. */
-export const GRAMMAR_LEVELS: { level: GrammarLevel; label: string; href: string }[] = [
-  { level: 'a1', label: 'A1', href: '/rule' },
-  { level: 'a2', label: 'A2', href: '/rule/a2' },
-  { level: 'b1', label: 'B1', href: '/rule/b1' },
-  { level: 'b2', label: 'B2', href: '/rule/b2' },
-  { level: 'c1', label: 'C1', href: '/rule/c1' },
+export const GRAMMAR_LEVELS: { level: GrammarLevel; label: string; name: string; href: string }[] = [
+  { level: 'a1', label: 'A1', name: 'Анхан шат', href: '/rule' },
+  { level: 'a2', label: 'A2', name: 'Дунд анхан', href: '/rule/a2' },
+  { level: 'b1', label: 'B1', name: 'Дунд шат', href: '/rule/b1' },
+  { level: 'b2', label: 'B2', name: 'Ахисан дунд', href: '/rule/b2' },
+  { level: 'c1', label: 'C1', name: 'Ахисан шат', href: '/rule/c1' },
 ];
 
 const DEFAULT_PASS_PERCENT = 75;
@@ -238,31 +238,34 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
     <section ref={topRef} className="min-w-0 scroll-mt-4 text-mist-50">
       {/* ── Толгой ─────────────────────────────────────────────── */}
       <header className="mb-6 md:mb-8">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <div
-            role="group"
-            aria-label="Түвшин сонгох"
-            className="inline-flex overflow-hidden rounded-md border border-ink-600 bg-ink-900"
-          >
+        {/* Түвшин сонгох — утсан дээр ч хуруугаар дарахад хангалттай том (≥48px) */}
+        <nav aria-label="Түвшин сонгох" className="mb-5">
+          <ul className="grid grid-cols-5 gap-2 sm:max-w-2xl">
             {GRAMMAR_LEVELS.map((item) => {
               const active = item.level === level;
               return (
-                <Link
-                  key={item.level}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.15em] transition-colors',
-                    active ? 'bg-brand/15 text-brand' : 'text-mist-500 hover:bg-ink-800 hover:text-mist-200',
-                  )}
-                >
-                  {item.label}
-                </Link>
+                <li key={item.level}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    title={`${item.label} — ${item.name}`}
+                    className={cn(
+                      'flex min-h-12 flex-col items-center justify-center rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition-colors active:translate-y-px',
+                      active
+                        ? 'border-brand bg-brand text-ink-950'
+                        : 'border-ink-600 bg-ink-800 text-mist-100 hover:border-brand/50 hover:bg-ink-700',
+                    )}
+                  >
+                    <span className="font-display text-lg font-extrabold leading-none">{item.label}</span>
+                    <span className={cn('mt-1 hidden text-[11px] font-bold leading-tight sm:block', active ? 'text-ink-950/80' : 'text-mist-400')}>
+                      {item.name}
+                    </span>
+                  </Link>
+                </li>
               );
             })}
-          </div>
-          <span className="text-xs uppercase tracking-[0.15em] text-mist-400">Grammar · Дүрэм</span>
-        </div>
+          </ul>
+        </nav>
 
         <h1 className="max-w-3xl font-display text-2xl font-semibold leading-tight tracking-tight text-mist-50 sm:text-3xl md:text-4xl">
           {headingLead} <span className="text-brand">{headingAccent}</span>

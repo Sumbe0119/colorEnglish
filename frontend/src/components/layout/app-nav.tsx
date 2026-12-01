@@ -159,3 +159,16 @@ export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
     </nav>
   );
 }
+
+/** Mobile header-т харуулах одоогийн хэсгийн нэр */
+export function appSectionTitle(pathname: string): string {
+  const level = /^\/rule\/(a2|b1|b2|c1)/.exec(pathname)?.[1];
+  if (pathname === "/rule" || pathname.startsWith("/rule/")) return `Дүрэм · ${level ? level.toUpperCase() : "A1"}`;
+  const game = GAME_LINKS.find((l) => l.isActive(pathname));
+  if (game) return game.label;
+  const discover = DISCOVER_LINKS.find((l) => l.isActive(pathname));
+  if (discover) return discover.label;
+  if (pathname.startsWith("/billing")) return "VIP ба төлбөр";
+  for (const item of NAV) if (item.kind === "link" && item.isActive(pathname)) return item.label;
+  return "ColorEnglish";
+}

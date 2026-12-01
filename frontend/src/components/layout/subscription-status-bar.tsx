@@ -29,7 +29,7 @@ export function SubscriptionStatusBar() {
   if (pathname.startsWith("/billing") || !sub) return null;
 
   return (
-    <div className="border-t border-ink-600/60 lg:border-t-0">
+    <div className="hidden border-t border-ink-600/60 lg:block lg:border-t-0">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 md:px-10 lg:px-10">
         <div className="min-w-0">
           <p className="text-[10px] font-medium uppercase tracking-wide text-mist-500">Одоогийн төлөв</p>

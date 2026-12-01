@@ -28,7 +28,8 @@ export function HomeHeaderAuth() {
       <Link href="/login" className="hidden whitespace-nowrap text-sm font-bold text-mist-300 transition-colors hover:text-mist-50 sm:inline">
         Нэвтрэх
       </Link>
-      <Link href="/register" className="btn-chunky whitespace-nowrap rounded-xl px-3 py-2 text-sm sm:px-4">
+      {/* Утсан дээр drawer цэсэнд байгаа тул header-т давхардуулахгүй */}
+      <Link href="/register" className="btn-chunky hidden whitespace-nowrap rounded-xl px-3 py-2 text-sm sm:inline-flex sm:px-4">
         Бүртгүүлэх
       </Link>
     </>

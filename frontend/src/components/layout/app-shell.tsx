@@ -18,7 +18,9 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { GuestShellCta } from "@/components/layout/guest-shell-cta";
 import { VipUpsellCard } from "@/components/billing/vip-upsell-card";
 import { ThemeToggle } from "@/components/home/theme-toggle";
-import { AppNav } from "@/components/layout/app-nav";
+import { AppNav, appSectionTitle } from "@/components/layout/app-nav";
+import { MobileTabBar, fullscreenParentHref, hidesTabBar } from "@/components/layout/mobile-tab-bar";
+import { cn } from "@/lib/utils";
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button";
 
 /** Лого — үргэлж нийтийн нүүр хуудас руу */
@@ -71,6 +73,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [loggingOut, setLoggingOut] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  // Апп дотор хуудас солигдсон эсэх — тийм бол «буцах» нь өмнөх хуудас руу (router.back), үгүй бол эх хуудас руу
+  const firstPathRef = useRef(pathname);
+  const navigatedInApp = useRef(false);
+  useEffect(() => {
+    if (pathname !== firstPathRef.current) navigatedInApp.current = true;
+  }, [pathname]);
 
   // Хуудас солигдоход mobile цэсийг хаана
   useEffect(() => {
@@ -103,6 +111,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const isImmersiveReader = /\/reading\/[^/]+\/read\//.test(pathname);
   const isStoryOverview = /^\/reading\/[^/]+$/.test(pathname) && pathname !== "/reading/words";
+  // Mobile: доод tab bar (тоглолт, бүтэн дэлгэцийн уншлагын үед нуугдана)
+  const showTabBar = !isImmersiveReader && !hidesTabBar(pathname);
+
+  const goBack = () => {
+    if (navigatedInApp.current && window.history.length > 1) router.back();
+    else router.push(fullscreenParentHref(pathname, Boolean(user)));
+  };
 
   return (
     <div className="flex h-dvh overflow-hidden font-body text-mist-50">
@@ -122,14 +137,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {!isImmersiveReader && (
           <div className="shrink-0 border-b border-ink-600/80 bg-ink-900/95 backdrop-blur-md">
-            <header className="flex items-center gap-3 px-4 py-3 lg:hidden">
-              {isStoryOverview ? (
-                <Link href="/reading" className="inline-flex min-w-0 items-center gap-2 text-sm text-mist-400 hover:text-mist-50">
-                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
+            {/* Mobile header — апп шиг: одоогийн хэсгийн нэр (лого нь нүүр хуудас руу) */}
+            <header className="flex items-center gap-3 px-4 py-2.5 lg:hidden">
+              {!showTabBar ? (
+                // Тоглолтын дэлгэц — tab bar нуугдсан тул гарах замыг header-т өгнө
+                <>
+                  <button
+                    type="button"
+                    onClick={goBack}
+                    className="-ml-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-mist-200 hover:bg-ink-800 hover:text-mist-50"
+                    aria-label="Буцах"
+                  >
+                    <ArrowLeft className="h-5 w-5" aria-hidden />
+                  </button>
+                  <p className="min-w-0 truncate font-display text-lg font-extrabold text-mist-50">{appSectionTitle(pathname)}</p>
+                </>
+              ) : isStoryOverview ? (
+                <Link href="/reading" className="inline-flex min-w-0 items-center gap-2 text-sm font-bold text-mist-300 hover:text-mist-50">
+                  <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden />
                   <span className="truncate">Бүх өгүүллэг</span>
                 </Link>
               ) : (
-                <HomeLogoLink />
+                <>
+                  <Link href="/" className="inline-flex shrink-0" aria-label="ColorEnglish — нүүр хуудас">
+                    <BrandLogo size="sm" iconOnly />
+                  </Link>
+                  <p className="min-w-0 truncate font-display text-lg font-extrabold text-mist-50">{appSectionTitle(pathname)}</p>
+                </>
               )}
               <button
                 type="button"
@@ -160,12 +194,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main
           ref={mainRef}
-          className={`ce-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto ${isImmersiveReader ? "p-0 md:p-10" : "p-4 sm:p-6 md:p-10"}`}
+          className={cn(
+            "ce-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto",
+            isImmersiveReader ? "p-0 md:p-10" : "p-4 sm:p-6 md:p-10",
+            // Tab bar-ын доор агуулга нуугдахгүй
+            showTabBar && "pb-28 sm:pb-28 md:pb-28 lg:pb-10",
+          )}
         >
           <div className={`mx-auto ${isImmersiveReader ? "max-w-none md:max-w-6xl" : "max-w-6xl"}`}>{children}</div>
         </main>
         {/* Бүтэн дэлгэцийн уншигчид өөрийн удирдлагатай тул давхардуулахгүй */}
-        {!isImmersiveReader && <ScrollToTopButton scrollerRef={mainRef} />}
+        {!isImmersiveReader && (
+          <ScrollToTopButton scrollerRef={mainRef} className={showTabBar ? "bottom-24 md:bottom-24 lg:bottom-8" : undefined} />
+        )}
+        {showTabBar && <MobileTabBar />}
       </div>
 
       <AnimatePresence>
