@@ -1,32 +1,32 @@
-// ecosystem.config.cjs — PM2 (repo root: /var/www/colorEnglish)
-// npm wrapper хэрэглэхгүй — monorepo-д args буруу parse хийгддэг
 module.exports = {
   apps: [
     {
-      name: 'color-backend',
-      cwd: '/var/www/colorEnglish/backend',
-      script: 'dist/main.js',
+      name: "color-backend",
+      cwd: "/var/www/colorEnglish/backend",
+      script: "dist/main.js",
+      node_args: "--env-file=/var/www/colorEnglish/backend/.env.prod",
       instances: 1,
-      exec_mode: 'fork',
+      exec_mode: "fork",
       autorestart: true,
+      watch: false,
       max_restarts: 10,
+      restart_delay: 3000,
       env: {
-        NODE_ENV: 'production',
+        NODE_ENV: "production",
       },
     },
     {
-      name: 'color-frontend',
-      cwd: '/var/www/colorEnglish/frontend',
-      // workspace: next root node_modules-д байна
-      script: '/var/www/colorEnglish/node_modules/next/dist/bin/next',
-      args: 'start -p 3001',
+      name: "color-frontend",
+      cwd: "/var/www/colorEnglish/frontend",
+      script: "/var/www/colorEnglish/node_modules/next/dist/bin/next",
+      args: "start -p 3001",
       instances: 1,
-      exec_mode: 'fork',
+      exec_mode: "fork",
       autorestart: true,
       max_restarts: 10,
       env: {
-        NODE_ENV: 'production',
-        PORT: '3001',
+        NODE_ENV: "production",
+        PORT: "3001",
       },
     },
   ],
