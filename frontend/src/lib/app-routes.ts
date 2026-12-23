@@ -50,6 +50,10 @@ const APP_ROUTES: AppRouteRule[] = [
   { pattern: '/rule/**', access: 'open' },
   { pattern: '/listening/**', access: 'open' },
   { pattern: '/leaderboard/**', access: 'open' },
+  { pattern: '/esh', access: 'open' },
+  { pattern: '/esh/*', access: 'login' },
+  // Online анги — жагсаалт/танилцуулгыг зочин үзнэ; элсэх, өрөөнд орох нь нэвтрэлт + төлбөр шаардана
+  { pattern: '/online/**', access: 'open' },
   // Тоглоомууд: зочин 1 удаа туршина, эрхийг тоглоом өөрөө (useGamePlayAccess) шалгана
   { pattern: '/sentence-builder/**', access: 'open' },
   { pattern: '/type-rush/**', access: 'open' },

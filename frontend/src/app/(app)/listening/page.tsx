@@ -24,19 +24,16 @@ export default function ListeningPage() {
 
   return (
     <div>
-      <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand">
+      <div className="flex flex-col gap-3 border-b border-ink-700 pb-5 sm:flex-row sm:items-start sm:gap-4">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand/15 text-brand">
           <Headphones className="h-6 w-6" />
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-2xl font-semibold text-mist-50">Сонсох тоглоом</h1>
+            <h1 className="ce-heading">Сонсох дасгал</h1>
             <PlaysLeftBadge access={access} />
           </div>
-          <p className="mt-1 text-sm text-mist-400">
-            Богино ярилцлага, подкаст, илтгэлийн хэсгээс нэг үг сонгоод, тэр үгийг сонсох бүртээ дар. Бичлэг дуусахад хэдэн удаа хэлэгдсэнийг
-            тулгана. Үг бүрийн орчуулга, дүрэм, дуудлагыг хамт сур.
-          </p>
+          <p className="ce-intro">Бичлэгээс нэг үг сонгоод сонсох бүртээ товшоорой. Төгсгөлд нь хэдэн удаа зөв сонссоноо шалгана.</p>
         </div>
       </div>
 

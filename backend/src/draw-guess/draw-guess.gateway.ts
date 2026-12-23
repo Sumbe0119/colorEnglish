@@ -1,3 +1,4 @@
+import { allowedOrigins } from '../origins';
 // backend/src/draw-guess/draw-guess.gateway.ts
 // Socket.IO gateway: /draw-guess namespace, path /api/socket.io.
 // Холболт: JWT access token (handshake.auth.token) байвал token + төхөөрөмжийн session шалгалт давна (буруу бол татгалзана);
@@ -34,7 +35,7 @@ const GAME = GameKind.DRAW_GUESS;
 @WebSocketGateway({
   namespace: '/draw-guess',
   path: '/api/socket.io',
-  cors: { origin: true, credentials: true },
+  cors: { origin: allowedOrigins(process.env.NODE_ENV, process.env.CORS_ORIGINS), credentials: true },
 })
 export class DrawGuessGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleInit, OnModuleDestroy

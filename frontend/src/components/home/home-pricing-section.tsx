@@ -4,7 +4,7 @@ import { PublicPricingGrid } from "@/components/billing/public-pricing-grid";
 
 export function HomePricingSection() {
   return (
-    <section id="pricing" className="border-t border-ink-700 px-6 py-24">
+    <section id="pricing" className="border-t border-ink-700 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
         <h2 className="sr-only">Үнэ</h2>
         {/* Зочин → бүртгүүлсний дараа шууд төлбөр рүү; нэвтэрсэн бол /billing (grid өөрөө шийднэ) */}

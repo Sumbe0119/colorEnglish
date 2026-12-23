@@ -12,8 +12,8 @@ export function AdminSidebar({ role }: { role: string }) {
           <BrandLogo size="sm" priority />
         </Link>
         <div>
-          <h1 className="font-display text-lg font-semibold">Admin</h1>
-          <p className="text-xs text-mist-400">Reading контент</p>
+          <h1 className="ce-kicker">Удирдлага</h1>
+          <p className="text-xs text-mist-400">Сургалт ба үйлчилгээ</p>
         </div>
       </div>
 

@@ -17,10 +17,10 @@ export function CommunitySection() {
   if (failed) return null;
 
   return (
-    <section id="community" aria-labelledby="community-title" className="border-t border-ink-700 px-6 py-24">
+    <section id="community" aria-labelledby="community-title" className="border-t border-ink-700 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div>
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Хамт олон</p>
+          <p className="ce-kicker mb-3">Хамт олон</p>
           <h2 id="community-title" className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">
             Та ганцаараа сурахгүй
           </h2>

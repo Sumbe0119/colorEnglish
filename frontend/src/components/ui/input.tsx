@@ -12,7 +12,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-1.5">
         {label ? (
-          <label htmlFor={inputId} className="block text-sm font-medium text-mist-200">
+          <label htmlFor={inputId} className="block text-sm font-bold text-mist-200">
             {label}
           </label>
         ) : null}
@@ -20,7 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            'w-full rounded-xl border border-ink-500 bg-ink-800 px-4 py-3 text-base text-mist-50 placeholder:text-mist-500',
+            'min-h-12 w-full rounded-xl border border-ink-500 bg-ink-800 px-4 py-3 text-base text-mist-50 placeholder:text-mist-500',
             'transition-colors duration-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40',
             error && 'border-danger focus:border-danger focus:ring-danger',
             className,
@@ -30,7 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && (
-          <p id={`${inputId}-error`} className="text-xs text-danger">
+          <p role="alert" id={`${inputId}-error`} className="text-xs text-danger">
             {error}
           </p>
         )}

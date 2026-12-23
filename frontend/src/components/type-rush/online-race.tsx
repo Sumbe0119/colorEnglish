@@ -561,7 +561,7 @@ export function OnlineRace({
                 <MuteButton />
               </div>
             </div>
-            <h1 className="mt-4 text-center font-display text-2xl font-bold tracking-wide text-mist-50 sm:text-3xl">ОНЛАЙН УРАЛДААН</h1>
+            <h1 className="mt-4 text-balance text-center font-display text-[clamp(1.375rem,4vw,2.25rem)] font-extrabold leading-tight tracking-tight text-mist-50">Онлайн уралдаан</h1>
             <p className="mt-2 text-center text-sm text-mist-300">5 хүртэл хүн нэг өрөөнд уралдана.</p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               {connBadge}

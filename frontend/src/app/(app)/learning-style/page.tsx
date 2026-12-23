@@ -85,7 +85,7 @@ function LearningStylePageInner() {
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15">
               <BrainCircuit className="h-6 w-6 text-brand" />
             </div>
-            <h1 className="mt-5 font-display text-2xl font-semibold text-mist-50">
+            <h1 className="mt-5 ce-heading">
               {hadPartial ? 'Суралцах арга барил тодорхойлох ажил дутуу байна' : 'Суралцах арга барилаа тодорхойлоорой'}
             </h1>
             <p className="mt-2 text-sm leading-6 text-mist-300">
@@ -131,7 +131,7 @@ function LearningStylePageInner() {
 
         {view === 'result' && scores && profile?.dominantLearningStyle && (
           <motion.div key="result" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="ce-panel p-6 sm:p-8">
-            <h1 className="mb-1 font-display text-2xl font-semibold text-mist-50">Таны суралцах арга барил</h1>
+            <h1 className="mb-1 ce-heading">Таны суралцах арга барил</h1>
             <p className="mb-6 text-sm text-mist-400">Таны хариултад тулгуурлан танд тохирох зөвлөмжийг бэлдлээ</p>
 
             <LearningStyleResult scores={scores} dominant={profile.dominantLearningStyle} />

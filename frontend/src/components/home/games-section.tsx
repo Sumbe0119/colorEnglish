@@ -58,9 +58,9 @@ const GAMES: Game[] = [
 /** "Тоглож байгаад сур" — тоглоомууд + leaderboard */
 export function GamesSection() {
   return (
-    <section id="games" className="border-t border-ink-700 px-6 py-24">
+    <section id="games" className="border-t border-ink-700 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Тоглоомууд</p>
+        <p className="ce-kicker mb-3">Тоглоомууд</p>
         <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">Тоглож байгаад сурна</h2>
         <p className="mb-12 max-w-xl text-pretty text-mist-300">
           Шинэ үгээ цээжлэх гэж зовохгүй. Тоглоом бүр оноотой, leaderboard дээр бусадтай өрсөлдөнө.
@@ -70,7 +70,7 @@ export function GamesSection() {
           {GAMES.map(({ icon: Icon, ...g }) => (
             <li key={g.href}>
               <Link href={g.href} className="card-chunky group flex h-full items-start gap-4 p-5 transition-colors hover:border-ink-500">
-                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-b-4 ${g.tile}`}>
+                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${g.tile}`}>
                   <Icon className="h-7 w-7" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -84,11 +84,11 @@ export function GamesSection() {
           <li>
             <Link
               href="/leaderboard"
-              className="group flex h-full flex-col justify-between gap-4 rounded-3xl border-2 border-b-[5px] border-modifier/50 bg-modifier/10 p-5 transition-colors hover:bg-modifier/15"
+              className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-modifier/50 bg-modifier/10 p-5 transition-colors hover:bg-modifier/15"
             >
               <span className="flex items-center gap-3">
                 <Trophy className="h-8 w-8 text-modifier" aria-hidden />
-                <span className="font-display text-lg font-extrabold text-mist-50">Leaderboard</span>
+                <span className="font-display text-lg font-extrabold text-mist-50">Тэргүүлэгчид</span>
               </span>
               <span className="text-sm leading-relaxed text-mist-200">Тоглоом бүрийн шилдэг оноог харж, өөрийн байраа ахиулаарай.</span>
               <span className="inline-flex items-center gap-1.5 text-sm font-bold text-modifier">

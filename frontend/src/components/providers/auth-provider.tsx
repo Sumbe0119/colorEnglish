@@ -5,7 +5,9 @@ import { useAuthStore } from '@/store/auth-store';
 import { restoreSession } from '@/lib/services';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { setSession, clearSession, isLoading } = useAuthStore();
+  const setSession = useAuthStore(s => s.setSession);
+  const clearSession = useAuthStore(s => s.clearSession);
+  const isLoading = useAuthStore(s => s.isLoading);
 
   useEffect(() => {
     let cancelled = false;
@@ -27,8 +29,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+      <div role="status" aria-label="Ачаалж байна" className="flex min-h-dvh items-center justify-center">
+        <div className="w-full max-w-md space-y-4 px-6 motion-safe:animate-pulse" aria-hidden>
+          <div className="h-6 w-1/3 rounded-lg bg-brand/25" />
+          <div className="h-3 rounded bg-mist-400/20" />
+          <div className="h-3 w-2/3 rounded bg-mist-400/20" />
+        </div>
       </div>
     );
   }

@@ -32,11 +32,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (user.role !== 'ADMIN' && user.role !== 'EDITOR') return null;
 
   return (
-    <div className="flex h-dvh overflow-hidden font-body text-mist-50">
+    <div className="flex h-dvh overflow-hidden pt-[env(safe-area-inset-top)] font-body text-mist-50">
       <AdminSidebar role={user.role} />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AdminMobileNav role={user.role} />
-        <main className="ce-scroll min-h-0 flex-1 overflow-y-auto p-6 md:p-8">
+        <main className="ce-scroll ce-admin min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 md:p-8">
           <div className="mx-auto max-w-6xl">{children}</div>
         </main>
       </div>

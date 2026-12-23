@@ -77,7 +77,7 @@ function MbtiPageInner() {
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15">
               <Fingerprint className="h-6 w-6 text-brand" />
             </div>
-            <h1 className="mt-5 font-display text-2xl font-semibold text-mist-50">Зан чанараа тодорхойлоорой</h1>
+            <h1 className="mt-5 ce-heading">Зан чанараа тодорхойлоорой</h1>
             <p className="mt-2 text-sm leading-6 text-mist-300">
               MBTI тест таны эрч хүч, мэдээлэл хүлээж авах, шийдвэр гаргах, зохион байгуулах хэв маягийг 16 төрлөөр
               тодорхойлно. Үр дүнд нь тулгуурлан танд тохирох сурах зөвлөмж өгнө.
@@ -120,7 +120,7 @@ function MbtiPageInner() {
 
         {view === 'result' && scores && profile?.mbtiType && (
           <motion.div key="result" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="ce-panel p-6 sm:p-8">
-            <h1 className="mb-1 font-display text-2xl font-semibold text-mist-50">Таны зан чанарын төрөл</h1>
+            <h1 className="mb-1 ce-heading">Таны зан чанарын төрөл</h1>
             <p className="mb-6 text-sm text-mist-400">Таны хариултад тулгуурлан тодорхойлсон MBTI төрөл болон зөвлөмж</p>
 
             <MbtiResult type={profile.mbtiType} scores={scores} />

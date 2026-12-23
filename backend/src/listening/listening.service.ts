@@ -27,6 +27,7 @@ export class ListeningService implements OnModuleInit {
 
   /** Сервер асахад (AI тохируулсан бол) бүх нийтэлсэн клипийн үгийн тайлбарыг нэг удаа урьдчилан бэлтгэнэ. */
   onModuleInit() {
+    if (process.env.NODE_ENV === 'test') return;
     if (!this.words.isAiConfigured()) return;
     setTimeout(() => void this.warmAll().catch((e) => this.logger.warn(`warm on boot failed: ${String(e)}`)), WARM_ON_BOOT_DELAY_MS).unref();
   }

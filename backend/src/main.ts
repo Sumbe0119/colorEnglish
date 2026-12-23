@@ -1,3 +1,4 @@
+import { allowedOrigins } from './origins';
 // backend/src/main.ts
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
@@ -16,7 +17,7 @@ async function bootstrap() {
   app.use(cookieParser());
 
   app.enableCors({
-    origin: true,
+    origin: allowedOrigins(process.env.NODE_ENV, process.env.CORS_ORIGINS),
     credentials: true,
   });
 

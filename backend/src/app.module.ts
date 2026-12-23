@@ -24,6 +24,7 @@ import { GamesModule } from './games/games.module';
 import { PlacementTestModule } from './placement-test/placement-test.module';
 import { TeacherApplicationsModule } from './teacher-applications/teacher-applications.module';
 import { SiteSettingsModule } from './site-settings/site-settings.module';
+import { OnlineClassesModule } from './online-classes/online-classes.module';
 import { AppController } from './app.controller';
 
 @Module({
@@ -59,6 +60,7 @@ import { AppController } from './app.controller';
     PlacementTestModule,
     TeacherApplicationsModule,
     SiteSettingsModule,
+    OnlineClassesModule,
   ],
   controllers: [AppController],
 })

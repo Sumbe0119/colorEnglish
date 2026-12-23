@@ -1,3 +1,4 @@
+import { allowedOrigins } from '../origins';
 // backend/src/tug-of-war/tug-of-war.gateway.ts
 // Socket.IO gateway: /tug-of-war namespace, path /api/socket.io.
 // Холболт: JWT access token (handshake.auth.token) байвал token + төхөөрөмжийн session шалгалт давна (буруу бол татгалзана);
@@ -34,7 +35,7 @@ const GAME = GameKind.TUG_OF_WAR;
 @WebSocketGateway({
   namespace: '/tug-of-war',
   path: '/api/socket.io',
-  cors: { origin: true, credentials: true },
+  cors: { origin: allowedOrigins(process.env.NODE_ENV, process.env.CORS_ORIGINS), credentials: true },
 })
 export class TugOfWarGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleInit, OnModuleDestroy

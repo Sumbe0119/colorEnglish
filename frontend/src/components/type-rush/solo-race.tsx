@@ -485,7 +485,7 @@ export function SoloRace({
                 <MuteButton />
               </div>
             </div>
-            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">БИЧИХ УРАЛДААН</h1>
+            <h1 className="mt-4 text-balance text-center font-display text-[clamp(1.375rem,4vw,2.25rem)] font-extrabold leading-tight tracking-tight text-mist-50">Бичих уралдаан</h1>
             <p className="mt-1 text-center text-sm text-mist-300">Хурдан, зөв бич — машин урагшилна.</p>
 
             {/* Машин — зөвхөн зураг (нэр нь tooltip / screen reader) */}

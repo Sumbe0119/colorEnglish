@@ -1,0 +1,2633 @@
+[
+  {
+    "id": "q1",
+    "label": "1",
+    "prompt": "I don't have ___ time at the moment. I'll talk to you later.",
+    "options": [
+      {
+        "key": "A",
+        "text": "few"
+      },
+      {
+        "key": "B",
+        "text": "much"
+      },
+      {
+        "key": "C",
+        "text": "a few"
+      },
+      {
+        "key": "D",
+        "text": "many"
+      },
+      {
+        "key": "E",
+        "text": "a"
+      }
+    ],
+    "answer": "B",
+    "topic": "Much / many — тоолж болох, болохгүй нэр үг",
+    "translation": "Надад яг одоо төдийлөн цаг алга. Дараа ярья.",
+    "why": "«Time» (цаг хугацаа) нь тоолж болохгүй нэр үг. Тоолж болохгүй нэр үгтэй үгүйсгэл, асуултад «much» хэрэглэнэ: much time, much money.",
+    "others": "few, a few, many нь тоолж болох олон тооны нэр үгтэй хэрэглэгдэнэ (many books). «a» нь ганц тооны тоолж болох нэр үгийн өмнө ордог. «a time» гэвэл «нэг удаа» гэсэн өөр утга гарна.",
+    "tip": "much + тоолж болохгүй (time, money, water); many + олон тоо (people, books).",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q2",
+    "label": "2",
+    "prompt": "It's not so cold ___ it was yesterday.",
+    "options": [
+      {
+        "key": "A",
+        "text": "as"
+      },
+      {
+        "key": "B",
+        "text": "such"
+      },
+      {
+        "key": "C",
+        "text": "more"
+      },
+      {
+        "key": "D",
+        "text": "like"
+      },
+      {
+        "key": "E",
+        "text": "much"
+      }
+    ],
+    "answer": "A",
+    "topic": "Харьцуулалт: not so … as",
+    "translation": "Өчигдрийнх шиг тийм хүйтэн биш байна.",
+    "why": "Тэнцүү бус харьцуулалтын тогтсон бүтэц: not so / not as + тэмдэг нэр + as.",
+    "others": "«such» нь нэр үгтэй хэрэглэгдэнэ (such a cold day). «more» нь «more … than» бүтэц, cold-ийн харьцуулсан зэрэг нь colder. «like» (шиг) нь so-той хослохгүй. «much» нь харьцуулсан зэргийг хүчжүүлнэ (much colder).",
+    "tip": "as … as = адил; not so/as … as = тийм биш.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q3",
+    "label": "3",
+    "prompt": "The tourists asked ___ where they had gone wrong.",
+    "options": [
+      {
+        "key": "A",
+        "text": "itself"
+      },
+      {
+        "key": "B",
+        "text": "yourself"
+      },
+      {
+        "key": "C",
+        "text": "ourselves"
+      },
+      {
+        "key": "D",
+        "text": "himself"
+      },
+      {
+        "key": "E",
+        "text": "themselves"
+      }
+    ],
+    "answer": "E",
+    "topic": "Өөрийн төлөөний үг (reflexive pronouns)",
+    "translation": "Жуулчид хаана андуурснаа өөрсдөөсөө асуув.",
+    "why": "Үйлийг хийгч ба хүлээн авагч нэг (жуулчид → өөрсдөөсөө). «The tourists» нь олон тооны 3-р бие тул themselves.",
+    "others": "itself — юм/амьтан (ганц тоо), yourself — чи/та, ourselves — бид, himself — тэр (эрэгтэй). Аль нь ч «the tourists»-тэй тохирохгүй.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q4",
+    "label": "4",
+    "prompt": "The college is ___ recommended for its range of courses.",
+    "options": [
+      {
+        "key": "A",
+        "text": "high"
+      },
+      {
+        "key": "B",
+        "text": "highly"
+      },
+      {
+        "key": "C",
+        "text": "higher"
+      },
+      {
+        "key": "D",
+        "text": "highest"
+      },
+      {
+        "key": "E",
+        "text": "more highly"
+      }
+    ],
+    "answer": "B",
+    "topic": "Тэмдэг нэр ба дайвар үг (high / highly)",
+    "translation": "Тус коллежийг олон төрлийн хөтөлбөрөөр нь ихэд санал болгодог.",
+    "why": "«recommended» нь үйл үгийн 3-р хэлбэр тул түүнийг тодотгох дайвар үг хэрэгтэй. highly = «маш, ихэд»: highly recommended тогтвортой хослол.",
+    "others": "«high» = биет өндөр. higher, highest, more highly нь харьцуулсан зэрэг боловч энд харьцуулах зүйл алга.",
+    "tip": "high = өндөр (биет), highly = маш их (зэрэг): highly successful, highly likely.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q5",
+    "label": "5",
+    "prompt": "The performance was worthy ___ an award.",
+    "options": [
+      {
+        "key": "A",
+        "text": "from"
+      },
+      {
+        "key": "B",
+        "text": "at"
+      },
+      {
+        "key": "C",
+        "text": "of"
+      },
+      {
+        "key": "D",
+        "text": "into"
+      },
+      {
+        "key": "E",
+        "text": "about"
+      }
+    ],
+    "answer": "C",
+    "topic": "Тэмдэг нэр + угтвар үг",
+    "translation": "Тэр тоглолт шагнал авахуйц байсан.",
+    "why": "«worthy of something» нь тогтсон хослол: worthy of praise, worthy of attention.",
+    "others": "from, at, into, about нь worthy-тэй хэрэглэгддэггүй.",
+    "tip": "worthy OF + нэр үг; worth + нэр үг / -ing (worth seeing).",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q6",
+    "label": "6",
+    "prompt": "John: You ___ put that shirt in the washing machine.\nMary: I know. It has to be dry-cleaned.",
+    "options": [
+      {
+        "key": "A",
+        "text": "couldn't"
+      },
+      {
+        "key": "B",
+        "text": "should"
+      },
+      {
+        "key": "C",
+        "text": "could"
+      },
+      {
+        "key": "D",
+        "text": "mustn't"
+      },
+      {
+        "key": "E",
+        "text": "may"
+      }
+    ],
+    "answer": "D",
+    "topic": "Модаль үйл үг — хориглол (mustn't)",
+    "translation": "Жон: Тэр цамцыг угаалгын машинд хийж болохгүй шүү. Мэри: Мэдэж байна. Хими цэвэрлэгээнд өгөх ёстой.",
+    "why": "Цамцыг хими цэвэрлэгээнд өгөх ёстой тул машинд угаахыг хориглож байна. Хориглолыг mustn't (must not) илэрхийлнэ.",
+    "others": "couldn't — өнгөрсөнд чадаагүй. should — зөвлөмж (хийх хэрэгтэй), утга нь эсрэг. could — боломж. may — зөвшөөрөл, магадлал.",
+    "tip": "mustn't = хориглоно; don't have to = шаардлагагүй (хийж ч болно).",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 1
+  },
+  {
+    "id": "q7",
+    "label": "7",
+    "prompt": "Harry: I want to visit Laura.\nJosh: Well, don't visit her before five o'clock. She ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "works"
+      },
+      {
+        "key": "B",
+        "text": "will be working"
+      },
+      {
+        "key": "C",
+        "text": "was working"
+      },
+      {
+        "key": "D",
+        "text": "will have worked"
+      },
+      {
+        "key": "E",
+        "text": "will be worked"
+      }
+    ],
+    "answer": "B",
+    "topic": "Ирээдүй үргэлжилсэн цаг (Future Continuous)",
+    "translation": "Харри: Би Лаура дээр очмоор байна. Жош: Таван цагаас өмнө битгий оч. Тэр ажиллаж байх болно.",
+    "why": "Ирээдүйн тодорхой хугацаанд (5 цагаас өмнө) үргэлжилж байх үйлийг will be + V-ing илэрхийлнэ.",
+    "others": "works — ердийн давтагдах үйл. was working — өнгөрсөн. will have worked — тэр үед дууссан байх, утга таарахгүй. will be worked — идэвхгүй хэв, work энд тусагдахуунгүй.",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q8",
+    "label": "8",
+    "prompt": "Toby said: \"I have to tidy my bedroom now.\"",
+    "options": [
+      {
+        "key": "A",
+        "text": "Toby said that he has to tidy his bedroom now."
+      },
+      {
+        "key": "B",
+        "text": "Toby said that he has to tidy his bedroom then."
+      },
+      {
+        "key": "C",
+        "text": "Toby said that he had to tidy his bedroom now."
+      },
+      {
+        "key": "D",
+        "text": "Toby said that he had to tidy my bedroom then."
+      },
+      {
+        "key": "E",
+        "text": "Toby said that he had to tidy his bedroom then."
+      }
+    ],
+    "answer": "E",
+    "topic": "Шууд бус яриа (Reported speech)",
+    "translation": "Тоби тэр үед унтлагын өрөөгөө цэвэрлэх ёстой гэж хэлсэн.",
+    "why": "«said» өнгөрсөн цагт байгаа тул цаг нэг алхам ухарна: have to → had to. Бие солигдоно: I → he, my → his. Цагийн үг: now → then. Гурвуулаа зөв өөрчлөгдсөн нь зөвхөн E.",
+    "others": "A, B — has (цаг ухраагүй). C — now солигдоогүй. D — «my» солигдоогүй, өрөө Тобигийнх тул his.",
+    "tip": "now → then, today → that day, tomorrow → the next day, here → there.",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q9",
+    "label": "9",
+    "prompt": "Martin likes Shakespeare, but his wife seems ___ more modern literature.",
+    "options": [
+      {
+        "key": "A",
+        "text": "to prefer"
+      },
+      {
+        "key": "B",
+        "text": "preferred"
+      },
+      {
+        "key": "C",
+        "text": "preferring"
+      },
+      {
+        "key": "D",
+        "text": "to preferring"
+      },
+      {
+        "key": "E",
+        "text": "prefer"
+      }
+    ],
+    "answer": "A",
+    "topic": "Үйл үг + to-infinitive",
+    "translation": "Мартин Шекспирт дуртай, харин эхнэр нь орчин үеийн уран зохиолыг илүүд үздэг бололтой.",
+    "why": "«seem»-ийн дараа to + үйл үгийн үндсэн хэлбэр ордог: seem to prefer, seem to know.",
+    "others": "preferred, preferring, prefer нь seem-тэй шууд залгахгүй. «to preferring» — энэ «to» нь угтвар үг биш тул -ing авахгүй.",
+    "tip": "to-infinitive авдаг үйл үгс: seem, want, decide, hope, plan, agree, refuse.",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q10",
+    "label": "10",
+    "prompt": "Put those clothes in a pile for ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "to ironing"
+      },
+      {
+        "key": "B",
+        "text": "ironing"
+      },
+      {
+        "key": "C",
+        "text": "ironed"
+      },
+      {
+        "key": "D",
+        "text": "to iron"
+      },
+      {
+        "key": "E",
+        "text": "iron"
+      }
+    ],
+    "answer": "B",
+    "topic": "Угтвар үг + -ing (gerund)",
+    "translation": "Тэр хувцаснуудыг индүүдэхээр нэг дор овоолж тавь.",
+    "why": "«for» зэрэг угтвар үгийн дараа үйл үг -ing хэлбэрээр (нэр үгийн үүрэгтэй) ордог. ironing = индүүдэх ажил.",
+    "others": "to ironing, to iron — for-ын дараа to орохгүй. ironed — 3-р хэлбэр. iron — «индүү» нэр үг, утга таарахгүй.",
+    "tip": "Угтвар үг (for, of, about, without, before…) + V-ing.",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q11",
+    "label": "11",
+    "prompt": "Hannah: The restaurant was packed last night.\nSara: Yes. Luckily, I ___ a table in advance.",
+    "options": [
+      {
+        "key": "A",
+        "text": "was booked"
+      },
+      {
+        "key": "B",
+        "text": "was booking"
+      },
+      {
+        "key": "C",
+        "text": "had been booking"
+      },
+      {
+        "key": "D",
+        "text": "am booking"
+      },
+      {
+        "key": "E",
+        "text": "had booked"
+      }
+    ],
+    "answer": "E",
+    "topic": "Өнгөрсөн төгс цаг (Past Perfect)",
+    "translation": "Ханна: Өчигдөр орой ресторан хүнээр дүүрэн байсан. Сара: Тийм. Аз болоход би урьдчилан ширээ захиалчихсан байсан.",
+    "why": "Өчигдөр оройн (өнгөрсөн) үйл явдлаас өмнө дууссан үйл. «in advance» (урьдчилан) нь дарааллыг тодотгож байна → had + V3.",
+    "others": "was booked — идэвхгүй хэв (хүн биш, ширээ захиалагдсан). was booking — тэр агшинд үргэлжилж байсан. had been booking — удаан үргэлжилсэн үйл, нэг удаагийн захиалгад тохирохгүй. am booking — одоо цаг.",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q12",
+    "label": "12",
+    "prompt": "My grandfather had a(n) ___ sofa in his guest room.",
+    "options": [
+      {
+        "key": "A",
+        "text": "orange, velvet, ugly"
+      },
+      {
+        "key": "B",
+        "text": "orange, ugly, velvet"
+      },
+      {
+        "key": "C",
+        "text": "ugly, orange, velvet"
+      },
+      {
+        "key": "D",
+        "text": "ugly, velvet, orange"
+      },
+      {
+        "key": "E",
+        "text": "velvet, ugly, orange"
+      }
+    ],
+    "answer": "C",
+    "topic": "Тэмдэг нэрийн дараалал",
+    "translation": "Өвөө маань зочны өрөөндөө муухай, улбар шар хилэн буйдантай байсан.",
+    "why": "Англи хэлэнд тэмдэг нэр: үнэлгээ → хэмжээ → нас → хэлбэр → өнгө → гарал → материал → зориулалт → нэр үг. ugly (үнэлгээ) → orange (өнгө) → velvet (материал).",
+    "tip": "OSASCOMP: Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose. «ugly» эгшгээр эхэлдэг тул «an ugly».",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q13",
+    "label": "13",
+    "prompt": "By the time we reach the Austrian border, ___ for three hours.",
+    "options": [
+      {
+        "key": "A",
+        "text": "we'll drive"
+      },
+      {
+        "key": "B",
+        "text": "we're going to drive"
+      },
+      {
+        "key": "C",
+        "text": "we'd have been driving"
+      },
+      {
+        "key": "D",
+        "text": "we'll have been driving"
+      },
+      {
+        "key": "E",
+        "text": "we'll be driven"
+      }
+    ],
+    "answer": "D",
+    "topic": "Ирээдүй төгс үргэлжилсэн цаг",
+    "translation": "Австрийн хилд хүрэх үед бид гурван цаг машин барьсан байх болно.",
+    "why": "«By the time + одоо цаг» нь ирээдүйн нэг цэгийг заана. «for three hours» нь тэр цэг хүртэл үргэлжилсэн хугацаа. Ирээдүйн цэг хүртэл үргэлжилсэн үйлийг will have been + V-ing илэрхийлнэ.",
+    "others": "we'll drive — энгийн ирээдүй, үргэлжлэлийг илэрхийлэхгүй. we're going to drive — төлөвлөгөө. we'd have been driving — болзолт хэлбэр, бодит ирээдүй биш. we'll be driven — идэвхгүй хэв (биднийг хүн зөөнө).",
+    "task": "Task 2. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q14",
+    "label": "14",
+    "prompt": "Stuart: If only I ___ those shoes we saw yesterday.\nSandy: Why not go back and buy them tomorrow?",
+    "options": [
+      {
+        "key": "A",
+        "text": "have bought"
+      },
+      {
+        "key": "B",
+        "text": "had bought"
+      },
+      {
+        "key": "C",
+        "text": "buy"
+      },
+      {
+        "key": "D",
+        "text": "can buy"
+      },
+      {
+        "key": "E",
+        "text": "will buy"
+      }
+    ],
+    "answer": "B",
+    "topic": "If only / wish — өнгөрсөнд харамсах",
+    "translation": "Стюарт: Өчигдөр харсан тэр гутлаа авчихсан ч болоосой. Сэнди: Маргааш буцаж очоод аваач.",
+    "why": "Өчигдөр аваагүйдээ харамсаж байна (өнгөрсөн бодит бус үйл). If only / I wish + Past Perfect (had + V3).",
+    "others": "have bought — одоо төгс цаг, if only-той өнгөрсөн харамсалд хэрэглэхгүй. buy, can buy, will buy — одоо, ирээдүй.",
+    "tip": "If only + Past Simple → одоогийн хүсэл (If only I had a car). If only + Past Perfect → өнгөрсөнд харамсах.",
+    "task": "Task 3. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q15",
+    "label": "15",
+    "prompt": "___ the slippery road, this bus will arrive an hour late.",
+    "options": [
+      {
+        "key": "A",
+        "text": "In case"
+      },
+      {
+        "key": "B",
+        "text": "Because"
+      },
+      {
+        "key": "C",
+        "text": "So"
+      },
+      {
+        "key": "D",
+        "text": "Even though"
+      },
+      {
+        "key": "E",
+        "text": "Due to"
+      }
+    ],
+    "answer": "E",
+    "topic": "Шалтгаан: due to / because",
+    "translation": "Зам гулгаа учраас энэ автобус нэг цаг хоцорч ирнэ.",
+    "why": "Араас нь бүтэн өгүүлбэр биш, нэр үгийн бүлэг (the slippery road) ирж байна. Нэр үгтэй шалтгааныг due to / because of илэрхийлнэ.",
+    "others": "Because — араас нь өгүүлбэр (because the road is slippery). In case — «… тохиолдолд». So — үр дүн. Even though — эсрэгцүүлэл, араас нь өгүүлбэр.",
+    "tip": "because + өгүүлбэр; because of / due to + нэр үг.",
+    "task": "Task 3. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q16",
+    "label": "16",
+    "prompt": "He took out a photo of his sun, ___ he adores.",
+    "options": [
+      {
+        "key": "A",
+        "text": "whose"
+      },
+      {
+        "key": "B",
+        "text": "which"
+      },
+      {
+        "key": "C",
+        "text": "whom"
+      },
+      {
+        "key": "D",
+        "text": "where"
+      },
+      {
+        "key": "E",
+        "text": "when"
+      }
+    ],
+    "answer": "C",
+    "topic": "Холбох төлөөний үг (relative pronouns)",
+    "translation": "Тэр биширдэг хүүгийнхээ зургийг гаргаж ирэв.",
+    "why": "«his son» нь хүн бөгөөд adores-ын тусагдахуун (He adores his son). Хүнийг тусагдахууны байрлалд, таслалтай өгүүлбэрт whom хэрэглэнэ.",
+    "others": "whose — эзэмшил (whose car). which — юм, амьтан. where — газар. when — цаг хугацаа.",
+    "caution": "Шалгалтын хуудсанд «sun» гэж хэвлэгдсэн ч «son» (хүү) гэсэн утгатай. Энэ нь хэвлэлийн алдаа.",
+    "task": "Task 3. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Дүрэм",
+    "weight": 2
+  },
+  {
+    "id": "q17",
+    "label": "17",
+    "segments": [
+      "If teaching ",
+      {
+        "text": "pays",
+        "mark": "A"
+      },
+      " more in ",
+      {
+        "text": "public schools",
+        "mark": "B"
+      },
+      ", ",
+      {
+        "text": "fewer",
+        "mark": "C"
+      },
+      " teachers ",
+      {
+        "text": "would have left",
+        "mark": "D"
+      },
+      " ",
+      {
+        "text": "the",
+        "mark": "E"
+      },
+      " profession."
+    ],
+    "options": [
+      {
+        "key": "A",
+        "text": "pays"
+      },
+      {
+        "key": "B",
+        "text": "public schools"
+      },
+      {
+        "key": "C",
+        "text": "fewer"
+      },
+      {
+        "key": "D",
+        "text": "would have left"
+      },
+      {
+        "key": "E",
+        "text": "the"
+      }
+    ],
+    "answer": "A",
+    "topic": "Нөхцөлт өгүүлбэр (conditionals)",
+    "translation": "Улсын сургуульд багшийн цалин өндөр байсан бол мэргэжлээсээ гарах багш цөөн байх байсан.",
+    "why": "Гол хэсэгт «would have left» (3-р нөхцөл: өнгөрсөнд болоогүй үйл) байна. Тиймээс if-тэй хэсэг бодит бус байх ёстой. Одоо цагийн «pays» нь 1-р нөхцөлийнх тул таарахгүй. Засвар: If teaching had paid more…",
+    "others": "public schools, the profession — зөв. «fewer» — teachers тоолж болох тул fewer зөв (less биш).",
+    "caution": "D-г «will leave» болгож засах хувилбар ч дүрмийн хувьд боломжтой. Гэхдээ шалгалт if-тэй хэсгийн цагийг шалгаж байгаа нь илүү магадлалтай тул A гэж үзэв.",
+    "tip": "1-р нөхцөл: If + одоо цаг, will. 2-р: If + Past Simple, would. 3-р: If + had V3, would have V3.",
+    "task": "Task 4. Identify the underlined part that should be corrected in each sentence.",
+    "instruction": "Доогуур зурсан хэсгээс засах ёстойг нь ол",
+    "section": "Дүрэм",
+    "weight": 3
+  },
+  {
+    "id": "q18",
+    "label": "18",
+    "segments": [
+      {
+        "text": "Many",
+        "mark": "A"
+      },
+      " Americans have ",
+      {
+        "text": "the opinion",
+        "mark": "B"
+      },
+      " that ",
+      {
+        "text": "sending",
+        "mark": "C"
+      },
+      " weapons ",
+      {
+        "text": "to small nations",
+        "mark": "D"
+      },
+      " contributes ",
+      {
+        "text": "to fight",
+        "mark": "E"
+      },
+      "."
+    ],
+    "options": [
+      {
+        "key": "A",
+        "text": "Many"
+      },
+      {
+        "key": "B",
+        "text": "the opinion"
+      },
+      {
+        "key": "C",
+        "text": "sending"
+      },
+      {
+        "key": "D",
+        "text": "to small nations"
+      },
+      {
+        "key": "E",
+        "text": "to fight"
+      }
+    ],
+    "answer": "E",
+    "topic": "to нь угтвар үг байх тохиолдол (contribute to + -ing)",
+    "translation": "Жижиг улсуудад зэвсэг илгээх нь дайн тулаанд нэмэр болдог гэж олон америк хүн үздэг.",
+    "why": "«contribute to» дахь «to» нь угтвар үг тул араас нь нэр үг эсвэл -ing ирнэ: contributes to fighting / to war.",
+    "others": "Many — Americans олон тоо тул зөв. the opinion — «have/hold the opinion that» хэрэглэгддэг. sending — өгүүлэгдэхүүн болсон gerund, зөв. to small nations — send something to… зөв.",
+    "tip": "Араас нь -ing авдаг «to»: look forward to, be used to, object to, contribute to.",
+    "task": "Task 4. Identify the underlined part that should be corrected in each sentence.",
+    "instruction": "Доогуур зурсан хэсгээс засах ёстойг нь ол",
+    "section": "Дүрэм",
+    "weight": 3
+  },
+  {
+    "id": "q19",
+    "label": "19",
+    "prompt": "I have two ___: a brother and a sister.",
+    "options": [
+      {
+        "key": "A",
+        "text": "cousins"
+      },
+      {
+        "key": "B",
+        "text": "siblings"
+      },
+      {
+        "key": "C",
+        "text": "nieces"
+      },
+      {
+        "key": "D",
+        "text": "aunts"
+      },
+      {
+        "key": "E",
+        "text": "nephews"
+      }
+    ],
+    "answer": "B",
+    "topic": "Гэр бүлийн гишүүд",
+    "translation": "Би хоёр төрсөн ах/эгч дүүтэй: нэг эрэгтэй, нэг эмэгтэй.",
+    "why": "siblings = төрсөн ах эгч дүү (хүйс харгалзахгүй). Эрэгтэй, эмэгтэй хоёуланг нь хамарсан ганц үг нь энэ.",
+    "others": "cousins — үеэл. nieces — зээ охид. aunts — авга/нагац эгч. nephews — зээ хөвгүүд.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q20",
+    "label": "20",
+    "prompt": "An electric vehicle that transports people is a ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "ferry"
+      },
+      {
+        "key": "B",
+        "text": "van"
+      },
+      {
+        "key": "C",
+        "text": "trolley"
+      },
+      {
+        "key": "D",
+        "text": "truck"
+      },
+      {
+        "key": "E",
+        "text": "helicopter"
+      }
+    ],
+    "answer": "C",
+    "topic": "Тээврийн хэрэгсэл",
+    "translation": "Хүн тээвэрлэдэг цахилгаан тээврийн хэрэгсэл бол троллейбус.",
+    "why": "trolley (trolleybus) нь дээрх утаснаас цахилгаан авч явдаг, зорчигч тээврийн хэрэгсэл.",
+    "others": "ferry — гатлага онгоц. van — фургон. truck — ачааны машин. helicopter — нисдэг тэрэг. Аль нь ч «хүн тээвэрлэх цахилгаан» гэсэн тодорхойлолтод тохирохгүй.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q21",
+    "label": "21",
+    "prompt": "Always wear a safety ___ when you riding a bike.",
+    "options": [
+      {
+        "key": "A",
+        "text": "head-band"
+      },
+      {
+        "key": "B",
+        "text": "beret"
+      },
+      {
+        "key": "C",
+        "text": "head-dress"
+      },
+      {
+        "key": "D",
+        "text": "helmet"
+      },
+      {
+        "key": "E",
+        "text": "scarf"
+      }
+    ],
+    "answer": "D",
+    "topic": "Хувцас, хамгаалах хэрэгсэл",
+    "translation": "Дугуй унахдаа хамгаалалтын дуулга үргэлж өмс.",
+    "why": "helmet = хамгаалалтын дуулга. «safety helmet» нь тогтвортой хослол.",
+    "others": "head-band — толгойн тууз. beret — бэрет малгай. head-dress — толгойн гоёл. scarf — ороолт.",
+    "caution": "«when you riding» нь дүрмийн хувьд алдаатай хэвлэгджээ. Зөв нь «when you are riding» эсвэл «when riding».",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q22",
+    "label": "22",
+    "prompt": "A ___ person takes care to avoid risks.",
+    "options": [
+      {
+        "key": "A",
+        "text": "dominant"
+      },
+      {
+        "key": "B",
+        "text": "cautious"
+      },
+      {
+        "key": "C",
+        "text": "charming"
+      },
+      {
+        "key": "D",
+        "text": "creative"
+      },
+      {
+        "key": "E",
+        "text": "punctual"
+      }
+    ],
+    "answer": "B",
+    "topic": "Хүний зан чанар",
+    "translation": "Болгоомжтой хүн эрсдэлээс зайлсхийхийг хичээдэг.",
+    "why": "cautious = болгоомжтой, сэрэмжтэй. «takes care to avoid risks» гэдэг нь яг энэ үгийн тайлбар.",
+    "others": "dominant — давамгайлагч. charming — сэтгэл татам. creative — бүтээлч. punctual — цаг баримталдаг.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q23",
+    "label": "23",
+    "prompt": "Match the verb “to provide” with the synonym.",
+    "options": [
+      {
+        "key": "A",
+        "text": "to mention"
+      },
+      {
+        "key": "B",
+        "text": "to impart"
+      },
+      {
+        "key": "C",
+        "text": "to maintain"
+      },
+      {
+        "key": "D",
+        "text": "to designate"
+      },
+      {
+        "key": "E",
+        "text": "to supply"
+      }
+    ],
+    "answer": "E",
+    "topic": "Ойролцоо утгатай үг (synonym)",
+    "translation": "«to provide» (хангах, олгох) үгийн ойролцоо утгатай үгийг сонго.",
+    "why": "provide = хэрэгтэй зүйлээр хангах. supply = нийлүүлэх, хангах. Хоёулаа «provide/supply somebody with something» бүтэцтэй.",
+    "others": "mention — дурдах. impart — мэдлэг, мэдээлэл дамжуулах. maintain — хадгалах, арчлах. designate — томилох, тодорхойлох.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q24",
+    "label": "24",
+    "prompt": "Choose the opposite of the phrase “out of curiosity”.",
+    "options": [
+      {
+        "key": "A",
+        "text": "with no interest"
+      },
+      {
+        "key": "B",
+        "text": "interesting"
+      },
+      {
+        "key": "C",
+        "text": "elegant"
+      },
+      {
+        "key": "D",
+        "text": "relaxed"
+      },
+      {
+        "key": "E",
+        "text": "charming"
+      }
+    ],
+    "answer": "A",
+    "topic": "Эсрэг утгатай хэллэг (antonym)",
+    "translation": "«out of curiosity» (сониуч зангаасаа) хэллэгийн эсрэг утгыг сонго.",
+    "why": "out of curiosity = сонирхсондоо, сониуч зангаасаа. Эсрэг нь «with no interest» = огт сонирхолгүйгээр.",
+    "others": "interesting — «сонирхолтой» гэсэн тэмдэг нэр, эсрэг биш. elegant, relaxed, charming — утга нь хамааралгүй.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q25",
+    "label": "25",
+    "prompt": "They have been involved in a campaign against the ___ of human rights in their country.",
+    "options": [
+      {
+        "key": "A",
+        "text": "isolation"
+      },
+      {
+        "key": "B",
+        "text": "abuse"
+      },
+      {
+        "key": "C",
+        "text": "compassion"
+      },
+      {
+        "key": "D",
+        "text": "effect"
+      },
+      {
+        "key": "E",
+        "text": "episode"
+      }
+    ],
+    "answer": "B",
+    "topic": "Хослол (collocation)",
+    "translation": "Тэд эх орондоо хүний эрхийн зөрчлийн эсрэг кампанит ажилд оролцож байна.",
+    "why": "«abuse of human rights» буюу «human rights abuses» = хүний эрхийн зөрчил. Эсрэг тэмцэх ёстой зүйл бол зөрчил.",
+    "others": "isolation — тусгаарлалт. compassion — энэрэл, эсрэг тэмцэх зүйл биш. effect — нөлөө. episode — анги, тохиолдол.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q26",
+    "label": "26",
+    "prompt": "The new laws don't seem ___ with the government's whole policy on education.",
+    "options": [
+      {
+        "key": "A",
+        "text": "incredible"
+      },
+      {
+        "key": "B",
+        "text": "comfortable"
+      },
+      {
+        "key": "C",
+        "text": "academic"
+      },
+      {
+        "key": "D",
+        "text": "efficient"
+      },
+      {
+        "key": "E",
+        "text": "compatible"
+      }
+    ],
+    "answer": "E",
+    "topic": "Тэмдэг нэр + with",
+    "translation": "Шинэ хуулиуд засгийн газрын боловсролын бодлоготой нийцэхгүй байх шиг байна.",
+    "why": "«compatible with» = нийцтэй, зөрчилгүй. Хууль бодлоготой нийцэх эсэх нь утгаараа таарна.",
+    "others": "incredible — гайхалтай. comfortable — тухтай. academic — эрдэм шинжилгээний. efficient — үр ашигтай. Эдгээр нь «with the policy»-тэй энэ утгаар хослохгүй.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q27",
+    "label": "27",
+    "prompt": "My boss isn't a very easy person to ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "achieve"
+      },
+      {
+        "key": "B",
+        "text": "approach"
+      },
+      {
+        "key": "C",
+        "text": "restrict"
+      },
+      {
+        "key": "D",
+        "text": "remind"
+      },
+      {
+        "key": "E",
+        "text": "enable"
+      }
+    ],
+    "answer": "B",
+    "topic": "Үйл үгийн утга",
+    "translation": "Манай дарга ойртож, ярилцахад тийм амар хүн биш.",
+    "why": "approach somebody = хэн нэгэнд хандах, ойртох. «easy/difficult person to approach» нь түгээмэл хэллэг.",
+    "others": "achieve — (зорилгод) хүрэх, хүнтэй хэрэглэхгүй. restrict — хязгаарлах. remind — сануулах, «remind somebody of/to…» гэж бүрэн хэлбэрээр хэрэглэнэ. enable — боломж олгох.",
+    "task": "Task 1. Choose the correct answers.",
+    "instruction": "Зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 1
+  },
+  {
+    "id": "q28",
+    "label": "28",
+    "prompt": "If I can't put up with something, I can't ___ it.",
+    "options": [
+      {
+        "key": "A",
+        "text": "stand"
+      },
+      {
+        "key": "B",
+        "text": "admire"
+      },
+      {
+        "key": "C",
+        "text": "describe"
+      },
+      {
+        "key": "D",
+        "text": "promise"
+      },
+      {
+        "key": "E",
+        "text": "construct"
+      }
+    ],
+    "answer": "A",
+    "topic": "Phrasal verb: put up with",
+    "translation": "Хэрэв би ямар нэг зүйлийг тэвчиж чадахгүй бол түүнийг тэсвэрлэж чадахгүй.",
+    "why": "put up with = тэвчих. «can't stand» = тэвчиж чадахгүй. Хоёулаа ижил утгатай.",
+    "others": "admire — бишрэх. describe — дүрслэх. promise — амлах. construct — барих.",
+    "task": "Task 2. Choose the correct meaning of the underlined phrasal verbs to complete the sentences.",
+    "instruction": "Доогуур зурсан холбоо үйл үгийн утгыг сонго",
+    "section": "Үгийн сан",
+    "weight": 2
+  },
+  {
+    "id": "q29",
+    "label": "29",
+    "prompt": "To bear in mind is to ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "analyze"
+      },
+      {
+        "key": "B",
+        "text": "remember"
+      },
+      {
+        "key": "C",
+        "text": "describe"
+      },
+      {
+        "key": "D",
+        "text": "forget"
+      },
+      {
+        "key": "E",
+        "text": "understand"
+      }
+    ],
+    "answer": "B",
+    "topic": "Хэллэг: bear in mind",
+    "translation": "«bear in mind» гэдэг нь санаж явах гэсэн үг.",
+    "why": "bear in mind = санаандаа байлгах, мартахгүй байх (= remember, keep in mind).",
+    "others": "forget — эсрэг утга. analyze — задлан шинжлэх. describe — дүрслэх. understand — ойлгох.",
+    "task": "Task 2. Choose the correct meaning of the underlined phrasal verbs to complete the sentences.",
+    "instruction": "Доогуур зурсан холбоо үйл үгийн утгыг сонго",
+    "section": "Үгийн сан",
+    "weight": 2
+  },
+  {
+    "id": "q30",
+    "label": "30",
+    "collocation": {
+      "blank": "left",
+      "lead": "A",
+      "items": [
+        "of medicine",
+        "of flu",
+        "of penicillin"
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "lump"
+      },
+      {
+        "key": "B",
+        "text": "course"
+      },
+      {
+        "key": "C",
+        "text": "carton"
+      },
+      {
+        "key": "D",
+        "text": "dose"
+      },
+      {
+        "key": "E",
+        "text": "bar"
+      }
+    ],
+    "answer": "D",
+    "topic": "Тоо хэмжээний хослол",
+    "why": "dose = тун. a dose of medicine (эмийн тун), a dose of penicillin, a dose of flu (ярианы хэллэгээр «томуу тусах»). Гурвуултай нь тохирох ганц үг.",
+    "others": "lump — бөөн (a lump of sugar). course — эмчилгээний курс (a course of penicillin), гэхдээ «a course of flu» гэж хэлэхгүй. carton — хайрцаг (a carton of milk). bar — хавтан (a bar of chocolate).",
+    "tip": "Хослолын даалгаварт гурвуулантай нь таарах үгийг сонго. Ганцтай нь таардаг үг ихэвчлэн төөрөгдүүлэх хувилбар байдаг.",
+    "task": "Task 3. Choose the most suitable word to complete each collocation.",
+    "instruction": "Хослол бүрийг гүйцээх хамгийн тохирох үгийг сонго",
+    "section": "Үгийн сан",
+    "weight": 2
+  },
+  {
+    "id": "q31",
+    "label": "31",
+    "collocation": {
+      "blank": "right",
+      "items": [
+        "to pass up the",
+        "to take a",
+        "to get the",
+        "to stand a"
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "care"
+      },
+      {
+        "key": "B",
+        "text": "attention"
+      },
+      {
+        "key": "C",
+        "text": "chance"
+      },
+      {
+        "key": "D",
+        "text": "hill"
+      },
+      {
+        "key": "E",
+        "text": "post"
+      }
+    ],
+    "answer": "C",
+    "topic": "Хослол: chance",
+    "why": "pass up the chance — боломжоо алдах, татгалзах. take a chance — эрсдэл гаргаж үзэх. get the chance — боломж олдох. stand a chance — ялах, амжих боломжтой байх. Дөрвүүлтэй нь тохирох ганц үг бол chance.",
+    "others": "care — take care гэж болох ч «stand a care» гэж болохгүй. attention — get attention гэж болох ч бусадтай таарахгүй. hill, post — тохирохгүй.",
+    "task": "Task 3. Choose the most suitable word to complete each collocation.",
+    "instruction": "Хослол бүрийг гүйцээх хамгийн тохирох үгийг сонго",
+    "section": "Үгийн сан",
+    "weight": 2
+  },
+  {
+    "id": "q32",
+    "label": "32",
+    "prompt": "Situation: Susan took an English exam, and she is waiting anxiously to know how well she had done.\nWhich of the following idioms best describes Susan’s action in this situation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "to give a ring"
+      },
+      {
+        "key": "B",
+        "text": "to chicken out"
+      },
+      {
+        "key": "C",
+        "text": "to see the light"
+      },
+      {
+        "key": "D",
+        "text": "to sweat out"
+      },
+      {
+        "key": "E",
+        "text": "to break the ice"
+      }
+    ],
+    "answer": "D",
+    "topic": "Хэвшмэл хэллэг (idioms)",
+    "translation": "Сюзан англи хэлний шалгалт өгөөд хэр сайн өгснөө түгшин хүлээж байна.",
+    "why": "sweat (it) out = хариу, үр дүнг сандран, тэвчээргүй хүлээх. «waiting anxiously» гэдэгтэй яг таарна.",
+    "others": "give a ring — утсаар залгах. chicken out — айгаад ухрах. see the light — ухаарах, ойлгох. break the ice — анхны эвгүй байдлыг арилгах.",
+    "task": "Task 4. Read these situations and choose the correct answers.",
+    "instruction": "Нөхцөл байдлыг уншаад зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 3
+  },
+  {
+    "id": "q33",
+    "label": "33",
+    "prompt": "Situation: Susan arrived at the bus stop at 2 p.m. Her bus was scheduled to leave at 2:30 p.m. but it didn't show up until 3:30 p.m.\nWhat was the problem with the bus?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The bus was cancelled completely."
+      },
+      {
+        "key": "B",
+        "text": "The bus arrived late."
+      },
+      {
+        "key": "C",
+        "text": "The bus was broken down."
+      },
+      {
+        "key": "D",
+        "text": "The bus left earlier than expected."
+      },
+      {
+        "key": "E",
+        "text": "The bus was slow and crowded."
+      }
+    ],
+    "answer": "B",
+    "topic": "Phrasal verb: show up",
+    "translation": "Сюзан 14:00 цагт буудалд ирэв. Автобус нь 14:30-д хөдлөх ёстой байсан ч 15:30 хүртэл ирээгүй.",
+    "why": "show up = ирэх, гарч ирэх. «didn't show up until 3:30» = 3:30 болтол ирээгүй, өөрөөр хэлбэл нэг цаг хоцорсон.",
+    "others": "A — автобус эцэст нь ирсэн тул цуцлагдаагүй. C — эвдэрсэн гэж дурдаагүй. D — эсрэгээрээ, хоцорсон. E — ачаалал, хурдны тухай дурдаагүй.",
+    "task": "Task 4. Read these situations and choose the correct answers.",
+    "instruction": "Нөхцөл байдлыг уншаад зөв хариултыг сонго",
+    "section": "Үгийн сан",
+    "weight": 3
+  },
+  {
+    "id": "q34",
+    "label": "34",
+    "prompt": "Situation: Your car's broken down. A tow truck has come to take your car to the mechanic's garage. You say to the driver:\nWhat the most polite request?",
+    "options": [
+      {
+        "key": "A",
+        "text": "I want to get my car repaired!"
+      },
+      {
+        "key": "B",
+        "text": "I'm willing to ride with you to the garage."
+      },
+      {
+        "key": "C",
+        "text": "Would you like to give me a ride to the garage?"
+      },
+      {
+        "key": "D",
+        "text": "Give me a ride to the garage!"
+      },
+      {
+        "key": "E",
+        "text": "Could you give me a ride to the garage?"
+      }
+    ],
+    "answer": "E",
+    "topic": "Эелдэг хүсэлт (polite requests)",
+    "translation": "Таны машин эвдэрчээ. Чирэх машин ирж засварын газар руу аваачих гэж байна. Жолоочид юу гэж хэлэх вэ?",
+    "why": "«Could you …?» нь хүсэлт гаргах хамгийн түгээмэл, эелдэг бүтэц. Жолоочоос засварын газар хүртэл хамт явахыг гуйж байна.",
+    "others": "A, D — анхаарлын тэмдэгтэй тушаал, шаардлага тул эелдэг биш. B — өөрийн бэлэн байдлаа илэрхийлсэн, хүсэлт биш. C — «Would you like to…?» нь санал болгоход хэрэглэгддэг. «Та надад хүргэж өгөх дуртай юу?» гэдэг нь хүсэлтэд хачин сонсогдоно.",
+    "tip": "Эелдэг хүсэлт: Could you…? / Would you mind + V-ing? / Can you…?",
+    "task": "Task 1. Read the conversations and choose the most appropriate answers.",
+    "instruction": "Яриаг уншаад хамгийн тохирох хариултыг сонго",
+    "section": "Харилцаа",
+    "weight": 2
+  },
+  {
+    "id": "q35",
+    "label": "35",
+    "prompt": "Maria: I hear Jeff's got some money troubles.\nWalter: I know. He's going to have to change his ways.\nMaria: It's surprising, what with his great job and all.\nWalter: It doesn't matter, if you spend more than you make…\nWhat does Walter mean about Jeff?",
+    "options": [
+      {
+        "key": "A",
+        "text": "He knows how to change Jeff's way of life."
+      },
+      {
+        "key": "B",
+        "text": "He puts Jeff down."
+      },
+      {
+        "key": "C",
+        "text": "He is appreciating Jeff's promotion."
+      },
+      {
+        "key": "D",
+        "text": "He's criticizing Jeff's way of spending money."
+      },
+      {
+        "key": "E",
+        "text": "He thinks a high position doesn't matter to earn money."
+      }
+    ],
+    "answer": "D",
+    "topic": "Далд утгыг ойлгох",
+    "translation": "Мария: Жефф мөнгөний асуудалтай болсон гэсэн. Уолтер: Мэдэж байна. Тэр зуршлаа өөрчлөх хэрэгтэй болно. Мария: Тийм сайн ажилтай хүн шүү дээ, гайхмаар юм. Уолтер: Олсноосоо их үрвэл ямар ч ажил хамаагүй…",
+    "why": "Уолтер «хэчнээн сайн ажилтай байсан ч олсноосоо их зарцуулбал мөнгөний асуудалд орно» гэж байна. Өөрөөр хэлбэл Жеффийн мөнгө зарцуулах зуршлыг шүүмжилж байна.",
+    "others": "A — Жефф өөрөө зуршлаа өөрчлөх ёстой гэсэн, Уолтер яаж өөрчлөхийг мэднэ гэсэнгүй. B — put down = басамжлах, доромжлох. Энэ нь хэт хүчтэй. C — албан тушаал дэвшсэн тухай яриагүй. E — Уолтер орлогын тухай биш, зарлагын тухай ярьж байна.",
+    "task": "Task 1. Read the conversations and choose the most appropriate answers.",
+    "instruction": "Яриаг уншаад хамгийн тохирох хариултыг сонго",
+    "section": "Харилцаа",
+    "weight": 2
+  },
+  {
+    "id": "q36",
+    "label": "36",
+    "prompt": "Woman: Tom, Karen's invited everyone round to her place after work. You coming?\nMan: I said I'd meet Mark later for a coffee and a chat.\nWoman: You could bring him along, too.\nMan: OK. I'll ask him.\nWhat will Tom probably do?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tom and Mark might go to Karen's house."
+      },
+      {
+        "key": "B",
+        "text": "Tom and Mark definitely won't be going for coffee."
+      },
+      {
+        "key": "C",
+        "text": "Tom can't meet Mark at Karen's house after all."
+      },
+      {
+        "key": "D",
+        "text": "Tom will meet Mark at Karen's house."
+      },
+      {
+        "key": "E",
+        "text": "Tom will ask Mark to come for a coffee at Karen's house."
+      }
+    ],
+    "answer": "A",
+    "topic": "Магадлалыг ялгах (might / will / definitely)",
+    "translation": "Эмэгтэй: Том, Карен ажлын дараа бүгдийг гэртээ урьсан. Чи ирэх үү? Эрэгтэй: Би Марктай уулзаж кофе уух гэж амласан. Эмэгтэй: Түүнийг бас дагуулаад ир л дээ. Эрэгтэй: За, түүнээсээ асууя.",
+    "why": "Том «I'll ask him» гэжээ. Марк зөвшөөрвөл хоёулаа Каренийд очно, эс зөвшөөрвөл тодорхойгүй. Тиймээс «might» (магадгүй) гэсэн A хамгийн оновчтой.",
+    "others": "B — «definitely» хэтэрхий итгэлтэй. Кофе уух нь цуцлагдаагүй. C — эсрэг утга. D — «will meet» хэтэрхий тодорхой. Марк хараахан зөвшөөрөөгүй. E — Каренийд кофе уух тухай яриагүй.",
+    "tip": "Ийм асуултад хэт итгэлтэй (definitely, will) хувилбарыг болгоомжтой үз. Ярианд тодорхой шийдвэр гараагүй бол might/may зөв байх магадлалтай.",
+    "task": "Task 1. Read the conversations and choose the most appropriate answers.",
+    "instruction": "Яриаг уншаад хамгийн тохирох хариултыг сонго",
+    "section": "Харилцаа",
+    "weight": 2
+  },
+  {
+    "id": "q37",
+    "label": "37",
+    "prompt": "Maria: Did you meet the police about robbery?\nWalter: Yes, they asked me to describe the suspect but my mind went blank.\nMaria: Oh, no! Didn't you get a good look at the guy?\nWalter: I did, but I guess I was panicky. Maybe it'll come to me later.\nWhat does Walter imply saying “my mind went blank”?",
+    "options": [
+      {
+        "key": "A",
+        "text": "He didn't care who the suspect was."
+      },
+      {
+        "key": "B",
+        "text": "He didn't recognize the suspect."
+      },
+      {
+        "key": "C",
+        "text": "He completely forgot what the robber looked like."
+      },
+      {
+        "key": "D",
+        "text": "He was completely excited when he met the police."
+      },
+      {
+        "key": "E",
+        "text": "He will come to the police later."
+      }
+    ],
+    "answer": "C",
+    "topic": "Хэвшмэл хэллэг: my mind went blank",
+    "translation": "Мария: Дээрмийн хэргээр цагдаатай уулзсан уу? Уолтер: Тийм, сэжигтнийг дүрсэлж өгөөч гэсэн чинь толгой хоосон болчихсон. Мария: Хөөх! Тэр залууг сайн хараагүй юм уу? Уолтер: Харсан л даа, гэхдээ сандарчихсан байх. Дараа санаанд орж магадгүй.",
+    "why": "«My mind went blank» = толгой хоосон болох, юу ч санахгүй болох. Уолтер дээрэмчнийг харсан ч сандарснаасаа болж царайг нь мартсан.",
+    "others": "A — тоосонгүй гэсэн утга алга. B — танихгүй байсан тухай биш, санахгүй байгаа тухай. D — panicky (сандарсан) нь excited (догдолсон, баярласан)-аас өөр. E — «it'll come to me later» = дараа санаанд орно гэсэн утгатай, цагдаад очно гэсэн биш.",
+    "task": "Task 2. Read the conversations and choose the most appropriate responses.",
+    "instruction": "Яриаг уншаад хамгийн тохирох хариултыг сонго",
+    "section": "Харилцаа",
+    "weight": 2
+  },
+  {
+    "id": "q38",
+    "label": "38",
+    "prompt": "Susan: Mr. Wilkings, I've got to run, but I'm leaving the analysis on your desk.\nMr. Wilkings: OK, thanks Susan. How were the results, by the way?\nSusan: In all likelihood, we'll have to rerun the test. The results seem inconclusive.\nMr. Wilkings: I see. I was afraid of that. I'll have a look at it later.\nWhat does Susan mean about the test analysis?",
+    "options": [
+      {
+        "key": "A",
+        "text": "She will rerun to keep it."
+      },
+      {
+        "key": "B",
+        "text": "She assumes that it needs to be revised."
+      },
+      {
+        "key": "C",
+        "text": "She is likely to look through the test."
+      },
+      {
+        "key": "D",
+        "text": "She is afraid of the test results."
+      },
+      {
+        "key": "E",
+        "text": "She is quitting the job."
+      }
+    ],
+    "answer": "B",
+    "topic": "Түлхүүр хэллэг: in all likelihood, inconclusive",
+    "translation": "Сюзан: Ноён Уилкингс, би яарах хэрэгтэй байна. Шинжилгээг ширээн дээр тань үлдээлээ. Уилкингс: За баярлалаа. Дашрамд, үр дүн ямар байна? Сюзан: Тестийг дахин хийх байх. Үр дүн нь тодорхой дүгнэлт гаргахад хангалтгүй. Уилкингс: Ойлголоо. Тийм байх вий гэж айж байсан. Дараа харъя.",
+    "why": "«In all likelihood» = магадгүй, их магадлалтай, өөрөөр хэлбэл таамаглал. «inconclusive» = тодорхой дүгнэлт гаргах боломжгүй. Тиймээс Сюзан шинжилгээг дахин хийх, засах шаардлагатай гэж таамаглаж байна.",
+    "others": "A — «keep it» утгагүй. C — «look at it later» гэж хэлсэн нь Уилкингс. D — «afraid» гэдгийг Уилкингс хэлсэн. E — «I've got to run» = яарах хэрэгтэй байна гэсэн хэллэг, ажлаасаа гарах гэсэн биш.",
+    "tip": "Харилцан ярианы асуултад хэн юу хэлснийг сайн ялга. Төөрөгдүүлэх хувилбарууд ихэвчлэн нөгөө хүний үгийг ашигладаг.",
+    "task": "Task 2. Read the conversations and choose the most appropriate responses.",
+    "instruction": "Яриаг уншаад хамгийн тохирох хариултыг сонго",
+    "section": "Харилцаа",
+    "weight": 2
+  },
+  {
+    "id": "q39",
+    "label": "39",
+    "prompt": "What is this reading about?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A warm-hearted stranger"
+      },
+      {
+        "key": "B",
+        "text": "A place to buy robots"
+      },
+      {
+        "key": "C",
+        "text": "A new kind of toys"
+      },
+      {
+        "key": "D",
+        "text": "An interesting idea for the future"
+      },
+      {
+        "key": "E",
+        "text": "An experiment"
+      }
+    ],
+    "answer": "E",
+    "topic": "Гол санаа (main idea)",
+    "why": "Эх бүхэлдээ Кинзерийн туршилтын тухай. Текстэд «Tweenbots are essentially a social experiment» гэж шууд бичсэн.",
+    "others": "A — халуун сэтгэлтэй хүмүүс нь туршилтын зөвхөн нэг хэсэг. B, C — робот худалдах, тоглоомын тухай яриагүй. D — ирээдүйн санаа биш, аль хэдийн хийгдсэн туршилт.",
+    "tip": "Гол санааны асуултад зөвхөн нэг хэсгийг биш, бүх эхийг хамарсан хариултыг сонго.",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q40",
+    "label": "40",
+    "prompt": "What is a Tweenbot?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A ten-inch smiling robot"
+      },
+      {
+        "key": "B",
+        "text": "A person from New York City"
+      },
+      {
+        "key": "C",
+        "text": "A pedestrian"
+      },
+      {
+        "key": "D",
+        "text": "A very large machine"
+      },
+      {
+        "key": "E",
+        "text": "A small living being"
+      }
+    ],
+    "answer": "A",
+    "topic": "Тодорхой мэдээлэл олох",
+    "why": "Эхний догол мөрөнд «the ten-inch smiling robot, called a Tweenbot» гэж шууд тодорхойлсон.",
+    "others": "B, C — хүн биш. D — 10 инч бол жижиг, «very large» эсрэг утга. E — хүмүүс роботод «as though it were a small living being» буюу амьд амьтан мэт хандсан, гэхдээ робот амьд биш.",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q41",
+    "label": "41",
+    "prompt": "How did a Tweenbot get to its final destination? With the help of ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kacie Kinzer"
+      },
+      {
+        "key": "B",
+        "text": "other Tweenbots"
+      },
+      {
+        "key": "C",
+        "text": "kind pedestrians on the street"
+      },
+      {
+        "key": "D",
+        "text": "other robots in New York City"
+      },
+      {
+        "key": "E",
+        "text": "kids"
+      }
+    ],
+    "answer": "C",
+    "topic": "Тодорхой мэдээлэл олох",
+    "why": "Робот «only if it was aided by pedestrians» буюу зөвхөн явган зорчигчдын тусламжтай хүрнэ. «rely on the kindness of warm-hearted strangers» гэж бас бичсэн.",
+    "others": "A — Кинзер бүтээгч, замд нь туслаагүй. B, D — бусад роботын тухай яриагүй. E — хүүхдүүдийг аюул болгон дурдсан (smashed by careless kids).",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q42",
+    "label": "42",
+    "prompt": "Which of the following statements is NOT correct?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tweenbots could be knocked down by vehicle."
+      },
+      {
+        "key": "B",
+        "text": "Most people treated Tweenbots in a gentle manner."
+      },
+      {
+        "key": "C",
+        "text": "Tweenbots could not navigate the city on their own."
+      },
+      {
+        "key": "D",
+        "text": "Tweenbots move at a constant speed and can only go in a straight line."
+      },
+      {
+        "key": "E",
+        "text": "Most Tweenbots arrived at their destination damaged or broken."
+      }
+    ],
+    "answer": "E",
+    "topic": "Буруу мэдээллийг олох (NOT question)",
+    "why": "Текстэд «no Tweenbot was lost or damaged, and each one arrived at its target in good condition» гэжээ. Тиймээс «ихэнх нь эвдэрч хүрсэн» гэдэг нь буруу.",
+    "others": "A — «could be run over by cars» гэж бичсэн, зөв. B — «most people treated the robot in a gentle manner», зөв. C — зөвхөн хүний тусламжтай явна, зөв. D — эхэд үгчлэн бичигдсэн, зөв.",
+    "tip": "«NOT correct» асуултад текстэд байгаа дөрвийг хасаад, эсрэг утгатай нэгийг ол.",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q43",
+    "label": "43",
+    "prompt": "Tweenbots were ___.",
+    "options": [
+      {
+        "key": "A",
+        "text": "bought by many people"
+      },
+      {
+        "key": "B",
+        "text": "ignored by most people"
+      },
+      {
+        "key": "C",
+        "text": "helpful for pedestrians"
+      },
+      {
+        "key": "D",
+        "text": "useful for research"
+      },
+      {
+        "key": "E",
+        "text": "lent by others"
+      }
+    ],
+    "answer": "D",
+    "topic": "Дүгнэлт хийх",
+    "why": "Эхний догол мөрөнд хүмүүс хэр тусч болохыг судалдаг судлаач эдгээр роботыг туршилтдаа ашигладаг гэжээ. Тиймээс робот судалгаанд хэрэгтэй байсан.",
+    "others": "A, E — худалдах, зээлэх тухай яриагүй. B — «Most people would not even notice…» гэдэг нь «Imagine…» гэсэн төсөөллийн өгүүлбэр. Бодит үр дүнд хүмүүс тусалсан. C — эсрэгээрээ, хүмүүс роботод тусалсан.",
+    "caution": "B хувилбар бол урхи: эхний догол мөрийн төсөөллийн өгүүлбэрийг бодит үр дүн гэж андуурахгүй байгаарай.",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q44",
+    "label": "44",
+    "prompt": "The verb “navigate” in paragraph 2 is closest in meaning to",
+    "options": [
+      {
+        "key": "A",
+        "text": "to light"
+      },
+      {
+        "key": "B",
+        "text": "to direct"
+      },
+      {
+        "key": "C",
+        "text": "to circle"
+      },
+      {
+        "key": "D",
+        "text": "to move"
+      },
+      {
+        "key": "E",
+        "text": "to arrive"
+      }
+    ],
+    "answer": "B",
+    "topic": "Үгийн утгыг контекстээс олох",
+    "why": "navigate = зам, чиглэлээ олж явах; хөлөг, онгоцыг чиглүүлэх. Сонголтуудаас хамгийн ойр нь to direct (чиглүүлэх, зүг заах).",
+    "others": "to move — хэт ерөнхий, ямар ч хөдөлгөөнийг хэлнэ. to arrive — хүрэх нь navigate-ийн үр дүн, үйл нь биш. to light, to circle — хамааралгүй.",
+    "caution": "Зарим хүн D (to move)-г сонгодог. Navigate нь зүгээр хөдлөх биш, чиглэлээ олж явах гэсэн утгатай тул B илүү тохирно.",
+    "task": "Task 1. Read the passage and then answer the questions below.",
+    "instruction": "Эхийг уншаад асуултад хариул",
+    "passage": {
+      "title": "Tweenbots",
+      "sourceNote": "Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.",
+      "summaryMn": [
+        "1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.",
+        "2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.",
+        "3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.",
+        "4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)"
+      ]
+    },
+    "section": "Унших",
+    "weight": 1
+  },
+  {
+    "id": "q45",
+    "label": "45",
+    "prompt": "Tweenbots are small machines that rely on the kindness of strangers to ___ and help them reach their final destination.",
+    "options": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "answer": "C",
+    "topic": "Хураангуй нөхөх — үйл үг",
+    "translation": "Tweenbot бол үл таних хүмүүсийн сайхан сэтгэлд найдаж, тэднийг тусалж эцсийн цэгтээ хүрэхэд нь туслахыг хүлээдэг жижиг машин.",
+    "why": "«to» + үйл үг хэрэгтэй. lend a hand = туслах. Эхэд «if someone lends them a hand» гэж бичсэн.",
+    "others": "rely on — өгүүлбэрт аль хэдийн байгаа, давтах утгагүй. inability, direction — нэр үг. successfully — дайвар үг.",
+    "task": "Task 2. Read the summary of the passage and fill in the blanks with the following words or phrases. There are two extra words or phrases.",
+    "instruction": "Хураангуйг уншаад хоосон зайг нөх. Хоёр үг илүү үлдэнэ.",
+    "bank": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "note": "Илүү үлдэх үгс: A. rely on (өгүүлбэрт аль хэдийн орсон), D. direction.",
+    "section": "Унших",
+    "weight": 3
+  },
+  {
+    "id": "q46",
+    "label": "46",
+    "prompt": "Each robot's ___ to turn means that it needs the help of people to navigate the sidewalks of New York.",
+    "options": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "answer": "B",
+    "topic": "Хураангуй нөхөх — нэр үг",
+    "translation": "Робот бүр эргэж чаддаггүй тул Нью-Йоркийн явган замаар явахад хүний тусламж хэрэгтэй.",
+    "why": "«robot's» (эзэмшил)-ийн дараа нэр үг ирнэ. «inability to do something» = хийж чадахгүй байх. Эхэд робот зөвхөн шулуун явдаг гэж бичсэн.",
+    "others": "direction — нэр үг боловч «direction to turn» утгагүй. lend a hand, rely on — үйл үг. successfully — дайвар үг.",
+    "task": "Task 2. Read the summary of the passage and fill in the blanks with the following words or phrases. There are two extra words or phrases.",
+    "instruction": "Хураангуйг уншаад хоосон зайг нөх. Хоёр үг илүү үлдэнэ.",
+    "bank": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "note": "Илүү үлдэх үгс: A. rely on (өгүүлбэрт аль хэдийн орсон), D. direction.",
+    "section": "Унших",
+    "weight": 3
+  },
+  {
+    "id": "q47",
+    "label": "47",
+    "prompt": "With a person's help, a Tweenbot can continue in the right direction to arrive ___ at its destination.",
+    "options": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "answer": "E",
+    "topic": "Хураангуй нөхөх — дайвар үг",
+    "translation": "Хүний тусламжтайгаар Tweenbot зөв чиглэлд үргэлжлүүлэн явж, зорьсон газартаа амжилттай хүрнэ.",
+    "why": "«arrive» үйл үгийг тодотгох дайвар үг хэрэгтэй: arrive successfully. Эхийн сүүлийн өгүүлбэрт «successfully reach its destination» гэж бичсэн.",
+    "others": "direction — «in the right direction» гэж өгүүлбэрт аль хэдийн байна. Бусад нь дайвар үг биш.",
+    "tip": "Нөхөх даалгаварт эхлээд зайд ямар төрлийн үг (нэр, үйл, дайвар) орохыг тодорхойл.",
+    "task": "Task 2. Read the summary of the passage and fill in the blanks with the following words or phrases. There are two extra words or phrases.",
+    "instruction": "Хураангуйг уншаад хоосон зайг нөх. Хоёр үг илүү үлдэнэ.",
+    "bank": [
+      {
+        "key": "A",
+        "text": "rely on"
+      },
+      {
+        "key": "B",
+        "text": "inability"
+      },
+      {
+        "key": "C",
+        "text": "lend a hand"
+      },
+      {
+        "key": "D",
+        "text": "direction"
+      },
+      {
+        "key": "E",
+        "text": "successfully"
+      }
+    ],
+    "note": "Илүү үлдэх үгс: A. rely on (өгүүлбэрт аль хэдийн орсон), D. direction.",
+    "section": "Унших",
+    "weight": 3
+  },
+  {
+    "id": "p2-1a",
+    "label": "a",
+    "prompt": "Qualifications prove you've (a) ___ knowledge or developed skills.",
+    "options": [
+      {
+        "key": "1",
+        "text": "acquire"
+      },
+      {
+        "key": "2",
+        "text": "acquisition"
+      },
+      {
+        "key": "3",
+        "text": "acquired"
+      },
+      {
+        "key": "4",
+        "text": "acquirable"
+      },
+      {
+        "key": "5",
+        "text": "acquiring"
+      }
+    ],
+    "answer": "3",
+    "topic": "Үйл үгийн 3-р хэлбэр (Present Perfect)",
+    "translation": "Мэргэшлийн гэрчилгээ нь таныг мэдлэг олж авсан, ур чадвар хөгжүүлснийг нотолдог.",
+    "why": "«you've» = you have. Have + V3 (Present Perfect). Мөн «developed skills» гэж зэрэгцээ хэлбэр байгаа. acquire knowledge = мэдлэг олж авах.",
+    "others": "acquire — үндсэн хэлбэр. acquisition — нэр үг. acquirable — тэмдэг нэр. acquiring — -ing хэлбэр.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-1b",
+    "label": "b",
+    "prompt": "For some careers like medicine and law, it's essential you have (b) ___ qualifications.",
+    "options": [
+      {
+        "key": "1",
+        "text": "specify"
+      },
+      {
+        "key": "2",
+        "text": "specific"
+      },
+      {
+        "key": "3",
+        "text": "specification"
+      },
+      {
+        "key": "4",
+        "text": "specifically"
+      },
+      {
+        "key": "5",
+        "text": "specificity"
+      }
+    ],
+    "answer": "2",
+    "topic": "Нэр үгийн өмнөх тэмдэг нэр",
+    "translation": "Анагаах ухаан, хууль зэрэг зарим мэргэжилд тодорхой мэргэшилтэй байх нь зайлшгүй.",
+    "why": "«qualifications» нэр үгийн өмнө тэмдэг нэр орно. specific = тодорхой, тусгай.",
+    "others": "specify — үйл үг. specification, specificity — нэр үг. specifically — дайвар үг.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-1c",
+    "label": "c",
+    "prompt": "For others, such as journalism, it helps to have a (c) ___ qualification.",
+    "options": [
+      {
+        "key": "1",
+        "text": "particularly"
+      },
+      {
+        "key": "2",
+        "text": "particularity"
+      },
+      {
+        "key": "3",
+        "text": "particular"
+      },
+      {
+        "key": "4",
+        "text": "unparticular"
+      },
+      {
+        "key": "5",
+        "text": "particularize"
+      }
+    ],
+    "answer": "3",
+    "topic": "Нэр үгийн өмнөх тэмдэг нэр",
+    "translation": "Сэтгүүл зүй зэрэг бусад мэргэжилд тодорхой нэг мэргэшилтэй байх нь тус болно.",
+    "why": "«a ___ qualification»: a болон нэр үгийн дунд тэмдэг нэр орно. particular = тодорхой нэг.",
+    "others": "particularly — дайвар үг. particularity — нэр үг. unparticular — англи хэлэнд бараг хэрэглэгддэггүй. particularize — үйл үг.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-1d",
+    "label": "d",
+    "prompt": "Most universities set (d) ___ requirements for degree courses.",
+    "options": [
+      {
+        "key": "1",
+        "text": "entrant"
+      },
+      {
+        "key": "2",
+        "text": "entry"
+      },
+      {
+        "key": "3",
+        "text": "entered"
+      },
+      {
+        "key": "4",
+        "text": "enter"
+      },
+      {
+        "key": "5",
+        "text": "entering"
+      }
+    ],
+    "answer": "2",
+    "topic": "Нийлмэл нэр үг (compound noun)",
+    "translation": "Ихэнх их сургууль бакалаврын хөтөлбөрт элсэлтийн шаардлага тавьдаг.",
+    "why": "«entry requirements» = элсэлтийн шаардлага. Энэ нь тогтвортой нийлмэл нэр үг.",
+    "others": "entrant — элсэгч (хүн). entered, enter, entering — үйл үгийн хэлбэрүүд.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-1e",
+    "label": "e",
+    "prompt": "(e) ___ entrants don't always need formal qualifications, but need evidence of recent study…",
+    "options": [
+      {
+        "key": "1",
+        "text": "Maturely"
+      },
+      {
+        "key": "2",
+        "text": "Maturity"
+      },
+      {
+        "key": "3",
+        "text": "Immature"
+      },
+      {
+        "key": "4",
+        "text": "Maturation"
+      },
+      {
+        "key": "5",
+        "text": "Mature"
+      }
+    ],
+    "answer": "5",
+    "topic": "Тэмдэг нэр + утгын нарийн ялгаа",
+    "translation": "Насанд хүрсэн элсэгчдэд албан ёсны мэргэшил үргэлж шаардлагагүй ч саяхан суралцсаныг нотлох баримт хэрэгтэй.",
+    "why": "«entrants» нэр үгийн өмнө тэмдэг нэр. «mature student/entrant» = ажил амьдралын туршлагатай, насанд хүрсэн элсэгч. Тиймээс туршлага, саяхны сургалтын нотолгоо шаарддаг.",
+    "others": "Maturely — дайвар үг. Maturity, Maturation — нэр үг. Immature — «төлөвшөөгүй» гэсэн сөрөг утгатай тул тохирохгүй.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-1f",
+    "label": "f",
+    "prompt": "…but need evidence of recent study, (f) ___ work experience or professional qualifications.",
+    "options": [
+      {
+        "key": "1",
+        "text": "relevant"
+      },
+      {
+        "key": "2",
+        "text": "relevance"
+      },
+      {
+        "key": "3",
+        "text": "relevantly"
+      },
+      {
+        "key": "4",
+        "text": "irrelevant"
+      },
+      {
+        "key": "5",
+        "text": "irrelevance"
+      }
+    ],
+    "answer": "1",
+    "topic": "Тэмдэг нэр + утга (relevant / irrelevant)",
+    "translation": "…харин саяхан суралцсан, холбогдох ажлын туршлага эсвэл мэргэжлийн мэргэшлийн нотолгоо хэрэгтэй.",
+    "why": "«work experience»-ийн өмнө тэмдэг нэр. relevant = холбогдох, хамааралтай. Хамааралтай туршлага шаардана гэдэг утгаараа таарна.",
+    "others": "relevance, irrelevance — нэр үг. relevantly — дайвар үг. irrelevant — тэмдэг нэр боловч «хамааралгүй» гэсэн эсрэг утгатай.",
+    "task": "2.1. Read the paragraph and choose the correct word form that best fits in each blank.",
+    "instruction": "Хоосон зай бүрт тохирох үгийн хэлбэрийг сонго",
+    "note": "Эх нь мэргэшил (qualifications), их сургуулийн элсэлтийн тухай. Зай бүрийг өөрийнх нь өгүүлбэрээр харуулав. Үгийн хэлбэрийн даалгаварт эхлээд зайд ямар төрлийн үг орохыг тодорхойл.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2a",
+    "label": "a",
+    "prompt": "solidarity",
+    "options": [
+      {
+        "key": "1",
+        "text": "able to quickly return to a previous condition"
+      },
+      {
+        "key": "2",
+        "text": "naturally existing in a place or country"
+      },
+      {
+        "key": "3",
+        "text": "agreement between and support for the member of a group"
+      },
+      {
+        "key": "4",
+        "text": "ability to be continued"
+      },
+      {
+        "key": "5",
+        "text": "mental process"
+      }
+    ],
+    "answer": "3",
+    "topic": "Үгийн тодорхойлолт",
+    "why": "solidarity = эв нэгдэл, нэгдмэл байдал: бүлгийн гишүүдийн санал нэгдэж, бие биеэ дэмжих.",
+    "task": "2.2. Match the words with their DEFINITIONS. There is one extra definition.",
+    "instruction": "Үгийг тодорхойлолттой нь тааруул. Нэг тодорхойлолт илүү үлдэнэ.",
+    "note": "Илүү үлдэх тодорхойлолт: 4. ability to be continued (sustainability — тогтвортой байдал гэдэг үгийн тодорхойлолт).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2b",
+    "label": "b",
+    "prompt": "indigenous",
+    "options": [
+      {
+        "key": "1",
+        "text": "able to quickly return to a previous condition"
+      },
+      {
+        "key": "2",
+        "text": "naturally existing in a place or country"
+      },
+      {
+        "key": "3",
+        "text": "agreement between and support for the member of a group"
+      },
+      {
+        "key": "4",
+        "text": "ability to be continued"
+      },
+      {
+        "key": "5",
+        "text": "mental process"
+      }
+    ],
+    "answer": "2",
+    "topic": "Үгийн тодорхойлолт",
+    "why": "indigenous = уугуул, тухайн газар нутагт байгалиасаа байдаг (indigenous people — уугуул иргэд, indigenous plants).",
+    "task": "2.2. Match the words with their DEFINITIONS. There is one extra definition.",
+    "instruction": "Үгийг тодорхойлолттой нь тааруул. Нэг тодорхойлолт илүү үлдэнэ.",
+    "note": "Илүү үлдэх тодорхойлолт: 4. ability to be continued (sustainability — тогтвортой байдал гэдэг үгийн тодорхойлолт).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2c",
+    "label": "c",
+    "prompt": "resilient",
+    "options": [
+      {
+        "key": "1",
+        "text": "able to quickly return to a previous condition"
+      },
+      {
+        "key": "2",
+        "text": "naturally existing in a place or country"
+      },
+      {
+        "key": "3",
+        "text": "agreement between and support for the member of a group"
+      },
+      {
+        "key": "4",
+        "text": "ability to be continued"
+      },
+      {
+        "key": "5",
+        "text": "mental process"
+      }
+    ],
+    "answer": "1",
+    "topic": "Үгийн тодорхойлолт",
+    "why": "resilient = тэсвэртэй, хүнд байдлаас хурдан сэргэдэг, хэвэндээ эргэн ордог.",
+    "task": "2.2. Match the words with their DEFINITIONS. There is one extra definition.",
+    "instruction": "Үгийг тодорхойлолттой нь тааруул. Нэг тодорхойлолт илүү үлдэнэ.",
+    "note": "Илүү үлдэх тодорхойлолт: 4. ability to be continued (sustainability — тогтвортой байдал гэдэг үгийн тодорхойлолт).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2d",
+    "label": "d",
+    "prompt": "cognition",
+    "options": [
+      {
+        "key": "1",
+        "text": "able to quickly return to a previous condition"
+      },
+      {
+        "key": "2",
+        "text": "naturally existing in a place or country"
+      },
+      {
+        "key": "3",
+        "text": "agreement between and support for the member of a group"
+      },
+      {
+        "key": "4",
+        "text": "ability to be continued"
+      },
+      {
+        "key": "5",
+        "text": "mental process"
+      }
+    ],
+    "answer": "5",
+    "topic": "Үгийн тодорхойлолт",
+    "why": "cognition = танин мэдэхүй: сэтгэх, ойлгох, санах зэрэг оюун ухааны үйл явц (cognitive — танин мэдэхүйн).",
+    "task": "2.2. Match the words with their DEFINITIONS. There is one extra definition.",
+    "instruction": "Үгийг тодорхойлолттой нь тааруул. Нэг тодорхойлолт илүү үлдэнэ.",
+    "note": "Илүү үлдэх тодорхойлолт: 4. ability to be continued (sustainability — тогтвортой байдал гэдэг үгийн тодорхойлолт).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2e",
+    "label": "e",
+    "prompt": "to defeat",
+    "options": [
+      {
+        "key": "1",
+        "text": "to raise"
+      },
+      {
+        "key": "2",
+        "text": "to charge"
+      },
+      {
+        "key": "3",
+        "text": "to live"
+      },
+      {
+        "key": "4",
+        "text": "to support"
+      },
+      {
+        "key": "5",
+        "text": "to conquer"
+      }
+    ],
+    "answer": "5",
+    "topic": "Ойролцоо утгатай үг",
+    "why": "defeat = ялах, бут цохих. conquer = байлдан дагуулах, ялах.",
+    "task": "2.2. Match the words with their SYNONYMS. There is one extra word.",
+    "instruction": "Үгийг ойролцоо утгатай үгтэй нь тааруул. Нэг үг илүү үлдэнэ.",
+    "note": "Илүү үлдэх үг: 2. to charge (төлбөр авах, цэнэглэх, буруутгах).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2f",
+    "label": "f",
+    "prompt": "to inhabit",
+    "options": [
+      {
+        "key": "1",
+        "text": "to raise"
+      },
+      {
+        "key": "2",
+        "text": "to charge"
+      },
+      {
+        "key": "3",
+        "text": "to live"
+      },
+      {
+        "key": "4",
+        "text": "to support"
+      },
+      {
+        "key": "5",
+        "text": "to conquer"
+      }
+    ],
+    "answer": "3",
+    "topic": "Ойролцоо утгатай үг",
+    "why": "inhabit = оршин суух, амьдрах (inhabitant = оршин суугч). Ойролцоо нь to live.",
+    "task": "2.2. Match the words with their SYNONYMS. There is one extra word.",
+    "instruction": "Үгийг ойролцоо утгатай үгтэй нь тааруул. Нэг үг илүү үлдэнэ.",
+    "note": "Илүү үлдэх үг: 2. to charge (төлбөр авах, цэнэглэх, буруутгах).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2g",
+    "label": "g",
+    "prompt": "to elevate",
+    "options": [
+      {
+        "key": "1",
+        "text": "to raise"
+      },
+      {
+        "key": "2",
+        "text": "to charge"
+      },
+      {
+        "key": "3",
+        "text": "to live"
+      },
+      {
+        "key": "4",
+        "text": "to support"
+      },
+      {
+        "key": "5",
+        "text": "to conquer"
+      }
+    ],
+    "answer": "1",
+    "topic": "Ойролцоо утгатай үг",
+    "why": "elevate = өргөх, дээшлүүлэх (elevator = цахилгаан шат). Ойролцоо нь to raise.",
+    "task": "2.2. Match the words with their SYNONYMS. There is one extra word.",
+    "instruction": "Үгийг ойролцоо утгатай үгтэй нь тааруул. Нэг үг илүү үлдэнэ.",
+    "note": "Илүү үлдэх үг: 2. to charge (төлбөр авах, цэнэглэх, буруутгах).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-2h",
+    "label": "h",
+    "prompt": "to advocate",
+    "options": [
+      {
+        "key": "1",
+        "text": "to raise"
+      },
+      {
+        "key": "2",
+        "text": "to charge"
+      },
+      {
+        "key": "3",
+        "text": "to live"
+      },
+      {
+        "key": "4",
+        "text": "to support"
+      },
+      {
+        "key": "5",
+        "text": "to conquer"
+      }
+    ],
+    "answer": "4",
+    "topic": "Ойролцоо утгатай үг",
+    "why": "advocate = дэмжих, өмгөөлөх, төлөө нь зогсох. Ойролцоо нь to support.",
+    "task": "2.2. Match the words with their SYNONYMS. There is one extra word.",
+    "instruction": "Үгийг ойролцоо утгатай үгтэй нь тааруул. Нэг үг илүү үлдэнэ.",
+    "note": "Илүү үлдэх үг: 2. to charge (төлбөр авах, цэнэглэх, буруутгах).",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3a",
+    "label": "a",
+    "prompt": "Some people always have something in their hands – their phone, a pen, or maybe a plastic toy for a (a) ___?",
+    "options": [
+      {
+        "key": "1",
+        "text": "hurry"
+      },
+      {
+        "key": "2",
+        "text": "difference"
+      },
+      {
+        "key": "3",
+        "text": "change"
+      },
+      {
+        "key": "4",
+        "text": "mistake"
+      },
+      {
+        "key": "5",
+        "text": "question"
+      }
+    ],
+    "answer": "3",
+    "topic": "Тогтсон хэллэг: for a change",
+    "translation": "Зарим хүний гарт үргэлж ямар нэг юм байдаг: утас, үзэг, эсвэл хааяа өөрчлөлт болгож хуванцар тоглоом.",
+    "why": "«for a change» = өөрчлөлт болгож, хааяа нэг. Тогтвортой хэллэг.",
+    "others": "in a hurry (яарах), make a difference, by mistake гэж хэрэглэгддэг. Эдгээр нь «for a»-тай хослохгүй. «for a question» утгагүй.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3b",
+    "label": "b",
+    "prompt": "…whether they're at work, (b) ___ to friends or just watching something on TV.",
+    "options": [
+      {
+        "key": "1",
+        "text": "living"
+      },
+      {
+        "key": "2",
+        "text": "chatting"
+      },
+      {
+        "key": "3",
+        "text": "arguing"
+      },
+      {
+        "key": "4",
+        "text": "relaxing"
+      },
+      {
+        "key": "5",
+        "text": "sitting"
+      }
+    ],
+    "answer": "2",
+    "topic": "Үйл үг + угтвар үг (chat to)",
+    "translation": "…ажил дээрээ ч, найзуудтайгаа ярилцаж байхдаа ч, зүгээр ТВ үзэж байхдаа ч.",
+    "why": "«chat to/with somebody» = хэн нэгэнтэй ярилцах. «to friends»-тэй таарах ганц үйл үг.",
+    "others": "arguing — «arguing with» гэж хэрэглэнэ. living, relaxing, sitting — «to friends»-тэй хослохгүй.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3c",
+    "label": "c",
+    "prompt": "We know that people are more likely to pick up an object if they are (c) ___ with what is happening around them.",
+    "options": [
+      {
+        "key": "1",
+        "text": "embarrassed"
+      },
+      {
+        "key": "2",
+        "text": "curious"
+      },
+      {
+        "key": "3",
+        "text": "keen"
+      },
+      {
+        "key": "4",
+        "text": "bored"
+      },
+      {
+        "key": "5",
+        "text": "loved"
+      }
+    ],
+    "answer": "4",
+    "topic": "Тэмдэг нэр + with (bored with)",
+    "translation": "Хүмүүс эргэн тойронд болж буй зүйлээс уйдсан үедээ гартаа юм авах нь илүү гэдгийг бид мэднэ.",
+    "why": "«bored with» = …-аас уйдах. Утгаараа ч таарна: уйдсан хүн гартаа юм авч оролддог.",
+    "others": "embarrassed — «by/about». curious — «about». keen — «on». loved — «by». Аль нь ч «with»-тэй энэ утгаар хослохгүй.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3d",
+    "label": "d",
+    "prompt": "But it seems that holding an object can actually help you to (d) ___ better on what you are doing.",
+    "options": [
+      {
+        "key": "1",
+        "text": "move"
+      },
+      {
+        "key": "2",
+        "text": "depend"
+      },
+      {
+        "key": "3",
+        "text": "decide"
+      },
+      {
+        "key": "4",
+        "text": "rely"
+      },
+      {
+        "key": "5",
+        "text": "concentrate"
+      }
+    ],
+    "answer": "5",
+    "topic": "Үйл үг + on (concentrate on)",
+    "translation": "Гэхдээ юм барих нь хийж буй зүйлдээ илүү сайн төвлөрөхөд тусалдаг бололтой.",
+    "why": "«concentrate on» = …-д анхаарлаа төвлөрүүлэх. «better»-тэй хамт утгаараа бүрэн таарна.",
+    "others": "depend on, rely on — on-той хослох ч «найдах» гэсэн утгатай, «хийж буй зүйлдээ илүү сайн найдах» утгагүй. decide on — сонголт хийх. move — тохирохгүй.",
+    "tip": "Угтвар үг таарах хэд хэдэн хувилбар байвал утгаар нь шүүнэ.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3e",
+    "label": "e",
+    "prompt": "Holding an object can also be (e) ___ for reducing stress.",
+    "options": [
+      {
+        "key": "1",
+        "text": "typical"
+      },
+      {
+        "key": "2",
+        "text": "grateful"
+      },
+      {
+        "key": "3",
+        "text": "important"
+      },
+      {
+        "key": "4",
+        "text": "different"
+      },
+      {
+        "key": "5",
+        "text": "delightful"
+      }
+    ],
+    "answer": "3",
+    "topic": "Тэмдэг нэр + for",
+    "translation": "Юм барих нь стресс бууруулахад ч чухал байж болно.",
+    "why": "«important for» = …-д чухал. Юм барих нь стресс бууруулахад чухал гэсэн утга.",
+    "others": "grateful for — «талархах» нь хүний мэдрэмж, юманд хэрэглэхгүй. typical (of), different (from) — өөр угтвартай. delightful — утга таарахгүй.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  },
+  {
+    "id": "p2-3f",
+    "label": "f",
+    "prompt": "All the people were (f) ___ about doing the test, but those who were allowed to hold an object reported feeling less stressed.",
+    "options": [
+      {
+        "key": "1",
+        "text": "similar"
+      },
+      {
+        "key": "2",
+        "text": "anxious"
+      },
+      {
+        "key": "3",
+        "text": "difficult"
+      },
+      {
+        "key": "4",
+        "text": "weak"
+      },
+      {
+        "key": "5",
+        "text": "happy"
+      }
+    ],
+    "answer": "2",
+    "topic": "Тэмдэг нэр + about (anxious about)",
+    "translation": "Бүгд тест өгөхдөө түгшиж байсан ч гартаа юм барьсан хүмүүс стресс бага мэдэрсэн гэжээ.",
+    "why": "«anxious about» = …-д санаа зовох, түгших. Араас нь «less stressed» гэдэг нь түгшүүрийн тухай ярьж байгааг баталж байна.",
+    "others": "happy about — утга эсрэг. similar (to), difficult, weak — «about doing the test»-тэй тохирохгүй.",
+    "task": "2.3. Read the short passage and choose the best word to fit in each blank.",
+    "instruction": "Богино эхийг уншаад зай бүрт хамгийн тохирох үгийг сонго",
+    "note": "Эх нь хүмүүс яагаад гартаа ямар нэг юм барих дуртай байдаг, энэ нь төвлөрөл, стресст хэрхэн нөлөөлдөг тухай. Энэ төрлийн даалгаварт угтвар үгтэй хослол (bored with, concentrate on, anxious about) шийдвэрлэх үүрэгтэй.",
+    "section": "Үгийн хэлбэр, утга",
+    "weight": 1
+  }
+]

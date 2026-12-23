@@ -6,8 +6,8 @@ import { ArrowLeft } from 'lucide-react';
 import { ADMIN_BROWSE_NAV, ADMIN_CREATE_NAV, ADMIN_INBOX_NAV, ADMIN_MANAGE_NAV, ADMIN_SITE_NAV } from '@/components/admin/admin-nav';
 
 const linkClass = (active: boolean) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
-    active ? 'bg-brand/10 text-brand' : 'text-mist-300 hover:bg-ink-700 hover:text-mist-50'
+  `flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+    active ? 'bg-brand/10 font-bold text-subject' : 'text-mist-300 hover:bg-ink-700 hover:text-mist-50'
   }`;
 
 /** Sidebar болон mobile drawer-т хуваалцах admin цэс */
@@ -17,12 +17,12 @@ export function AdminNavLinks({ role, onNavigate }: { role: string; onNavigate?:
 
   return (
     <>
-      <Link href={ADMIN_BROWSE_NAV.href} onClick={onNavigate} className={linkClass(ADMIN_BROWSE_NAV.isActive(pathname))}>
+      <Link aria-current={ADMIN_BROWSE_NAV.isActive(pathname) ? 'page' : undefined} href={ADMIN_BROWSE_NAV.href} onClick={onNavigate} className={linkClass(ADMIN_BROWSE_NAV.isActive(pathname))}>
         <BrowseIcon className="h-4 w-4" />
         {ADMIN_BROWSE_NAV.label}
       </Link>
       {ADMIN_CREATE_NAV.map(({ href, label, icon: Icon }) => (
-        <Link key={href} href={href} onClick={onNavigate} className={linkClass(pathname === href)}>
+        <Link key={href} href={href} onClick={onNavigate} aria-current={pathname === href ? 'page' : undefined} className={linkClass(pathname === href)}>
           <Icon className="h-4 w-4" />
           {label}
         </Link>
@@ -30,25 +30,25 @@ export function AdminNavLinks({ role, onNavigate }: { role: string; onNavigate?:
 
       {role === 'ADMIN' && (
         <>
-          <div className="px-3 pb-1 pt-4 text-[10px] font-medium uppercase tracking-wider text-mist-500">Төлбөр</div>
+          <div className="px-3 pb-1 pt-4 text-xs font-bold tracking-wide text-mist-500">Төлбөр</div>
           {ADMIN_MANAGE_NAV.map(({ href, label, icon: Icon, isActive }) => (
-            <Link key={href} href={href} onClick={onNavigate} className={linkClass(isActive(pathname))}>
+            <Link key={href} href={href} onClick={onNavigate} aria-current={isActive(pathname) ? 'page' : undefined} className={linkClass(isActive(pathname))}>
               <Icon className="h-4 w-4" />
               {label}
             </Link>
           ))}
 
-          <div className="px-3 pb-1 pt-4 text-[10px] font-medium uppercase tracking-wider text-mist-500">Хүсэлт</div>
+          <div className="px-3 pb-1 pt-4 text-xs font-bold tracking-wide text-mist-500">Хүсэлт</div>
           {ADMIN_INBOX_NAV.map(({ href, label, icon: Icon, isActive }) => (
-            <Link key={href} href={href} onClick={onNavigate} className={linkClass(isActive(pathname))}>
+            <Link key={href} href={href} onClick={onNavigate} aria-current={isActive(pathname) ? 'page' : undefined} className={linkClass(isActive(pathname))}>
               <Icon className="h-4 w-4" />
               {label}
             </Link>
           ))}
 
-          <div className="px-3 pb-1 pt-4 text-[10px] font-medium uppercase tracking-wider text-mist-500">Сайт</div>
+          <div className="px-3 pb-1 pt-4 text-xs font-bold tracking-wide text-mist-500">Сайт</div>
           {ADMIN_SITE_NAV.map(({ href, label, icon: Icon, isActive }) => (
-            <Link key={href} href={href} onClick={onNavigate} className={linkClass(isActive(pathname))}>
+            <Link key={href} href={href} onClick={onNavigate} aria-current={isActive(pathname) ? 'page' : undefined} className={linkClass(isActive(pathname))}>
               <Icon className="h-4 w-4" />
               {label}
             </Link>

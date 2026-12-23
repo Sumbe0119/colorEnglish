@@ -30,7 +30,7 @@ export class EmailService {
       });
 
       void this.transporter.verify().then(
-        () => this.logger.log(`SMTP бэлэн: ${host}:${port} as ${user}`),
+        () => this.logger.log(`SMTP бэлэн`),
         (err: Error) => this.logger.error(`SMTP холбогдохгүй байна (${host}:${port}). Gmail бол App Password шаардлагатай. ${err.message}`),
       );
     } else {

@@ -213,7 +213,7 @@ export default function AdminPricingPage() {
             Төлбөрийн багц
           </h1>
           <p className="mt-1 text-sm text-mist-400">
-            Багцыг хараад Edit дарж засна. Идэвхтэй багцууд `/billing` болон нүүр хуудсанд
+            Харандааны дүрсээр багцаа засаарай. Идэвхтэй багцууд төлбөрийн болон нүүр хуудсанд
             гарна.
           </p>
         </div>
@@ -290,7 +290,7 @@ export default function AdminPricingPage() {
                   className="flex-1 py-2"
                   onClick={() => openEdit(plan)}
                 >
-                  <Pencil className="h-3.5 w-3.5" /> Edit
+                  <Pencil className="h-3.5 w-3.5" /> Засах
                 </Button>
                 <button
                   type="button"

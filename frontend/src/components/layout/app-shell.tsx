@@ -74,6 +74,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   // Апп дотор хуудас солигдсон эсэх — тийм бол «буцах» нь өмнөх хуудас руу (router.back), үгүй бол эх хуудас руу
+  useEffect(() => {
+    if (!window.location.hash) mainRef.current?.scrollTo({top:0, behavior: 'instant'});
+  }, [pathname]);
   const firstPathRef = useRef(pathname);
   const navigatedInApp = useRef(false);
   useEffect(() => {
@@ -120,9 +123,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex h-dvh overflow-hidden font-body text-mist-50">
+    <div className="flex h-dvh pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] overflow-hidden font-body text-mist-50">
       {/* Sidebar — viewport өндөртэй, контент scroll-оос тусдаа */}
-      <aside className="ce-scroll hidden h-full w-[255px] shrink-0 flex-col overflow-y-auto border-r border-ink-600/80 bg-ink-900/90 backdrop-blur-sm lg:flex">
+      <aside className="ce-scroll hidden h-full w-[255px] shrink-0 flex-col overflow-y-auto border-r border-ink-600/80 bg-ink-900 lg:flex">
         <div className="shrink-0 border-b border-ink-600/80 p-5">
           <HomeLogoLink priority />
           <p className="mt-3 text-xs text-mist-400">Англи хэлийг өнгөөр нь ойлго</p>
@@ -136,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Баруун багана — header бэхлэгдсэн, зөвхөн main scroll хийнэ */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {!isImmersiveReader && (
-          <div className="shrink-0 border-b border-ink-600/80 bg-ink-900/95 backdrop-blur-md">
+          <div className="shrink-0 border-b border-ink-600/80 bg-ink-900">
             {/* Mobile header — апп шиг: одоогийн хэсгийн нэр (лого нь нүүр хуудас руу) */}
             <header className="flex items-center gap-3 px-4 py-2.5 lg:hidden">
               {!showTabBar ? (
@@ -145,7 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={goBack}
-                    className="-ml-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-mist-200 hover:bg-ink-800 hover:text-mist-50"
+                    className="-ml-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-mist-200 hover:bg-ink-800 hover:text-mist-50"
                     aria-label="Буцах"
                   >
                     <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -168,7 +171,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="ml-auto rounded-lg p-1.5 text-mist-300 hover:bg-ink-800 hover:text-mist-50"
+                className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-xl text-mist-300 hover:bg-ink-800 hover:text-mist-50"
                 aria-label="Цэс нээх"
                 aria-expanded={mobileMenuOpen}
               >
@@ -195,10 +198,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main
           ref={mainRef}
           className={cn(
-            "ce-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto",
+            "ce-scroll ce-workspace min-h-0 flex-1 overflow-x-hidden overflow-y-auto",
             isImmersiveReader ? "p-0 md:p-10" : "p-4 sm:p-6 md:p-10",
             // Tab bar-ын доор агуулга нуугдахгүй
-            showTabBar && "pb-28 sm:pb-28 md:pb-28 lg:pb-10",
+            showTabBar && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-28 md:pb-28 lg:pb-10",
           )}
         >
           <div className={`mx-auto ${isImmersiveReader ? "max-w-none md:max-w-6xl" : "max-w-6xl"}`}>{children}</div>

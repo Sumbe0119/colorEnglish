@@ -65,12 +65,12 @@ export function HeroSentenceDemo({ bare = false }: { bare?: boolean }) {
 
   // Жижиг chunky товч — доод ирмэг нь хатуу сүүдэр, дарахад доош сууна
   const listenButton =
-    "inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-bold text-mist-100 transition-[transform,background-color] hover:bg-ink-700 active:translate-y-0.5 active:border-b-2";
+    "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-bold text-mist-100 transition-[transform,background-color] hover:bg-ink-700 active:translate-y-0.5";
 
   return (
     <div className={cn("text-left", !bare && "rounded-3xl border-2 border-ink-700 bg-ink-800/70 p-5 backdrop-blur sm:p-6")}>
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <p className="mr-auto text-xs font-bold uppercase tracking-widest text-mist-400">Жишээ хичээл</p>
+        <p className="ce-kicker mr-auto">Жишээ хичээл</p>
         <span className="rounded-lg border border-brand/40 bg-brand/10 px-2 py-0.5 font-mono text-xs font-semibold text-brand">B1</span>
         <span className="rounded-lg border border-ink-600 px-2 py-0.5 text-xs text-mist-300">Present Perfect Continuous</span>
       </div>
@@ -88,7 +88,7 @@ export function HeroSentenceDemo({ bare = false }: { bare?: boolean }) {
               aria-pressed={active}
               onClick={() => setSelected(i)}
               className={cn(
-                "rounded-2xl border-2 border-b-4 px-3 py-2 text-left transition-[transform,border-color,background-color] active:translate-y-0.5 active:border-b-2",
+                "rounded-xl border-2 px-3 py-2 text-left transition-[transform,border-color,background-color] active:translate-y-0.5 active:border-b-2",
                 active ? "border-brand bg-brand/10" : "border-ink-600 bg-ink-800 hover:bg-ink-700",
               )}
             >
@@ -101,7 +101,7 @@ export function HeroSentenceDemo({ bare = false }: { bare?: boolean }) {
       </div>
 
       {/* Сонгосон гишүүний тайлбар */}
-      <div aria-live="polite" className="mt-4 rounded-2xl border-2 border-ink-600 bg-ink-900/70 p-4">
+      <div aria-live="polite" className="mt-5 rounded-xl bg-ink-800 p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="font-display text-base font-semibold">
             <span className={chunk.text}>{chunk.en}</span>

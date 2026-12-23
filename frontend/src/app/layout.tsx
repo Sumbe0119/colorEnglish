@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import { AuthProvider } from '@/components/providers/auth-provider';
 import { GuestGate } from '@/components/providers/guest-gate';
@@ -7,6 +7,7 @@ import { SeasonalThemeProvider } from '@/components/providers/seasonal-theme-pro
 import { THEME_INIT_SCRIPT, ThemeProvider } from '@/components/providers/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
+import './interior.css';
 
 // Бичвэр (Andika) ба гарчиг (Nunito) нь globals.css-ийн @font-face-аар self-host хийгдсэн.
 const jetbrainsMono = JetBrains_Mono({
@@ -15,6 +16,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width', initialScale: 1, viewportFit: 'cover', interactiveWidget: 'resizes-content',
+};
 
 export const metadata: Metadata = {
   title: 'ColorEnglish — Монгол хэлнээс Англи хэл сур',

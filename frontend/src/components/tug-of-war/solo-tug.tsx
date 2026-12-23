@@ -391,7 +391,7 @@ export function SoloTug({
                 <MuteButton />
               </div>
             </div>
-            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ОЛС ТАТАХ</h1>
+            <h1 className="mt-4 text-balance text-center font-display text-[clamp(1.375rem,4vw,2.25rem)] font-extrabold leading-tight tracking-tight text-mist-50">Олс татах</h1>
             <p className="mt-1 text-center text-sm text-mist-300">Өгүүлбэрийг зөв нөхөж олсыг өөр тийшээ тат!</p>
 
             {/* Баг */}

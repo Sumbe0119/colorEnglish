@@ -19,7 +19,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       return (
         <motion.button
           ref={ref}
-          disabled={disabled || isLoading}
+          disabled={disabled || isLoading} aria-busy={isLoading}
           className={cn(
             variant === 'chunky' ? 'btn-chunky' : 'btn-chunky-ghost',
             'disabled:cursor-not-allowed disabled:opacity-60',
@@ -36,11 +36,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         whileTap={{ scale: 0.98 }}
-        disabled={disabled || isLoading}
+        disabled={disabled || isLoading} aria-busy={isLoading}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60',
+          'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60',
           variant === 'primary' &&
-            'bg-brand text-white shadow-glow hover:bg-brand-hover',
+            'bg-brand font-bold text-ink-950 hover:bg-brand-hover',
           variant === 'secondary' &&
             'border border-ink-500 bg-ink-800 text-mist-100 hover:border-brand/40 hover:bg-ink-700 hover:text-mist-50',
           variant === 'ghost' && 'text-mist-300 hover:bg-ink-800 hover:text-mist-50',

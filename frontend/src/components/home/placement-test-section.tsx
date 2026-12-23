@@ -14,9 +14,9 @@ export function PlacementTestSection() {
   const price = config ? formatMnt(config.priceMnt) : null;
 
   return (
-    <section id="placement-test" className="border-t border-ink-700 px-6 py-24">
+    <section id="placement-test" className="border-t border-ink-700 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Түвшин тогтоох тест</p>
+        <p className="ce-kicker mb-3">Түвшин тогтоох тест</p>
         <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">Та яг ямар түвшинд байгаагаа мэдэх үү?</h2>
         <p className="mb-12 max-w-2xl text-mist-300">
           Бүртгүүлэлгүй {count} асуулттай тест өгөөд A1-ээс C1 хүртэлх түвшингээ тогтоо. Үр дүнд нь дүрэм, үгийн сан, унших

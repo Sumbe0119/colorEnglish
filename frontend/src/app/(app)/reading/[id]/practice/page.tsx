@@ -168,7 +168,7 @@ function PracticeInner() {
       <p className="text-xs uppercase tracking-wide text-mist-500">
         {replay ? 'Бататгах тоглоом' : 'Цээжлэх тоглоом'}
       </p>
-      <h1 className="mt-1 font-display text-2xl font-semibold text-mist-50">{storyTitle}</h1>
+      <h1 className="ce-heading mt-2">{storyTitle}</h1>
       <p className="mt-2 text-sm text-mist-400">{stepHint}</p>
 
       <div className={`mt-8 ${step === 'race' ? '' : 'rounded-2xl border border-ink-700 bg-ink-900 p-6 md:p-8'}`}>

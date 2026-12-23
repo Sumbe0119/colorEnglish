@@ -1,3 +1,6 @@
+import { readdir } from 'node:fs/promises';
+import { COVERS_DIR } from '../uploads/uploads.paths';
+import { visibleReadingContent } from './visible-content';
 import {
   BadRequestException,
   ForbiddenException,
@@ -81,7 +84,7 @@ export class ReadingService {
   }
 
   async listPublished() {
-    return this.prisma.readingStory.findMany({
+    const stories = await this.prisma.readingStory.findMany({
       where: { isPublished: true },
       orderBy: [{ levelCode: 'asc' }, { order: 'asc' }],
       select: {
@@ -95,6 +98,16 @@ export class ReadingService {
         author: true,
         _count: { select: { words: true, chapters: true } },
       },
+    });
+    // Check local covers in one directory read. Keep remote URLs unchanged.
+    const prefix = '/api/uploads/covers/';
+    if (!stories.some(s => s.coverUrl?.startsWith(prefix))) return stories;
+    const files = new Set(await readdir(COVERS_DIR).catch(() => [] as string[]));
+    return stories.map(s => {
+      const url = s.coverUrl;
+      if (!url?.startsWith(prefix)) return s;
+      const name = url.slice(prefix.length).split(/[?#]/)[0];
+      return files.has(name) ? s : { ...s, coverUrl: null };
     });
   }
 
@@ -162,10 +175,7 @@ export class ReadingService {
     const chapterBodies = story.chapters.map((c) => c.body).join('\n\n');
     return {
       ...story,
-      chapters: story.chapters.map((ch) => ({
-        ...ch,
-        canRead: access.isPro || ch.isFree,
-      })),
+      ...visibleReadingContent(story, access.isPro),
       isPro: access.isPro,
       stats: {
         chapters: story.chapters.length,

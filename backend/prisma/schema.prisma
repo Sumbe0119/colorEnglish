@@ -148,6 +148,8 @@ model User {
   sentenceMastery    SentenceMastery[]
   placementTests     PlacementTest[]
   listeningAttempts  ListeningAttempt[]
+  onlineEnrollments  OnlineClassEnrollment[]
+  onlineClassPosts   OnlineClassPost[]
 
   @@map("users")
 }
@@ -1107,4 +1109,118 @@ model SiteSetting {
   updatedAt   DateTime @updatedAt
 
   @@map("site_settings")
+}
+
+// ──────────────────────────────────────────────
+// ONLINE АНГИ — админ анги нээж үнэ/элсэлтийн хугацаа/суудлын тоог тохируулна.
+// Сурагч QPay-ээр төлсний дараа ангийн өрөөнд (room) орж, админы оруулсан мэдээллийг харна.
+// Хичээл эхлэх өдрөөс эхлэн vipDays хоногийн VIP эрх автоматаар нээгдэнэ.
+// ──────────────────────────────────────────────
+
+model OnlineClass {
+  id             String   @id @default(cuid())
+  title          String
+  description    String?  @db.Text
+  teacherName    String?
+  coverUrl       String?
+  /// Хичээлийн хуваарь — чөлөөт текст (жишээ: "Даваа, Лхагва, Баасан 19:00–20:30")
+  scheduleText   String?
+  /// Төлбөр (₮) — шинэ invoice бүр одоогийн үнээр үүснэ
+  priceMnt       Int
+  /// Хамгийн их сурагчийн тоо (төлсөн сурагчид)
+  capacity       Int
+  /// Элсэлт эхлэх / хаагдах хугацаа
+  enrollStartsAt DateTime
+  enrollEndsAt   DateTime
+  /// Хичээл эхлэх өдөр — VIP эрх энэ өдрөөс эхэлнэ
+  classStartsAt  DateTime
+  /// Хичээл эхэлснээс хойш нээх VIP хоног
+  vipDays        Int      @default(30)
+  /// Zoom / Meet холбоос — зөвхөн төлсөн сурагчид харна
+  meetingUrl     String?
+  /// false бол сурагчдад харагдахгүй (ноорог)
+  isPublished    Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  enrollments OnlineClassEnrollment[]
+  posts       OnlineClassPost[]
+
+  @@index([isPublished, classStartsAt])
+  @@map("online_classes")
+}
+
+/// Нэг сурагч нэг ангид нэг мөртэй — invoice дахин үүсгэхэд энэ мөрийг шинэчилнэ
+model OnlineClassEnrollment {
+  id      String      @id @default(cuid())
+  classId String
+  class   OnlineClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  userId  String
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // ── Төлбөр (QPay) — paymentStatus = PAID үед л өрөөнд орно
+  amountMnt        Int
+  paymentStatus    PaymentStatus @default(PENDING)
+  senderInvoiceNo  String?       @unique
+  qpayInvoiceId    String?
+  qpayPaymentId    String?
+  qrImage          String?       @db.Text
+  qrText           String?       @db.Text
+  shortUrl         String?
+  urlsJson         Json?
+  /// Төлөгчийн утас — invoice-ийн тайлбар "COLORENGLISH ONLINE <утас>"
+  payerPhone       String?
+  /// Invoice үүссэн цаг — суудал түр барих хугацааг үүнээс тооцно
+  invoiceCreatedAt DateTime?
+  paidAt           DateTime?
+  /// QPAY_CALLBACK | USER_CHECK | SWEEP | ADMIN_RECHECK | ADMIN_MANUAL
+  activationSource String?
+  qpayCheckedAt    DateTime?
+  adminNote        String?
+
+  // ── VIP — хичээл эхэлсний дараа нэг удаа олгоно
+  vipGrantedAt DateTime?
+  vipEndsAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([classId, userId])
+  @@index([paymentStatus, createdAt])
+  @@index([qpayInvoiceId])
+  @@index([userId])
+  @@map("online_class_enrollments")
+}
+
+/// Ангийн өрөөний мэдээлэл (зар, даалгавар, холбоос) — админ оруулна, төлсөн сурагчид харна
+model OnlineClassPost {
+  id       String      @id @default(cuid())
+  classId  String
+  class    OnlineClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  authorId String?
+  author   User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  title    String?
+  body     String      @db.Text
+  linkUrl  String?
+  isPinned Boolean     @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([classId, createdAt])
+  @@map("online_class_posts")
+}
+
+model EshPaper {
+  year      Int
+  variant   String
+  source    String
+  keySource String
+  rightsRef String
+  questions Json
+  createdAt DateTime @default(now())
+
+  @@id([year, variant])
+  @@map("esh_papers")
 }

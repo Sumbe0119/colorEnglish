@@ -346,14 +346,14 @@ export function BillingPanel({
       </section>
 
       <section>
-        <h3 className="font-display text-base font-semibold text-mist-50">Багц сонгох / төлөх</h3>
-        <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h3 className="font-display text-base font-semibold text-mist-50">Багцаа сонгох</h3>
+        <div className="mt-4 grid grid-cols-1 items-stretch gap-4 min-[690px]:grid-cols-2 xl:grid-cols-3">
           {plans.map((plan) => {
             const promoPct = appliedPromo?.discountPercent ?? 0;
             const displayAmount = amountWithPromo(plan, promoPct);
             const totalDisc = Math.min(100, plan.discountPercent + promoPct);
             return (
-            <div key={plan.id} className="ce-panel flex h-full min-h-[260px] flex-col p-5">
+            <div key={plan.id} className="ce-panel flex h-full min-w-0 flex-col p-4 sm:min-h-[260px] sm:p-5">
               <p className="font-display text-lg font-semibold text-mist-50">{plan.name}</p>
               <p className="mt-1 min-h-[2.5rem] text-xs leading-relaxed text-mist-400">
                 {plan.description || '—'}

@@ -36,7 +36,7 @@ function writeCache(value: SeasonalTheme) {
 /**
  * Улирлын theme (шинэ жил): html[data-season='new-year'] тавьж, цас оруулна.
  * Сүүлийн утгыг localStorage-д кэшилж эхний render-т ашиглана, дараа нь серверээс шинэчилнэ.
- * Admin хэсэгт цас гаргахгүй (ажлын орчин).
+ * Хичээлийн бичвэрийг халхлахгүй байхаар зөвхөн нүүрэнд цас оруулна.
  */
 export function SeasonalThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<SeasonalTheme>({ newYear: false });
@@ -69,7 +69,7 @@ export function SeasonalThemeProvider({ children }: { children: React.ReactNode 
     else delete root.dataset.season;
   }, [theme.newYear]);
 
-  const showSnow = theme.newYear && !pathname?.startsWith("/admin");
+  const showSnow = theme.newYear && pathname === "/";
 
   return (
     <SeasonalContext.Provider value={{ ...theme, apply }}>

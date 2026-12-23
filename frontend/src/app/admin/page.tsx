@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { BookOpen, Pencil, Plus } from 'lucide-react';
 import { getAdminReadingStories, ReadingStorySummary } from '@/lib/reading-services';
 import { formatLevelCode } from '@/types/api';
-import { Button } from '@/components/ui/button';
 
 export default function AdminPage() {
   const [stories, setStories] = useState<ReadingStorySummary[]>([]);
@@ -42,14 +41,12 @@ export default function AdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-semibold">Reading өгүүллэг</h2>
-          <p className="mt-1 text-sm text-mist-400">Жижиг өгүүллэг + үг бүрийн монгол орчуулга</p>
+          <h1 className="ce-heading">Өгүүллэгийн сан</h1>
+          <p className="mt-1 text-sm text-mist-400">Өгүүллэг, бүлэг болон үгийн орчуулгаа удирдана.</p>
         </div>
-        <Link href="/admin/stories/new">
-          <Button>
+        <Link href="/admin/stories/new" className="btn-chunky">
             <Plus className="h-4 w-4" /> Шинэ өгүүллэг
-          </Button>
-        </Link>
+          </Link>
       </div>
 
       {loadError && (
@@ -62,8 +59,7 @@ export default function AdminPage() {
         <div className="rounded-xl border border-dashed border-ink-600 p-10 text-center">
           <BookOpen className="mx-auto mb-3 h-8 w-8 text-mist-500" />
           <p className="text-mist-400">Өгүүллэг байхгүй</p>
-          <Link href="/admin/stories/new" className="mt-4 inline-block">
-            <Button variant="secondary">Эхний өгүүллэг үүсгэх</Button>
+          <Link href="/admin/stories/new" className="ce-action mt-4">Эхний өгүүллэг үүсгэх
           </Link>
         </div>
       ) : !loadError ? (

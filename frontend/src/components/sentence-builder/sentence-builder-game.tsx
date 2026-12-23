@@ -723,7 +723,7 @@ function SentenceBuilderInner({ playerName, onFinale }: { playerName: string; on
               <PlaysLeftBadge access={access} />
               <MuteButton />
             </div>
-            <h1 className="mt-4 text-center font-display text-3xl font-bold tracking-wide text-mist-50 sm:text-4xl">ӨГҮҮЛБЭР БҮТЭЭХ</h1>
+            <h1 className="mt-4 text-balance text-center font-display text-[clamp(1.375rem,4vw,2.25rem)] font-extrabold leading-tight tracking-tight text-mist-50">Өгүүлбэр бүтээх</h1>
             <p className="mt-1 text-center text-sm text-mist-300">Үгсийг зөв дарааллаар дарж өгүүлбэр бүтээ.</p>
 
             {/* Level сонгох — нүд бүрийн ногоон дүүргэлт = эзэмшсэн өгүүлбэр */}

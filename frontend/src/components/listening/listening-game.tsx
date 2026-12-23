@@ -314,13 +314,13 @@ export function ListeningGame({ clipId }: { clipId: string }) {
           <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">{LEVEL_LABELS[clip.levelCode] ?? clip.levelCode}</span>
         </span>
       </div>
-      <h1 className="mt-2 font-display text-2xl font-semibold text-mist-50">{clip.title}</h1>
+      <h1 className="ce-heading mt-2">{clip.title}</h1>
       {clip.description && <p className="mt-1 text-sm text-mist-400">{clip.description}</p>}
       <p className="mt-1 text-xs text-mist-500">
         {formatTime(clip.startSec)} – {formatTime(clip.endSec)} · {clip.words.length} үг · эзэмшсэн {mastered.size}/{clip.words.length}
       </p>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         {/* ── Зүүн: видео + удирдлага ── */}
         <div>
           <YoutubePlayer ref={playerRef} videoId={clip.youtubeId} startSec={clip.startSec} endSec={clip.endSec} onStatus={onStatus} onTime={setCurrentTime} />

@@ -30,8 +30,8 @@ export function GuestGate({
   const pathname = usePathname();
   return (
     <div className="mx-auto max-w-xl px-4 py-12 sm:py-16">
-      <div className="card-chunky p-6 text-center sm:p-8">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-brand/40 bg-brand/10 text-brand">
+      <div className="rounded-[22px] border border-ink-700 bg-ink-900 px-4 py-7 text-center sm:p-8">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/40 bg-brand/10 text-brand">
           <Icon className="h-7 w-7" aria-hidden />
         </span>
         <h1 className="mt-5 text-balance font-display text-2xl font-extrabold text-mist-50">{title}</h1>

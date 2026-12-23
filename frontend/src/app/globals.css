@@ -23,7 +23,7 @@
     --c-ink-700: 30 42 64;
     --c-ink-600: 42 58 85;
     --c-ink-500: 61 80 112;
-    --c-mist-500: 107 122 148;
+    --c-mist-500: 146 161 186;
     --c-mist-400: 139 155 181;
     --c-mist-300: 168 182 204;
     --c-mist-200: 205 214 228;
@@ -64,7 +64,7 @@
     --c-ink-700: 227 231 239;
     --c-ink-600: 205 213 225;
     --c-ink-500: 169 180 198;
-    --c-mist-500: 100 116 139;
+    --c-mist-500: 80 96 119;
     --c-mist-400: 82 96 117;
     --c-mist-300: 64 78 99;
     --c-mist-200: 51 65 85;
@@ -87,8 +87,7 @@
   .theme-light {
     color: rgb(var(--c-mist-50));
     background-color: rgb(var(--c-ink-950));
-    background-image: radial-gradient(rgb(var(--c-dot)) 1px, transparent 1px);
-    background-size: 22px 22px;
+
   }
 
   html {
@@ -97,11 +96,9 @@
 
   body {
     @apply text-mist-50 font-body antialiased;
-    /* n8n canvas шиг — дэвсгэр + жижиг точкууд (theme-ээр солигдоно) */
     background-color: rgb(var(--c-ink-950));
-    background-image: radial-gradient(rgb(var(--c-dot)) 1px, transparent 1px);
-    background-size: 22px 22px;
-    background-attachment: fixed;
+
+    text-rendering: optimizeLegibility;
   }
 
   /* iOS: font-size < 16px үед input focus дээр auto-zoom хийдэг — болиулах */
@@ -157,6 +154,28 @@
 }
 
 @layer components {
+  .ce-kicker {
+    @apply inline-flex items-center gap-2 text-sm font-bold text-mist-300;
+  }
+  .ce-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 16px;
+    margin-right: 24px;
+    border-radius: 5px;
+    background: rgb(var(--c-subject));
+    box-shadow: 8px 0 rgb(var(--c-verb)),16px 0 rgb(var(--c-object)),24px 0 rgb(var(--c-modifier));
+  }
+  .ce-action {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-ink-600 px-5 py-3 font-display font-extrabold text-mist-50 transition-colors hover:border-brand hover:bg-brand/10;
+  }
+  .ce-meter {
+    @apply h-2 w-full overflow-hidden rounded-full bg-ink-700;
+  }
+  .ce-meter > span {
+    @apply block h-full rounded-full bg-brand motion-safe:transition-[width] motion-safe:duration-300;
+  }
   /* Нийтлэг гадаргуу — border илүү харагдана */
   .ce-panel {
     @apply rounded-2xl border border-ink-600/90 bg-ink-900/90 shadow-card;
@@ -203,7 +222,7 @@
 
   /* Бөөрөнхий, зузаан хүрээтэй card — доод ирмэг илүү зузаан */
   .card-chunky {
-    @apply rounded-3xl border-2 border-b-[5px] border-ink-700 bg-ink-800;
+    @apply rounded-[20px] border border-b-[3px] border-ink-700 bg-ink-800;
   }
 
   /* Гол контентын scroll бүс */

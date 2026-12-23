@@ -27,9 +27,9 @@ export function isFreshLearner(o: LearningOverview) {
 /** Санал болгох түвшнээс эхлэн дуусаагүй эхний дүрмийн түвшин */
 export function grammarFocus(o: LearningOverview) {
   const start = grammarLevelFor(o.recommendedLevel);
-  const startIndex = o.grammar.findIndex((g) => g.level === start);
+  const startIndex = Math.max(0, o.grammar.findIndex((g) => g.level === start));
   const ordered = [...o.grammar.slice(startIndex), ...o.grammar.slice(0, startIndex)];
-  const focus = ordered.find((g) => g.passed < g.total) ?? o.grammar[startIndex];
+  const focus = ordered.find((g) => g.passed < g.total) ?? o.grammar[startIndex] ?? { level:start, passed:0, total:0, viewed:0 };
   return { ...focus, code: focus.level.toUpperCase(), href: GRAMMAR_LEVEL_HREF[focus.level] };
 }
 

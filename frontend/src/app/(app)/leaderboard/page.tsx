@@ -17,16 +17,13 @@ export default function LeaderboardPage() {
   const [scope, setScope] = useState<LeaderboardScope>('ALL');
   return (
     <div>
-      <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-modifier/15 text-modifier">
+      <div className="flex flex-col gap-3 border-b border-ink-700 pb-5 sm:flex-row sm:items-start sm:gap-4">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-modifier/15 text-modifier">
           <Trophy className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="font-display text-2xl font-semibold text-mist-50">Leaderboard</h1>
-          <p className="mt-1 text-sm text-mist-400">
-            Тоглоом бүрийн шилдэг оноогоор эрэмбэлнэ. «Нийт» — бүх тоглоомын шилдэг онооны нийлбэр. Өгүүлбэр бүтээх, зураг таах, олс татах, сонсох —
-            оноо; бичих уралдаан — WPM.
-          </p>
+          <h1 className="ce-heading">Тэргүүлэгчид</h1>
+          <p className="ce-intro">Тоглоом тус бүрийн шилдэг оноог харьцуулаарай. Нийт дүн нь таны шилдэг оноонуудын нийлбэр. Бичих хурдыг минут дахь үгийн тоогоор хэмжинэ.</p>
         </div>
       </div>
 

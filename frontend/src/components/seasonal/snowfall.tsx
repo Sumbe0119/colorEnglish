@@ -7,7 +7,7 @@ type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase
 
 /** Дэлгэцийн өргөнөөр ширхэг тооно — утсан дээр цөөн, хичээл уншихад саад болохгүй сийрэг */
 function flakeCount(width: number) {
-  return Math.round(Math.min(70, Math.max(24, width / 22)));
+  return Math.round(Math.min(36, Math.max(10, width / 40)));
 }
 
 function makeFlake(w: number, h: number, randomY: boolean): Flake {
@@ -19,7 +19,7 @@ function makeFlake(w: number, h: number, randomY: boolean): Flake {
     vy: 0.35 + r * 0.22 + Math.random() * 0.3,
     drift: 0.3 + Math.random() * 0.6,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.45 + Math.random() * 0.45,
+    alpha: 0.12 + Math.random() * 0.16,
   };
 }
 

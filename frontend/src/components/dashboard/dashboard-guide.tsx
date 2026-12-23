@@ -6,9 +6,11 @@ import Link from 'next/link';
 import {
   BookOpen,
   Car,
+  ChevronDown,
   ClipboardCheck,
   Compass,
   Crown,
+  MonitorPlay,
   Ear,
   Eye,
   Gamepad2,
@@ -53,10 +55,10 @@ const FLOW: { icon: LucideIcon; title: string; en: string; body: string }[] = [
 /** ColorEnglish-ийн арга — өнгөний тайлбар + 4 алхамт урсгал */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-heading">
+    <section aria-label="Сурах арга">
       <SectionHeading title="ColorEnglish хэрхэн ажилладаг вэ?" desc="Өгүүлбэрийг цээжлэх биш, бүтцийг нь өнгөөр нь харж ойлгоно." icon={Lightbulb} />
-      <div className="grid gap-4 lg:grid-cols-5">
-        <div className="card-chunky p-5 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-5">
+        <div className="card-chunky p-5 xl:col-span-2">
           <p className="text-xs font-bold uppercase tracking-wider text-mist-400">Өнгөний утга</p>
           <p className="mt-3 flex flex-wrap gap-2" lang="en">
             {EXAMPLE.map((w) => (
@@ -69,15 +71,15 @@ export function HowItWorks() {
           <dl className="mt-4 space-y-2">
             {EXAMPLE.map((w) => (
               <div key={w.part} className="flex gap-3 text-sm">
-                <dt className={cn('w-28 shrink-0 font-bold', PART_CHIP_CLASS[w.part].split(' ').find((c) => c.startsWith('text-')))}>
+                <dt className={cn('w-24 shrink-0 font-bold sm:w-28', PART_CHIP_CLASS[w.part].split(' ').find((c) => c.startsWith('text-')))}>
                   {PART_LABEL[w.part]}
                 </dt>
-                <dd className="text-mist-300">{PART_HINT[w.part]}</dd>
+                <dd className="min-w-0 break-words text-mist-300">{PART_HINT[w.part]}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <ol className="grid gap-3 sm:grid-cols-2 lg:col-span-3">
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:col-span-3">
           {FLOW.map((s, i) => (
             <li key={s.title} className="card-chunky p-4">
               <div className="flex items-center gap-3">
@@ -131,6 +133,20 @@ export function FeatureDirectory({ overview: o, totalRules }: { overview: Learni
           desc: 'Алдартай өгүүллэгийг бүлэг бүлгээр уншина. Үг дээр дарж орчуулга, дуудлага харна.',
           stat: `${o.reading.started} эхэлсэн · ${o.reading.completed} дууссан · нийт ${o.reading.totalStories}`,
           tone: 'text-verb bg-verb/15',
+        },
+        {
+          href: '/esh',
+          title: 'ЭЕШ бэлтгэл',
+          icon: ClipboardCheck,
+          desc: 'Хугацаатай сорил өгч, алдсан асуултаа монгол тайлбартай давтаарай.',
+          tone: 'text-modifier bg-modifier/15',
+        },
+        {
+          href: '/online',
+          title: 'Онлайн анги',
+          icon: MonitorPlay,
+          desc: 'Багштай шууд хичээллэх анги, хуваарийг үзээрэй.',
+          tone: 'text-subject bg-subject/15',
         },
         {
           href: '/reading/words',
@@ -251,21 +267,21 @@ export function FeatureDirectory({ overview: o, totalRules }: { overview: Learni
   return (
     <section aria-labelledby="features-heading">
       <h2 id="features-heading" className="font-display text-xl font-extrabold text-mist-50">
-        ColorEnglish-д юу байдаг вэ?
+        Сургалтын хэсгүүд
       </h2>
-      <p className="mb-5 mt-1 text-sm text-mist-400">Бүх хэсэг, тус бүр юу хийдэг, таны одоогийн явц.</p>
-      <div className="space-y-6">
+      <p className="mb-5 mt-1 text-sm text-mist-400">Хэсгээ нээж дасгал, ахицаа хараарай.</p>
+      <div className="space-y-2">
         {groups.map((g) => (
-          <div key={g.title}>
-            <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-mist-400">
-              <g.icon className="h-4 w-4" aria-hidden /> {g.title}
-            </h3>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <details key={g.title} className="rounded-2xl border border-ink-700 px-4 open:pb-4">
+            <summary className="flex min-h-14 cursor-pointer items-center gap-3 font-display font-extrabold text-mist-100">
+              <g.icon className="h-5 w-5 text-subject" aria-hidden /> {g.title}<span className="ml-auto text-sm text-mist-400">{g.items.length}</span><ChevronDown aria-hidden size={17} className="ce-chevron" />
+            </summary>
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {g.items.map((f) => (
                 <li key={f.href}>
                   <Link
                     href={f.href}
-                    className="group flex h-full gap-3 rounded-2xl border-2 border-b-4 border-ink-700 bg-ink-800 p-4 transition-colors hover:border-brand/40 hover:bg-ink-900"
+                    className="group flex h-full gap-3 rounded-2xl border border-ink-700 bg-ink-900 p-4 transition-colors hover:border-brand/40 hover:bg-ink-900"
                   >
                     <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', f.tone)}>
                       <f.icon className="h-5 w-5" aria-hidden />
@@ -279,7 +295,7 @@ export function FeatureDirectory({ overview: o, totalRules }: { overview: Learni
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         ))}
       </div>
     </section>

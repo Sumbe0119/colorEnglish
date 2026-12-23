@@ -250,7 +250,7 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
                     aria-current={active ? 'page' : undefined}
                     title={`${item.label} — ${item.name}`}
                     className={cn(
-                      'flex min-h-12 flex-col items-center justify-center rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition-colors active:translate-y-px',
+                      'flex min-h-12 flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-colors active:translate-y-px',
                       active
                         ? 'border-brand bg-brand text-ink-950'
                         : 'border-ink-600 bg-ink-800 text-mist-100 hover:border-brand/50 hover:bg-ink-700',
@@ -267,12 +267,12 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
           </ul>
         </nav>
 
-        <h1 className="max-w-3xl font-display text-2xl font-semibold leading-tight tracking-tight text-mist-50 sm:text-3xl md:text-4xl">
+        <h1 className="ce-heading max-w-3xl">
           {headingLead} <span className="text-brand">{headingAccent}</span>
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-mist-400">{intro}</p>
+        <p className="ce-intro">{intro}</p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-ink-900 px-4 py-3">
           <ProgressPill
             icon={BookOpen}
             label="Үзсэн"
@@ -295,7 +295,7 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
           <div className="mt-5 flex flex-col gap-3 rounded-xl border border-brand/25 bg-brand/[0.06] px-4 py-3 sm:flex-row sm:items-center">
             <Crown className="hidden h-4 w-4 shrink-0 text-brand sm:block" />
             <p className="flex-1 text-xs leading-5 text-mist-300 sm:text-sm">
-              Эхний {meta.freeRuleCount} хичээл үнэгүй. Үлдсэн хичээлүүдийг VIP эрхээр, шалгалтдаа тэнцэх бүрд дарааллаар нь нээж үзнэ.
+              Эхний {meta.freeRuleCount} хичээл үнэгүй. VIP эрхтэй бол шалгалт бүрийн дараа тэнцсэнээр дараагийн хичээл нээгдэнэ.
             </p>
             <Link
               href="/billing"
@@ -315,7 +315,7 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
             <button
               type="button"
               onClick={() => void reload()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-glow transition-colors hover:bg-brand-hover"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-brand-hover"
             >
               <RotateCcw className="h-4 w-4" /> Дахин оролдох
             </button>

@@ -16,6 +16,7 @@ export const api = axios.create({
 
 function readStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
+  try {
   const fromLocal = localStorage.getItem(TOKEN_KEY);
   if (fromLocal) return fromLocal;
   // Хуучин sessionStorage → localStorage шилжүүлэлт
@@ -26,6 +27,7 @@ function readStoredToken(): string | null {
     return fromSession;
   }
   return null;
+  } catch { return null; }
 }
 
 let accessToken: string | null = readStoredToken();
@@ -33,6 +35,7 @@ let accessToken: string | null = readStoredToken();
 export function setAccessToken(token: string | null) {
   accessToken = token;
   if (typeof window !== 'undefined') {
+    try {
     if (token) {
       localStorage.setItem(TOKEN_KEY, token);
       sessionStorage.removeItem(TOKEN_KEY);
@@ -40,6 +43,7 @@ export function setAccessToken(token: string | null) {
       localStorage.removeItem(TOKEN_KEY);
       sessionStorage.removeItem(TOKEN_KEY);
     }
+    } catch { /* Private browser storage may be unavailable. */ }
   }
 }
 

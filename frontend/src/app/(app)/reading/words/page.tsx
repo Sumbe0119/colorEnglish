@@ -97,7 +97,8 @@ export default function MyReadingWordsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold text-mist-50">Цээжилсэн үгс</h1>
+      <p className="ce-kicker mb-3">Үгийн сан</p>
+      <h1 className="ce-heading">Цээжилсэн үгс</h1>
       <p className="mt-2 text-sm text-mist-400">
         Уншихдаа «Шинэ үг» дарж хадгалсан үгс энд харагдана. Нийт {words.length} үг. Өгүүллэг
         бүрийн дэргэд бататгах тоглоом тоглож болно.
@@ -110,10 +111,10 @@ export default function MyReadingWordsPage() {
       )}
 
       {words.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-dashed border-ink-600 p-8 text-center">
+        <div className="mt-8 rounded-2xl border border-ink-700 bg-ink-900 px-5 py-10 text-center">
           <BookOpen className="mx-auto mb-3 h-8 w-8 text-mist-500" />
           <p className="text-mist-400">Одоогоор хадгалсан үг байхгүй.</p>
-          <Link href="/reading" className="mt-4 inline-block text-sm text-brand hover:underline">
+          <Link href="/reading" className="ce-action mt-4 text-sm">
             Өгүүллэг унших →
           </Link>
         </div>

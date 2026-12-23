@@ -154,7 +154,7 @@ export default function PlacementTestPage() {
   return (
     <div className="min-h-screen">
       <PlacementHeader />
-      <main className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
+      <main className="ce-form-page mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
         <AnimatePresence mode="wait">
           {view === 'loading' && (
             <div key="loading" className="flex justify-center py-24">
@@ -179,7 +179,7 @@ export default function PlacementTestPage() {
                   <ClipboardCheck className="h-6 w-6 text-brand" />
                 </div>
                 <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.18em] text-brand">Түвшин тогтоох тест</p>
-                <h1 className="mt-2 font-display text-2xl font-semibold leading-tight text-mist-50 sm:text-3xl">
+                <h1 className="mt-2 ce-heading">
                   Англи хэлний түвшингээ {minutes} минутад тогтоо
                 </h1>
 

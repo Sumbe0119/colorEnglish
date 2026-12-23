@@ -178,7 +178,7 @@ export default function ProfilePage() {
             Хувийн мэдээлэл
           </div>
 
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-mist-50">
+          <h1 className="ce-heading">
             Миний профайл
           </h1>
 
@@ -190,12 +190,10 @@ export default function ProfilePage() {
       </header>
 
       {/* Profile hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-ink-700/70 bg-ink-900 shadow-2xl shadow-black/10">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/15 via-transparent to-transparent" />
-        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[22px] border border-ink-700 bg-ink-900">
 
         <div className="relative p-4 sm:p-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             {/* Profile */}
             <div className="flex min-w-0 items-center gap-3 sm:gap-4">
               <div className="relative shrink-0">
@@ -268,7 +266,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-2 lg:min-w-[360px]">
+            <div className="grid grid-cols-1 gap-2 min-[450px]:grid-cols-3 xl:min-w-[360px]">
               <div className="min-w-0 rounded-xl border border-ink-700/70 bg-ink-950/30 px-3 py-2.5">
                 <p className="truncate text-[10px] text-mist-500">
                   Түвшин
@@ -635,7 +633,7 @@ export default function ProfilePage() {
 
       {/* Motivation */}
       {profile.motivationNote && (
-        <article className="relative overflow-hidden rounded-2xl border border-brand/15 bg-gradient-to-br from-brand/10 to-ink-900 p-4 lg:col-span-12">
+        <article className="relative overflow-hidden rounded-2xl border border-brand/15 bg-brand/5 p-4 lg:col-span-12">
           <Sparkles className="absolute -right-2 -top-2 h-16 w-16 text-brand/5" />
 
           <div className="relative flex items-start gap-3">

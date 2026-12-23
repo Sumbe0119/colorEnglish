@@ -16,6 +16,8 @@ import {
   Headphones,
   LayoutDashboard,
   Library,
+  FileCheck2,
+  MonitorPlay,
   Palette,
   Puzzle,
   Settings,
@@ -59,7 +61,7 @@ export const GAME_LINKS: NavLink[] = [
   { href: "/tug-of-war", label: "Олс татах", icon: Swords, isActive: startsWith("/tug-of-war") },
   { href: "/draw-guess", label: "Зураг таах", icon: Palette, isActive: startsWith("/draw-guess") },
   { href: "/listening", label: "Сонсох", icon: Headphones, isActive: startsWith("/listening") },
-  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, isActive: startsWith("/leaderboard") },
+  { href: "/leaderboard", label: "Тэргүүлэгчид", icon: Trophy, isActive: startsWith("/leaderboard") },
 ];
 
 const DISCOVER_LINKS: NavLink[] = [
@@ -80,6 +82,8 @@ const NAV: NavItem[] = [
     isActive: (p) => startsWith("/reading")(p) && !p.startsWith("/reading/words"),
   },
   { kind: "link", href: "/reading/words", label: "Цээжилсэн үгс", icon: Library, isActive: startsWith("/reading/words") },
+  { kind: "link", href: "/esh", label: "ЭЕШ бэлтгэл", icon: FileCheck2, isActive: startsWith("/esh") },
+  { kind: "link", href: "/online", label: "Онлайн анги", icon: MonitorPlay, isActive: startsWith("/online") },
   { kind: "group", id: "games", label: "Тоглоомууд", icon: Gamepad2, links: GAME_LINKS },
   { kind: "group", id: "discover", label: "Өөрийгөө таних", icon: Sparkles, links: DISCOVER_LINKS },
   { kind: "link", href: "/profile", label: "Профайл", icon: UserRound, isActive: startsWith("/profile"), auth: true },
@@ -90,8 +94,8 @@ const ADMIN_LINK: NavLink = { href: "/admin", label: "Admin", icon: Settings, is
 const itemClass = (active: boolean, nested = false) =>
   cn(
     "flex items-center gap-3 rounded-xl px-3 text-sm transition-colors",
-    nested ? "py-2" : "py-2.5",
-    active ? "bg-brand/20 text-brand shadow-glow" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50",
+    nested ? "min-h-11 py-2" : "min-h-11 py-2.5",
+    active ? "bg-brand/10 font-bold text-subject" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50",
   );
 
 function NavLinkItem({ link, pathname, nested, onNavigate }: { link: NavLink; pathname: string; nested?: boolean; onNavigate?: () => void }) {

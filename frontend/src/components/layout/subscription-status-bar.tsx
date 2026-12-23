@@ -12,7 +12,7 @@ export function SubscriptionStatusBar() {
   const [sub, setSub] = useState<SubscriptionMe | null>(null);
 
   useEffect(() => {
-    if (pathname.startsWith("/billing")) return;
+    if (pathname.startsWith("/billing") || pathname === "/dashboard") return;
     let cancelled = false;
     getSubscriptionMe()
       .then((data) => {
@@ -26,7 +26,7 @@ export function SubscriptionStatusBar() {
     };
   }, [pathname]);
 
-  if (pathname.startsWith("/billing") || !sub) return null;
+  if (pathname.startsWith("/billing") || pathname === "/dashboard" || !sub) return null;
 
   return (
     <div className="hidden border-t border-ink-600/60 lg:block lg:border-t-0">
@@ -35,7 +35,7 @@ export function SubscriptionStatusBar() {
           <p className="text-[10px] font-medium uppercase tracking-wide text-mist-500">Одоогийн төлөв</p>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="font-display text-sm font-semibold text-mist-50">
-              {sub.staffAccess ? "Admin эрх" : sub.isPro ? "VIP идэвхтэй" : "Free"}
+              {sub.staffAccess ? "Удирдах эрх" : sub.isPro ? "VIP идэвхтэй" : "Үнэгүй багц"}
             </p>
             {sub.isPro && !sub.staffAccess && sub.expiresAt && (
               <p className="text-xs text-mist-300">
@@ -54,7 +54,7 @@ export function SubscriptionStatusBar() {
               Admin
             </span>
           ) : sub.isPro ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow-glow ring-1 ring-brand/40">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-ink-950 ring-1 ring-brand/40">
               <Sparkles className="h-3.5 w-3.5" /> VIP
             </span>
           ) : (

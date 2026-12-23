@@ -224,16 +224,11 @@ export class SubscriptionsService implements OnModuleInit, OnModuleDestroy {
       },
     ] as const;
 
-    for (const plan of vipDefaults) {
-      const existing = await this.prisma.pricingPlan.findUnique({
-        where: { code: plan.code },
-      });
-      if (!existing) {
-        await this.prisma.pricingPlan.create({
-          data: { ...plan, isActive: true },
-        });
-      }
-    }
+    // Concurrent plan requests must preserve prices already edited by staff.
+    await this.prisma.pricingPlan.createMany({
+      data: vipDefaults.map((plan) => ({ ...plan, isActive: true })),
+      skipDuplicates: true,
+    });
 
     // Хуучин Pro багцуудыг публик жагсаалтаас хасна (legacy)
     await this.prisma.pricingPlan.updateMany({
@@ -946,8 +941,8 @@ export class SubscriptionsService implements OnModuleInit, OnModuleDestroy {
 
   /** @deprecated — mock only for local without QPay */
   async upgradeMock(userId: string) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new BadRequestException('Mock upgrade production дээр унтраасан');
+    if (!['development', 'test'].includes(process.env.NODE_ENV ?? '') || process.env.ENABLE_MOCK_UPGRADE !== 'true') {
+      throw new BadRequestException('Туршилтын эрх идэвхгүй байна');
     }
     const now = new Date();
     const expiresAt = new Date(now);

@@ -41,16 +41,16 @@ export function SiteHeader() {
 /** Дэд хуудасны жижиг замчлал — h1 нь энд (хэсгүүд өөрсдөө h2 гарчигтай) */
 export function SitePageTitle({ title }: { title: string }) {
   return (
-    <nav aria-label="Замчлал" className="mx-auto max-w-6xl px-6 pt-8">
+    <nav aria-label="Замчлал" className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
       <ol className="flex items-center gap-2 text-sm text-mist-400">
         <li>
-          <Link href="/" className="hover:text-mist-50">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-mist-50">
             Нүүр
           </Link>
         </li>
         <li aria-hidden>/</li>
         <li>
-          <h1 className="font-bold text-mist-100">{title}</h1>
+          <h1 aria-current="page" className="font-bold text-mist-100">{title}</h1>
         </li>
       </ol>
     </nav>

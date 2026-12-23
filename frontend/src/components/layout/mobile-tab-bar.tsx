@@ -55,7 +55,7 @@ function TabItem({
     <>
       <span
         className={cn(
-          "flex h-8 w-12 items-center justify-center rounded-full transition-colors",
+          "flex h-8 w-12 items-center justify-center rounded-xl transition-colors motion-safe:group-active:scale-95",
           active ? "bg-brand/15 text-brand" : "text-mist-400 group-hover:text-mist-100",
         )}
       >
@@ -100,7 +100,7 @@ export function MobileTabBar() {
     <>
       <nav
         aria-label="Доод цэс"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-600/80 bg-ink-900/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-600/80 bg-ink-900 pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <div className="mx-auto flex max-w-lg items-stretch px-1">
           {user ? (
@@ -131,6 +131,12 @@ export function MobileTabBar() {
             onClick={() => setGamesOpen(false)}
           >
             <motion.div
+              drag="y"
+              dragConstraints={{top:0,bottom:0}}
+              dragElastic={{top:0,bottom:0.35}}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 90 || info.velocity.y > 550) setGamesOpen(false);
+              }}
               role="dialog"
               aria-modal="true"
               aria-label="Тоглоомууд"
@@ -138,10 +144,10 @@ export function MobileTabBar() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
-              className="w-full rounded-t-3xl border-t border-ink-600/80 bg-ink-900 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+              className="max-h-[90dvh] overflow-y-auto overscroll-contain w-full rounded-t-3xl border-t border-ink-600/80 bg-ink-900 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink-600" aria-hidden />
+              <div className="touch-none mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink-600" aria-hidden />
               <div className="mb-2 flex items-center justify-between">
                 <p className="font-display text-lg font-extrabold text-mist-50">Тоглоомууд</p>
                 <button

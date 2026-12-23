@@ -441,7 +441,7 @@ export default function ReadingChapterPage() {
                       startFrom(resumeAt > 0 ? resumeAt : currentPage.start);
                     }
                   }}
-                  className="relative mx-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-neutral-950 shadow-[0_8px_24px_-6px_rgba(249,115,22,0.7)] transition-all duration-200 hover:scale-105 hover:shadow-[0_10px_30px_-6px_rgba(249,115,22,0.85)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+                  className="relative mx-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-orange-400 text-neutral-950 transition-transform duration-200 motion-safe:hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
                   aria-label={playing ? 'Түр зогсоох' : 'Унших'}
                   title={playing ? 'Түр зогсоох' : 'Унших'}
                 >

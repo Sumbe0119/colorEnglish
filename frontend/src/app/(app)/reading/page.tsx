@@ -87,21 +87,21 @@ export default function ReadingListPage() {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-mist-50 md:text-3xl">
-            Унших өгүүллэг
+          <h1 className="ce-heading">
+            Өгүүллэгийн сан
           </h1>
           <p className="mt-2 text-sm text-mist-400">
             {!locked
-              ? 'Өгүүллэг нээлттэй. Бүлэг бүрийг VIP эсвэл админ unlock-оор уншина.'
+              ? 'Түвшнээ сонгоод уншиж эхлээрэй. Үнэгүй бүлгүүдийг шууд нээж болно.'
               : hasVip
-                ? 'Өгүүллэгүүд түр хаалттай. 9 сарын 14-ний 15:00 цагт дахин нээгдэнэ.'
+                ? 'Өгүүллэгийн сан түр хаалттай байна.'
                 : 'Өгүүллэг унших эрх зөвхөн VIP багцтай хэрэглэгчдэд нээлттэй.'}
           </p>
         </div>
         {!isPro && (
           <Link
             href={user ? '/billing' : '/login?next=/billing'}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink-950 hover:bg-brand-hover"
           >
             <Sparkles className="h-4 w-4" />
             VIP нээх
@@ -136,7 +136,7 @@ export default function ReadingListPage() {
           )}
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-3 lg:gap-5 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-[repeat(auto-fill,minmax(min(100%,155px),1fr))] gap-4 sm:grid-cols-3 xl:grid-cols-4">
           {stories.map((story) => {
             const access = accessMap.get(story.id);
             const comingSoon = !!story.isComingSoon;
@@ -154,7 +154,7 @@ export default function ReadingListPage() {
                 ? `/reading/${access.practiceStoryId}/practice`
                 : `/reading/${story.id}`;
 
-            const cardClass = `group flex flex-col overflow-hidden rounded-2xl border bg-ink-900 text-left shadow-card transition-all ${
+            const cardClass = `group flex flex-col overflow-hidden rounded-2xl border bg-ink-900 text-left transition-colors ${
               comingSoonBlocked
                 ? 'cursor-default border-ink-600'
                 : gamesBlocked
@@ -200,7 +200,7 @@ export default function ReadingListPage() {
                       />
                     </>
                   ) : (
-                    <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand/20 via-ink-800 to-ink-950 p-4">
+                    <div className="flex h-full flex-col items-center justify-center gap-2 bg-brand/10 p-4">
                       <BookOpen className="h-8 w-8 text-brand/70" />
                       <p className="line-clamp-2 text-center font-display text-sm font-semibold text-mist-200">
                         {story.title}

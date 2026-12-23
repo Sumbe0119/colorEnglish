@@ -1,3 +1,4 @@
+import { allowedOrigins } from '../origins';
 // backend/src/type-rush/type-rush.gateway.ts
 // Socket.IO gateway: /type-rush namespace, path /api/socket.io.
 // Холболт: JWT access token (handshake.auth.token) байвал token + төхөөрөмжийн session шалгалт давна (буруу бол татгалзана);
@@ -34,7 +35,7 @@ const GAME = GameKind.TYPE_RUSH;
 @WebSocketGateway({
   namespace: '/type-rush',
   path: '/api/socket.io',
-  cors: { origin: true, credentials: true },
+  cors: { origin: allowedOrigins(process.env.NODE_ENV, process.env.CORS_ORIGINS), credentials: true },
 })
 export class TypeRushGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleInit, OnModuleDestroy

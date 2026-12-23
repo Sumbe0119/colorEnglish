@@ -170,7 +170,7 @@ export default function ReadingStoryOverviewPage() {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand/30 via-ink-900 to-ink-950 p-3 text-center">
+            <div className="flex h-full flex-col items-center justify-center gap-2 bg-brand/10 p-3 text-center">
               <BookOpen className="h-7 w-7 text-brand sm:h-9 sm:w-9" />
 
               <p className="line-clamp-4 font-display text-[10px] font-semibold leading-4 text-mist-100 sm:text-xs sm:leading-5">
@@ -192,7 +192,7 @@ export default function ReadingStoryOverviewPage() {
             Унших зохиол
           </p>
 
-          <h1 className="mt-1.5 line-clamp-2 font-display text-lg font-semibold leading-tight text-mist-50 sm:text-2xl">
+          <h1 className="mt-1.5 break-words font-display text-lg font-extrabold leading-tight text-mist-50 sm:text-2xl">
             {story.title}
           </h1>
 
@@ -366,7 +366,7 @@ export default function ReadingStoryOverviewPage() {
           {firstChapter ? (
             <Link
               href={`/reading/${story.id}/read/${firstChapter.id}`}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand/80 py-3 text-sm font-semibold text-ink-950 shadow-md shadow-brand/15 transition hover:brightness-110"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-hover py-3 text-sm font-semibold text-ink-950 shadow-md shadow-brand/15 transition hover:brightness-110"
             >
               <BookOpen className="h-4 w-4" />
               Уншиж эхлэх

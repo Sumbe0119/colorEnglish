@@ -10,6 +10,8 @@ import {
   Headphones,
   Keyboard,
   Library,
+  FileCheck2,
+  MonitorPlay,
   Puzzle,
   Route,
   Sparkles,
@@ -41,6 +43,8 @@ export const HOME_NAV_GROUPS: HomeNavGroup[] = [
       { href: "/listening", label: "Сонсох дасгал", desc: "Бодит ярианы богино бичлэг", icon: Headphones },
       { href: "/rule", label: "Дүрмийн хичээл", desc: "A1–C1, монгол тайлбартай", icon: GraduationCap },
       { href: "/reading/words", label: "Цээжилсэн үгс", desc: "Хадгалсан үгээ давтах", icon: Library },
+      { href: "/esh", label: "ЭЕШ бэлтгэл", desc: "Англи хэлний сорил, монгол тайлбар", icon: FileCheck2 },
+      { href: "/online", label: "Online анги", desc: "Багштай шууд хичээллэх анги", icon: MonitorPlay },
     ],
   },
   {

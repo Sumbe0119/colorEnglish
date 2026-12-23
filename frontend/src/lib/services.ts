@@ -1,4 +1,4 @@
-import { api, setAccessToken } from '@/lib/api';
+import { api, getAccessToken, setAccessToken } from '@/lib/api';
 import { AuthResponse, DeviceSession, RegisterResponse, SessionLimits, User } from '@/types/auth';
 import { getDeviceId } from '@/lib/device';
 import { DashboardData, LessonModule, LevelCode, ModuleType } from '@/types/api';
@@ -88,19 +88,20 @@ export async function restoreSession() {
   if (restorePromise) return restorePromise;
 
   restorePromise = (async () => {
-    const stored = typeof window !== 'undefined' ? localStorage.getItem('ce_access_token') ?? sessionStorage.getItem('ce_access_token') : null;
+    const stored = getAccessToken();
     if (stored) {
       setAccessToken(stored);
       try {
         const user = await getMe();
-        return { user, accessToken: stored };
+        return { user, accessToken: getAccessToken() ?? stored };
       } catch {
         // access token хүчингүй — refresh cookie оролдоно
       }
     }
 
     try {
-      const { data } = await api.post<AuthResponse>('/auth/refresh');
+      const { data } = await api.post<AuthResponse | null>('/auth/refresh?optional=1');
+      if (!data) return null;
       setAccessToken(data.accessToken);
       return data;
     } catch {

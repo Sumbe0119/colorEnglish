@@ -27,10 +27,10 @@ export function FaqSection({
   const baseId = useId();
 
   return (
-    <section id={id} className="border-t border-ink-700 bg-ink-900 px-6 py-24">
+    <section id={id} className="border-t border-ink-700 bg-ink-900 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-2xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">{eyebrow}</p>
-        <h2 className="mb-12 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">{title}</h2>
+        <p className="ce-kicker mb-3">{eyebrow}</p>
+        <h2 className="mb-7 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">{title}</h2>
 
         <div className="space-y-3">
           {items.map((item, i) => {

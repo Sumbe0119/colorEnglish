@@ -5,9 +5,9 @@ import { HOME_LEVELS } from "@/components/home/grammar-levels";
 /** A1 → C1 түвшний зам: түвшин бүрийн чадвар, дүрмийн тоо, эхний сэдвүүд */
 export function LevelPathSection() {
   return (
-    <section id="levels" className="border-t border-ink-700 bg-ink-900 px-6 py-24">
+    <section id="levels" className="border-t border-ink-700 bg-ink-900 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Түвшний зам</p>
+        <p className="ce-kicker mb-3">Түвшний зам</p>
         <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">A1-ээс C1 хүртэл алхам алхмаар</h2>
         <p className="mb-12 max-w-2xl text-pretty text-mist-300">
           Олон улсын CEFR жишгээр 5 түвшинд хуваасан. Түвшин бүр өмнөхийнхөө дээр суурилна. Хаанаас эхлэхээ мэдэхгүй бол түвшин тогтоох

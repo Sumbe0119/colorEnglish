@@ -99,7 +99,7 @@ export default function AdminTeacherApplicationsPage() {
             Багшийн CV
           </h2>
           <p className="mt-1 text-sm text-mist-400">
-            Нүүр хуудасны footer → <span className="text-mist-300">Багшаар CV илгээх</span> (/teacher-cv) формоор ирсэн хүсэлтүүд.
+            Багшаар ажиллах хүсэлтүүдийг шүүж, дэлгэрэнгүй мэдээллийг нээнэ үү.
             Мөр дээр дарж дэлгэрэнгүйг харж, төлөв/тэмдэглэл засна.
           </p>
         </div>

@@ -65,9 +65,9 @@ const MODULES: Module[] = [
 /** Сургалтын хөтөлбөр — апп доторх бодит модулиуд */
 export function CurriculumSection() {
   return (
-    <section id="curriculum" className="border-t border-ink-700 bg-ink-900 px-6 py-24">
+    <section id="curriculum" className="border-t border-ink-700 bg-ink-900 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand">Сургалтын хөтөлбөр</p>
+        <p className="ce-kicker mb-3">Сургалтын хөтөлбөр</p>
         <h2 className="mb-4 text-balance font-display text-3xl font-extrabold text-mist-50 md:text-4xl">
           Унших, сонсох, дүрэм, үгийн сан — нэг дор
         </h2>

@@ -1,0 +1,79 @@
+/* Shared layout for learning routes and administration. */
+details[open] > summary .ce-chevron { transform: rotate(180deg); }
+.ce-workspace, .ce-admin {
+  scroll-padding-block: 1rem 6rem;
+  scrollbar-gutter: stable;
+}
+:where(.ce-workspace,.ce-admin,.ce-form-page) h1 {
+  font-weight: 800;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ce-heading {
+  font-family: Nunito, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.45vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: rgb(var(--c-mist-50));
+}
+.ce-intro {
+  max-width: 64ch;
+  margin-top: .65rem;
+  color: rgb(var(--c-mist-300));
+  line-height: 1.65;
+  font-size: .9375rem;
+}
+.ce-workspace [role=tablist] [role=tab] {
+  min-height: 44px;
+  font-weight: 700;
+}
+.ce-workspace [role=tab][aria-selected=true] {
+  color: rgb(var(--c-ink-950));
+  background-color: rgb(var(--c-brand));
+}
+.ce-admin :is(h1,h2) {
+  font-weight: 800;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.ce-admin :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea) {
+  max-width:100%;
+  min-height:44px;
+  border-radius: .75rem;
+}
+.ce-admin :is(input,textarea,select):focus-visible {
+  outline: 2px solid rgb(var(--c-brand));
+  outline-offset: 2px;
+}
+.ce-admin table {
+  font-variant-numeric: tabular-nums;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.ce-admin th {
+  background-color: rgb(var(--c-ink-800));
+  font-weight: 700;
+  color: rgb(var(--c-mist-200));
+  padding-block: .95rem;
+  white-space: nowrap;
+}
+.ce-admin tbody tr:nth-child(even) { background: rgb(var(--c-ink-900)); }
+.ce-admin tbody tr:is(:hover,:focus-within) { background: rgb(var(--c-brand) / .08); }
+.ce-admin td { padding-block: .875rem; border-top: 1px solid rgb(var(--c-ink-700)); }
+.ce-admin :is(td,th):first-child { padding-left: 1rem; }
+.ce-admin div:has(> table) { overflow-x:auto; overscroll-behavior-inline: contain; }
+.ce-admin button:not([role=switch]) { min-height: 40px; }
+.ce-admin :where(form,section,fieldset,article) { min-width:0; }
+@media(max-width:639px) {
+  .ce-admin :is(h1,h2) { text-wrap:pretty; }
+  .ce-admin :is(td,th) { padding-inline:.875rem; }
+  .ce-admin :is(button,a) { overflow-wrap:anywhere; }
+  .ce-admin button:not([role=switch]) { min-height:44px; }
+  .ce-workspace,.ce-admin { scrollbar-gutter:auto; }
+  .ce-workspace .ce-heading { font-size:1.5rem; }
+  .ce-workspace .ce-intro { font-size:.875rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ce-workspace [role=tab], .ce-admin tbody tr { transition: background-color .16s ease, color .16s ease; }
+}

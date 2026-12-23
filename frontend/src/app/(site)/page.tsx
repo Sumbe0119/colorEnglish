@@ -3,7 +3,7 @@
 // Тоглоом, түвшний зам, суралцах арга барил, FAQ нь тусдаа хуудсанд (header / footer цэсээр) — app/(site)/*
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileCheck2 } from "lucide-react";
 import { CurriculumSection } from "@/components/home/curriculum-section";
 import { HeroSentenceDemo } from "@/components/home/hero-sentence-demo";
 import { GAME_COUNT, TOTAL_GRAMMAR_RULES } from "@/components/home/grammar-levels";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "ColorEnglish — Англи хэлийг өнгөөр нь ойлго",
 };
 
-const STAT_TILE = "flex flex-col-reverse rounded-2xl border-2 border-ink-700 bg-ink-900/80 px-3 py-3 text-center";
+const STAT_TILE = "flex flex-col-reverse justify-end px-2 py-1 text-center";
 
 const HERO_STATS = [
   { value: "5", label: "түвшин, A1-ээс C1" },
@@ -42,60 +42,34 @@ const LESSON_STEPS = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 pb-20 pt-14 lg:pb-24 lg:pt-20">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <div className="absolute -top-20 left-1/4 h-[420px] w-[620px] rounded-full bg-brand/10 blur-[120px]" />
-          <div className="absolute right-0 top-40 h-[320px] w-[420px] rounded-full bg-verb/10 blur-[120px]" />
-        </div>
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-          {/* Зүүн: гарчиг, CTA, тоон үзүүлэлт */}
-          <div className="text-center lg:text-left">
-            <h1 className="mb-6 text-balance font-display text-4xl font-extrabold leading-[1.1] text-mist-50 [overflow-wrap:break-word] sm:text-5xl lg:text-[3.5rem]">
-              Сонирхолтой <span className="text-verb">өгүүллэгүүд</span> уншиж, <span className="text-brand">өгүүлбэрийн бүтцийг</span> ойлгоно
+      <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:py-14 lg:pt-20">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.06fr] lg:gap-14">
+          <div className="min-w-0 text-center lg:text-left">
+            <p className="ce-kicker">Англи хэл · A1–C1</p>
+            <h1 className="mx-auto mt-5 max-w-xl text-balance font-display text-[clamp(2rem,5vw,3.75rem)] font-extrabold leading-[1.12] tracking-tight text-mist-50 lg:mx-0">
+              Өгүүлбэрийг <span className="text-subject">өнгөөр нь</span> ойлгоё
             </h1>
-            <p className="mx-auto mb-9 max-w-xl text-pretty text-lg leading-relaxed text-mist-300 lg:mx-0">
-              Хэн ч Англи хэлийг төгс эзэмшиж чадна. Өдөрт 10 минут, монгол тайлбартай, тоглоом шиг хичээлүүд.
+            <p className="mx-auto mt-5 max-w-md text-pretty text-base leading-7 text-mist-300 sm:text-lg lg:mx-0">
+              Өгүүллэг уншиж, үг бүр ямар үүрэгтэйг өнгөөр нь ялгаарай. Үг дээр дарж монгол тайлбарыг уншаад дуудлагыг нь сонсоорой.
             </p>
-            <PlacementHeroCta />
-            <dl className="mx-auto mt-10 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4 lg:mx-0">
-              <RegisteredUsersStat className={STAT_TILE} />
-              {HERO_STATS.map((s) => (
-                <div key={s.label} className={STAT_TILE}>
-                  <dt className="mt-0.5 text-xs leading-snug text-mist-400">{s.label}</dt>
-                  <dd className="font-display text-2xl font-extrabold tabular-nums text-mist-50">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Баруун: апп-ын дэлгэц доторх жишээ хичээл */}
-          <div className="relative mx-auto w-full max-w-[440px]">
-            <div className="rounded-[2.75rem] border-[10px] border-ink-700 bg-ink-900 p-4 shadow-2xl shadow-ink-500/40 sm:p-5">
-              {/* Хичээлийн явцын мөр */}
-              <div className="mb-5 flex items-center gap-3" aria-hidden>
-                <span className="h-4 flex-1 overflow-hidden rounded-full bg-ink-700">
-                  <span className="block h-full w-3/4 rounded-full bg-object" />
-                </span>
-                <span className="font-display text-sm font-extrabold text-object">3/4</span>
-              </div>
-              <HeroSentenceDemo bare />
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <PlacementHeroCta />
+              <Link href="/esh" className="ce-action w-full sm:w-auto"><FileCheck2 size={19} aria-hidden />ЭЕШ бэлтгэл</Link>
             </div>
-            {/* Хөвөгч chip-үүд — доорх хэсгүүдэд дэлгэрэнгүй бий тул чимэглэл */}
-            <span
-              aria-hidden
-              className="absolute -left-8 -top-5 hidden rotate-[-6deg] rounded-2xl border-2 border-b-4 border-modifier/50 bg-ink-900 px-3 py-2 font-display text-sm font-extrabold text-modifier sm:block"
-            >
-              🏆 Leaderboard
-            </span>
-            <span
-              aria-hidden
-              className="absolute -bottom-5 -right-6 hidden rotate-[5deg] rounded-2xl border-2 border-b-4 border-object/50 bg-ink-900 px-3 py-2 font-display text-sm font-extrabold text-object sm:block"
-            >
-              🔊 Дуудлагатай
-            </span>
+          </div>
+          <div className="mx-auto w-full min-w-0 max-w-xl rounded-[24px] border border-ink-600 bg-ink-900 p-4 shadow-card sm:p-7">
+            <HeroSentenceDemo bare />
           </div>
         </div>
+        <dl className="mt-10 grid grid-cols-2 gap-y-5 border-y border-ink-700 py-6 sm:grid-cols-4 sm:divide-x sm:divide-ink-700 lg:mt-16">
+          <RegisteredUsersStat className={STAT_TILE} />
+          {HERO_STATS.map((s) => (
+            <div key={s.label} className={STAT_TILE}>
+              <dt className="mt-0.5 text-xs leading-snug text-mist-400">{s.label}</dt>
+              <dd className="font-display text-2xl font-extrabold tabular-nums text-mist-50">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Сургалтын хөтөлбөр — Reading / Listening / Grammar / Vocabulary */}

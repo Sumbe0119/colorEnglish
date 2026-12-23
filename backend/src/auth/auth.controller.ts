@@ -136,6 +136,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async refresh(@Req() req: any, @Res({ passthrough: true }) res: Response) {
     const token = req.cookies?.[REFRESH_COOKIE];
+    if (!token && req.query?.optional === '1') return null;
     if (!token) {
       // passthrough: true үед res.json() буцааж болохгүй — Nest Response-ийг дахин serialize хийнэ
       throw new UnauthorizedException('Refresh token олдсонгүй');

@@ -29,7 +29,7 @@ export function GettingStarted({ overview }: { overview: LearningOverview }) {
   const firstOpen = steps.find((s) => !s.done)?.id;
 
   return (
-    <section aria-labelledby="start-heading" className="card-chunky p-5 sm:p-6">
+    <section aria-labelledby="start-heading" className="border-b border-ink-700 pb-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="start-heading" className="font-display text-xl font-extrabold text-mist-50">
@@ -53,13 +53,15 @@ export function GettingStarted({ overview }: { overview: LearningOverview }) {
           </div>
         </div>
       </div>
-      <ol className="space-y-2">
+      <details>
+        <summary className="cursor-pointer py-3 text-sm font-bold text-subject">Эхлэх алхмууд · {required.length - doneCount} үлдсэн</summary>
+        <ol className="space-y-2">
         {steps.map((s, i) => (
           <li
             key={s.id}
             className={cn(
-              'flex flex-col gap-3 rounded-2xl border-2 p-4 sm:flex-row sm:items-center',
-              s.id === firstOpen ? 'border-brand/50 bg-brand/5' : 'border-ink-700 bg-ink-900/60',
+              'flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center',
+              s.id === firstOpen ? 'border-brand/50 bg-brand/5' : 'border-transparent border-b-ink-700',
             )}
           >
             <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -92,6 +94,7 @@ export function GettingStarted({ overview }: { overview: LearningOverview }) {
           </li>
         ))}
       </ol>
+      </details>
     </section>
   );
 }
@@ -138,7 +141,7 @@ export function TodayPlan({ overview, className }: { overview: LearningOverview;
   ];
 
   return (
-    <section aria-labelledby="today-heading" className={cn('card-chunky p-5 sm:p-6', className)}>
+    <section aria-labelledby="today-heading" className={cn('min-w-0 rounded-2xl border border-ink-700 bg-ink-900 p-3 sm:p-6', className)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 id="today-heading" className="font-display text-xl font-extrabold text-mist-50">
           Өнөөдрийн {goal} минут
@@ -158,13 +161,13 @@ export function TodayPlan({ overview, className }: { overview: LearningOverview;
           <li key={t.title}>
             <Link
               href={t.href}
-              className="group flex items-center gap-4 rounded-2xl border-2 border-ink-700 bg-ink-900/60 p-3.5 transition-colors hover:border-brand/40 hover:bg-ink-900"
+              className="group flex min-w-0 items-center gap-2 rounded-xl border border-ink-700 bg-ink-800 p-2.5 sm:gap-4 sm:p-3.5 transition-colors hover:border-brand/40 hover:bg-ink-900"
             >
               <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', t.tone)}>
                 <t.icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold text-mist-50">{t.title}</span>
+                <span className="block break-words font-bold text-mist-50">{t.title}</span>
                 <span className="block text-sm text-mist-400">{t.detail}</span>
               </span>
               <span className="hidden shrink-0 text-xs font-bold text-mist-400 sm:inline">≈{part} мин</span>
@@ -249,7 +252,7 @@ export function LevelPath({ overview, levels }: { overview: LearningOverview; le
           Дүрмийн хичээл 5 түвшинтэй. Хичээл бүрийн шалгалтад 75%-иас дээш авбал тэнцэж, дараагийнх нь нээгдэнэ.
         </p>
       </div>
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
         {levels.map((l) => {
           const slug = l.code.toLowerCase() as keyof typeof GRAMMAR_LEVEL_HREF;
           const g = overview.grammar.find((x) => x.level === slug);
@@ -262,23 +265,23 @@ export function LevelPath({ overview, levels }: { overview: LearningOverview; le
               <Link
                 href={l.href}
                 className={cn(
-                  'flex h-full flex-col rounded-2xl border-2 border-b-4 p-4 transition-colors hover:bg-ink-900',
+                  'flex h-full flex-col rounded-2xl border p-4 transition-colors hover:border-brand hover:bg-ink-900',
                   isRec ? 'border-brand/60 bg-brand/5' : 'border-ink-700 bg-ink-800',
                 )}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-2xl font-extrabold text-mist-50">{l.code}</span>
                   {isRec && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold text-ink-950">Танд</span>}
                   {!isRec && pct === 100 && <CheckCircle2 className="h-5 w-5 text-success" aria-label="Дууссан" />}
                 </div>
                 <p className="mt-0.5 text-sm font-bold text-mist-200">{l.name}</p>
-                <p className="mt-2 line-clamp-2 flex-1 text-xs text-mist-400">{l.topics.join(', ')}…</p>
+                <p className="mt-2 hidden flex-1 text-xs text-mist-400 sm:line-clamp-2">{l.topics.join(', ')}…</p>
                 <div className="mt-3">
                   <div className="h-1.5 overflow-hidden rounded-full bg-ink-700" aria-hidden>
                     <div className="h-full rounded-full bg-success" style={{ width: `${pct}%` }} />
                   </div>
-                  <p className="mt-1 text-[11px] font-bold text-mist-400">
-                    {passed}/{total} хичээл
+                  <p className="mt-1 text-xs font-bold text-mist-400">
+                    {passed}/{total} хичээл · {pct}%
                   </p>
                 </div>
               </Link>

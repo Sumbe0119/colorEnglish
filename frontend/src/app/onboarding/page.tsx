@@ -329,7 +329,7 @@ export default function OnboardingPage() {
             {/* Step: Goals */}
             {!showSavePanel && step === "goals" && (
               <motion.div key="goals" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h1 className="mb-1 font-display text-2xl font-semibold text-mist-50">Яагаад сурах гэж байна вэ?</h1>
+                <h1 className="mb-1 ce-heading">Яагаад сурах гэж байна вэ?</h1>
                 <p className="mb-7 text-sm text-mist-400">Хэд хэдэн зорилго сонгож болно</p>
                 <div className="grid grid-cols-2 gap-3">
                   {GOALS.map((g) => {
@@ -364,7 +364,7 @@ export default function OnboardingPage() {
             {/* Step: Level */}
             {!showSavePanel && step === "level" && (
               <motion.div key="level" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h1 className="mb-1 font-display text-2xl font-semibold text-mist-50">Одоогийн түвшингөө тодорхойл</h1>
+                <h1 className="mb-1 ce-heading">Одоогийн түвшингөө тодорхойл</h1>
                 <p className="mb-7 text-sm text-mist-400">Санаа зовох хэрэггүй — дараа нь шалгалтаар дахин тогтооно</p>
                 <div className="space-y-3">
                   {LEVELS.map((l) => (
@@ -399,7 +399,7 @@ export default function OnboardingPage() {
             {/* Step: Daily goal */}
             {!showSavePanel && step === "time" && (
               <motion.div key="time" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h1 className="mb-1 font-display text-2xl font-semibold text-mist-50">Өдөрт хэдэн минут зориулах вэ?</h1>
+                <h1 className="mb-1 ce-heading">Өдөрт хэдэн минут зориулах вэ?</h1>
                 <p className="mb-10 text-sm text-mist-400">Тогтвортой байх нь хамгийн чухал — өдөрт 30 минут хангалттай</p>
                 <div className="flex flex-col items-center gap-6">
                   <div className="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-brand/20 bg-ink-800">
@@ -500,7 +500,7 @@ export default function OnboardingPage() {
               <motion.div key="register" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 {user ? (
                   <div className="flex flex-col items-center py-10 text-center">
-                    <h1 className="font-display text-2xl font-semibold text-mist-50">Бүртгэл тань үүслээ</h1>
+                    <h1 className="ce-heading">Бүртгэл тань үүслээ</h1>
                     <p className="mt-2 text-sm text-mist-400">Хариултуудаа профайлдаа хадгалаад үр дүнгээ хараарай</p>
                     <Button onClick={() => submitCurrent()} disabled={!currentPayload()} className="mt-8 w-full gap-2">
                       Хариултаа хадгалах <ChevronRight className="h-4 w-4" />
@@ -550,7 +550,7 @@ export default function OnboardingPage() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-success/15">
                     <CheckCircle2 className="h-7 w-7 text-success" />
                   </span>
-                  <h1 className="mt-5 font-display text-2xl font-semibold text-mist-50">Суралцах арга барил, зан чанар тань тодорхойлогдлоо</h1>
+                  <h1 className="mt-5 ce-heading">Суралцах арга барил, зан чанар тань тодорхойлогдлоо</h1>
                   <p className="mt-2 max-w-sm text-sm leading-6 text-mist-400">
                     Хариултууд тань профайлд хадгалагдлаа. Үр дүн болон танд тохирох зөвлөмжийг профайл хэсгээс хараарай.
                   </p>

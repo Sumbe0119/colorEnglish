@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, CreditCard, GraduationCap, Headphones, Percent, Plus, Receipt, Settings, Users } from 'lucide-react';
+import { BookOpen, ClipboardCheck, CreditCard, GraduationCap, Headphones, MonitorPlay, Percent, Plus, Receipt, Settings, Users } from 'lucide-react';
 
 export const ADMIN_BROWSE_NAV = {
   href: '/admin',
@@ -42,6 +42,13 @@ export const ADMIN_MANAGE_NAV = [
     shortLabel: 'Гүйлгээ',
     icon: Receipt,
     isActive: (pathname: string) => pathname.startsWith('/admin/payments'),
+  },
+  {
+    href: '/admin/online-classes',
+    label: 'Online анги',
+    shortLabel: 'Online',
+    icon: MonitorPlay,
+    isActive: (pathname: string) => pathname.startsWith('/admin/online-classes'),
   },
   {
     href: '/admin/placement-tests',
