@@ -13,6 +13,7 @@ import type { EshExam } from '@/lib/esh/types';
 
 export const ESH_2026_A: EshExam = {
   slug: '2026-a',
+  sourceUrl: 'https://www.eec.mn/api/files/cmuax50uv003v6295c2bpb320/download',
   year: 2026,
   variant: 'А',
   subject: 'Англи хэл',

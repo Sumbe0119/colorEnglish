@@ -1,5 +1,5 @@
 // ЭЕШ 2026 · Хувилбар А · Section 4 — Reading (39–47)
-// Уншлагын эхийг бүтнээр хуулахгүй: монгол хураангуй + хариулт бүрт хэрэгтэй богино ишлэл.
+// БҮТ, 2026 А хувилбар, 6–7-р нүүр.
 import { abc } from '@/lib/esh/build';
 import type { EshSection } from '@/lib/esh/types';
 
@@ -16,12 +16,11 @@ export const READING: EshSection = {
       points: '6×1 = 6 оноо',
       passage: {
         title: 'Tweenbots',
-        sourceNote: 'Англи эх нь шалгалтын хуудасны 6-р нүүрэнд байгаа. Доор догол мөр бүрийн монгол хураангуй.',
         summaryMn: [
-          '1-р догол мөр: Нью-Йоркийн хүн ихтэй явган замаар 10 инчийн (≈25 см) инээмсэглэсэн жижигхэн робот буюу Tweenbot өнхөрч явна. Зарим хүн сонирхоно, зарим нь тоохгүй. Хүмүүс хэр тусч болохыг судалдаг нэгэн судлаач эдгээр роботыг туршилтдаа ашигладаг.',
-          '2-р догол мөр: Туршилтын санаачлагч нь Кэйси Кинзер. Робот зөвхөн явган зорчигчдын тусламжтай л хотоор чиглэлээ олж (navigate), зорьсон газартаа хүрнэ. Картон, дугуй, дугуй эргүүлэх төхөөрөмжөөр хийсэн тул машинд дайруулах, хүүхдэд эвдүүлэх аюултай. Цорын ганц хамгаалалт нь нөхөрсөг инээмсэглэл. Очих газрыг нь тугт бичсэн байдаг. Энэ бол хүмүүс хэр халамжтайг харуулах нийгмийн туршилт.',
-          '3-р догол мөр: Робот тогтмол хурдтай, зөвхөн шулуун явна. Гацах юм уу буруу зүг рүү явбал хажуугийн хүн л засаж өгнө. Гайхалтай нь нэг ч робот төөрөөгүй, эвдрээгүй. Бүгд зорьсон газартаа бүрэн бүтэн хүрсэн. Ихэнх хүн зөөлөн харьцаж, зарим нь бүр амьд амьтан шиг хандсан.',
-          '4-р догол мөр: Та яарч явсан ч Tweenbot-д туслахаар зогсох уу? (Уншигчид хандсан асуулт.)',
+          'Imagine the busy streets of New York City, an enormous place with millions of people. Every day, the streets are congested with people going about their daily lives. Now imagine a small robot in the middle of all of those people rolling down a busy sidewalk. Most people would not even notice the ten-inch smiling robot, called a Tweenbot, rolling along the street. This strange machine may interest some people, while others would ignore it completely. A researcher interested in studying how helpful people really are uses such robots in her experiments that take place on the streets of New York.',
+          'The Tweenbots experiment is the idea and creation of Kacie Kinzer. Kinzer’s idea was to make a robot that could navigate the city and reach its destination only if it was aided by pedestrians. Tweenbots rely on the kindness of warm-hearted strangers. Made simply of cardboard, wheels, and a device to turn the wheels, the Tweenbots face many dangers on the city streets. They could be run over by cars or smashed by careless kids. Kinzer thought her little robots might even be seen as some kind of terrorist device. The only real protection a Tweenbot has its friendly smile. In addition to that, each of Kinzer’s robots is fitted with a flag that displays instructions for the robot’s destination. The only way these robots will reach their final point is if someone lends them a hand. Tweenbots are essentially a social experiment aimed at providing people a chance to show how caring they are.',
+          'On a daily basis, people in New York City are often in a hurry to get around. However, the Tweenbots, through their inability to look after themselves, took people out of their normal routines. The people who noticed the helpless little robots were actually interested in helping the Tweenbots find their way home. Tweenbots move at a constant speed and can only go in a straight line. If one was to get stuck, or was going in the wrong direction, it would be up to strangers to free it or turn it in the right direction. Surprisingly, no Tweenbot was lost or damaged, and each one arrived at its target in good condition. In fact, most people treated the robot in a gentle manner, and some even treated it as though it were a small living being.',
+          'Even if you were in a rush to go somewhere, would you stop and help a Tweenbot successfully reach its destination?',
         ],
       },
       vocab: [
@@ -116,12 +115,15 @@ export const READING: EshSection = {
       titleMn: 'Хураангуйг уншаад хоосон зайг нөх. Хоёр үг илүү үлдэнэ.',
       points: '3×3 = 9 оноо',
       wordBank: abc('rely on', 'inability', 'lend a hand', 'direction', 'successfully'),
-      note: 'Илүү үлдэх үгс: A. rely on (өгүүлбэрт аль хэдийн орсон), D. direction.',
+      passage: {
+        title: 'Summary',
+        summaryMn: ['The Tweenbots experiment is the idea of Kacie Kinzer. Tweenbots are small machines that rely on the kindness of strangers to 45. ___ and help them reach their final destination. Surprisingly, some pedestrians took the time to stop and aid a Tweenbot. Each robot’s 46. ___ to turn means that it needs the help of people to navigate the sidewalks of New York. With a person’s help, a Tweenbot can continue in the right direction to arrive 47. ___ at its destination. This experiment shows that people are quite helpful and don’t mind being distracted from their normal routines to help a small robot in need.'],
+      },
       questions: [
         {
           id: 'q45',
           label: '45',
-          prompt: 'Tweenbots are small machines that rely on the kindness of strangers to ___ and help them reach their final destination.',
+          prompt: '45. ___',
           options: abc('rely on', 'inability', 'lend a hand', 'direction', 'successfully'),
           answer: 'C',
           topic: 'Хураангуй нөхөх — үйл үг',
@@ -132,7 +134,7 @@ export const READING: EshSection = {
         {
           id: 'q46',
           label: '46',
-          prompt: "Each robot's ___ to turn means that it needs the help of people to navigate the sidewalks of New York.",
+          prompt: '46. ___',
           options: abc('rely on', 'inability', 'lend a hand', 'direction', 'successfully'),
           answer: 'B',
           topic: 'Хураангуй нөхөх — нэр үг',
@@ -143,7 +145,7 @@ export const READING: EshSection = {
         {
           id: 'q47',
           label: '47',
-          prompt: "With a person's help, a Tweenbot can continue in the right direction to arrive ___ at its destination.",
+          prompt: '47. ___',
           options: abc('rely on', 'inability', 'lend a hand', 'direction', 'successfully'),
           answer: 'E',
           topic: 'Хураангуй нөхөх — дайвар үг',
