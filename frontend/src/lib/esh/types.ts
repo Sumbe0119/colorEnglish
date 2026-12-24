@@ -77,6 +77,7 @@ export type EshSection = {
 
 export type EshExam = {
   slug: string;
+  sourceUrl?: string;
   year: number;
   variant: string;
   subject: string;

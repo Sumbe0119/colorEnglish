@@ -16,7 +16,7 @@ export class ProfileService {
     // Onboarding-ийг дахин бөглөсөн (жишээ нь зочноор судалгаа бөглөөд нэвтэрсэн) хэрэглэгчийн
     // сурч буй түвшин, ахицыг өөрийн үнэлгээгээр дарахгүй — зөвхөн сонголтуудыг шинэчилнэ
     const alreadyOnboarded = profile.onboardingCompleted;
-    const currentLevel = alreadyOnboarded ? profile.currentLevel : (dto.selfAssessedLevel ?? 'A1');
+    const currentLevel = alreadyOnboarded || profile.placementLevel ? profile.currentLevel : (dto.selfAssessedLevel ?? 'A1');
     const learningStyle = dto.learningStyleAnswers?.length
       ? computeLearningStyle(dto.learningStyleAnswers)
       : null;

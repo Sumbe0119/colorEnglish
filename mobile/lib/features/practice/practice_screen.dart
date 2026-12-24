@@ -1,3 +1,5 @@
+import 'package:url_launcher/url_launcher.dart';
+
 import 'library_screen.dart';
 import 'esh_screen.dart';
 
@@ -156,6 +158,41 @@ class PracticeScreen extends ConsumerWidget {
                   MaterialPageRoute<void>(builder: (_) => const EshScreen()),
                 ),
               ),
+              for (final paper in const [
+                [
+                  "B",
+                  "https://www.eec.mn/api/files/cmuax544p003x6295dg3i52a2/download",
+                ],
+                [
+                  "C",
+                  "https://www.eec.mn/api/files/cmuax56vm003z62959105do7b/download",
+                ],
+                [
+                  "D",
+                  "https://www.eec.mn/api/files/cmuax59i4004162950uwj7j2v/download",
+                ],
+              ])
+                tile(
+                  Icons.picture_as_pdf_rounded,
+                  'ЭЕШ · 2026 ${paper[0]}',
+                  'БҮТ-ийн эх нээх · PDF',
+                  c.verb,
+                  onTap: () async {
+                    try {
+                      if (await launchUrl(
+                        Uri.parse(paper[1]),
+                        mode: LaunchMode.externalApplication,
+                      )) {
+                        return;
+                      }
+                    } catch (_) {}
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('PDF нээж чадсангүй')),
+                      );
+                    }
+                  },
+                ),
               const SectionTitle('Тоглоомууд'),
               const SizedBox(height: 12),
               for (final g in games)

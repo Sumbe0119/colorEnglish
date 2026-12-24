@@ -1,0 +1,2012 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "label": "1",
+      "prompt": "I made ___ biscuits this morning. Would you like to try one?",
+      "options": [
+        {
+          "key": "A",
+          "text": "a little"
+        },
+        {
+          "key": "B",
+          "text": "a lot"
+        },
+        {
+          "key": "C",
+          "text": "a few"
+        },
+        {
+          "key": "D",
+          "text": "little"
+        },
+        {
+          "key": "E",
+          "text": "much"
+        }
+      ],
+      "answer": "C",
+      "why": "Biscuits нь тоологдох олон тооны нэр үг. A few гэвэл хэдэн ширхэг байгаа бөгөөд нэгийг санал болгож болно."
+    },
+    {
+      "id": "q2",
+      "label": "2",
+      "prompt": "Golf isn’t ___ easy to learn as bowling.",
+      "options": [
+        {
+          "key": "A",
+          "text": "such"
+        },
+        {
+          "key": "B",
+          "text": "more"
+        },
+        {
+          "key": "C",
+          "text": "like"
+        },
+        {
+          "key": "D",
+          "text": "as"
+        },
+        {
+          "key": "E",
+          "text": "the same"
+        }
+      ],
+      "answer": "D",
+      "why": "Ижил түвшинд харьцуулахдаа as + тэмдэг нэр + as хэрэглэнэ. Үгүйсгэхэд эхний as-ийг so болгож болно."
+    },
+    {
+      "id": "q3",
+      "label": "3",
+      "prompt": "My sister kept telling ___ that nothing was wrong.",
+      "options": [
+        {
+          "key": "A",
+          "text": "herself"
+        },
+        {
+          "key": "B",
+          "text": "themselves"
+        },
+        {
+          "key": "C",
+          "text": "yourself"
+        },
+        {
+          "key": "D",
+          "text": "ourselves"
+        },
+        {
+          "key": "E",
+          "text": "himself"
+        }
+      ],
+      "answer": "A",
+      "why": "Үйлдэл эзэндээ буцаж байна. My sister ганц тооны эмэгтэй тул herself гэж хэлнэ."
+    },
+    {
+      "id": "q4",
+      "label": "4",
+      "prompt": "The home was ___ decorated for Christmas celebration.",
+      "options": [
+        {
+          "key": "A",
+          "text": "pretty"
+        },
+        {
+          "key": "B",
+          "text": "prettily"
+        },
+        {
+          "key": "C",
+          "text": "prettiest"
+        },
+        {
+          "key": "D",
+          "text": "prettier"
+        },
+        {
+          "key": "E",
+          "text": "more prettily"
+        }
+      ],
+      "answer": "B",
+      "why": "Decorated үйлдлийг хэрхэн хийснийг prettily буюу гоёмсгоор гэж тодотгоно. Харьцуулалт байхгүй."
+    },
+    {
+      "id": "q5",
+      "label": "5",
+      "prompt": "Sandra has wonderful taste ___ clothes.",
+      "options": [
+        {
+          "key": "A",
+          "text": "from"
+        },
+        {
+          "key": "B",
+          "text": "of"
+        },
+        {
+          "key": "C",
+          "text": "at"
+        },
+        {
+          "key": "D",
+          "text": "about"
+        },
+        {
+          "key": "E",
+          "text": "in"
+        }
+      ],
+      "answer": "E",
+      "why": "Хувцас сонгох мэдрэмжийг taste in clothes гэнэ. Сонирхол, таашаалын хүрээг in-ээр холбоно."
+    },
+    {
+      "id": "q6",
+      "label": "6",
+      "prompt": "Tina: I’m going to the cinema. Do you want to come with me?\nJohn: No, thank you. I ___ do my homework.",
+      "options": [
+        {
+          "key": "A",
+          "text": "could"
+        },
+        {
+          "key": "B",
+          "text": "would"
+        },
+        {
+          "key": "C",
+          "text": "have to"
+        },
+        {
+          "key": "D",
+          "text": "need"
+        },
+        {
+          "key": "E",
+          "text": "can"
+        }
+      ],
+      "answer": "C",
+      "why": "Кинонд явж чадахгүй байгаа шалтгаан нь гэрийн даалгавраа хийх үүрэг. Have to + үйл үг шаардлагыг илэрхийлнэ."
+    },
+    {
+      "id": "q7",
+      "label": "7",
+      "prompt": "Tina: I’m really excited about the trip to Barbados.\nMatt: This time next week, we ___ in the Caribbean!",
+      "options": [
+        {
+          "key": "A",
+          "text": "will have swum"
+        },
+        {
+          "key": "B",
+          "text": "will be swimming"
+        },
+        {
+          "key": "C",
+          "text": "swim"
+        },
+        {
+          "key": "D",
+          "text": "are swimming"
+        },
+        {
+          "key": "E",
+          "text": "will have been swimming"
+        }
+      ],
+      "answer": "B",
+      "why": "Ирэх долоо хоногийн яг энэ мөчид сэлж байх тул ирээдүйд үргэлжлэх цагийн will be + swimming хэлбэр тохирно."
+    },
+    {
+      "id": "q8",
+      "label": "8",
+      "prompt": "Alison said, “It is raining hard today.”",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alison said that it was being raining hard that day."
+        },
+        {
+          "key": "B",
+          "text": "Alison said that it is raining hard that day."
+        },
+        {
+          "key": "C",
+          "text": "Alison said that it was raining hard today."
+        },
+        {
+          "key": "D",
+          "text": "Alison said that it is raining hard today."
+        },
+        {
+          "key": "E",
+          "text": "Alison said that it was raining hard that day."
+        }
+      ],
+      "answer": "E",
+      "why": "Өнгөрсөн цагт дамжуулан ярихдаа is raining → was raining, today → that day гэж шилжүүлнэ."
+    },
+    {
+      "id": "q9",
+      "label": "9",
+      "prompt": "Hurry up and finish ___ your lunch; the TV show starts in 10 minutes.",
+      "options": [
+        {
+          "key": "A",
+          "text": "eating"
+        },
+        {
+          "key": "B",
+          "text": "be eating"
+        },
+        {
+          "key": "C",
+          "text": "to eat"
+        },
+        {
+          "key": "D",
+          "text": "to eating"
+        },
+        {
+          "key": "E",
+          "text": "eat"
+        }
+      ],
+      "answer": "A",
+      "why": "Finish-ийн дараа үйл үгийг -ing хэлбэрээр хэрэглэнэ. Finish eating гэдэг нь идэж дуусгах."
+    },
+    {
+      "id": "q10",
+      "label": "10",
+      "prompt": "Everyone in the office is contributing money for his ___ present.",
+      "options": [
+        {
+          "key": "A",
+          "text": "to leave"
+        },
+        {
+          "key": "B",
+          "text": "leaving"
+        },
+        {
+          "key": "C",
+          "text": "left"
+        },
+        {
+          "key": "D",
+          "text": "to leaving"
+        },
+        {
+          "key": "E",
+          "text": "leaves"
+        }
+      ],
+      "answer": "B",
+      "why": "Ажлаас гарч буй хүнд өгөх үдэлтийн бэлгийг leaving present гэдэг."
+    },
+    {
+      "id": "q11",
+      "label": "11",
+      "prompt": "Rose: Did you watch the film yesterday?\nKerry: No. It ___ by the time we got there.",
+      "options": [
+        {
+          "key": "A",
+          "text": "was finished"
+        },
+        {
+          "key": "B",
+          "text": "finished"
+        },
+        {
+          "key": "C",
+          "text": "was finishing"
+        },
+        {
+          "key": "D",
+          "text": "has been finishing"
+        },
+        {
+          "key": "E",
+          "text": "had finished"
+        }
+      ],
+      "answer": "E",
+      "why": "Тэднийг очихоос өмнө кино аль хэдийн дууссан тул түрүүлж болсон үйлдэлд had finished хэрэглэнэ."
+    },
+    {
+      "id": "q12",
+      "label": "12",
+      "prompt": "When we were children, we used to have a(n) ___ tablecloth in the kitchen.",
+      "options": [
+        {
+          "key": "A",
+          "text": "linen, Irish, white"
+        },
+        {
+          "key": "B",
+          "text": "linen, white, Irish"
+        },
+        {
+          "key": "C",
+          "text": "white, linen, Irish"
+        },
+        {
+          "key": "D",
+          "text": "white, Irish, linen"
+        },
+        {
+          "key": "E",
+          "text": "Irish, linen, white"
+        }
+      ],
+      "answer": "D",
+      "why": "Тэмдэг нэрсийг өнгө → гарал → материалын дарааллаар байрлуулна. White нь өнгө, Irish нь гарал, linen нь даавуу."
+    },
+    {
+      "id": "q13",
+      "label": "13",
+      "prompt": "Evan: Did you stay up late last night?\nElla: No. I ___ all day, so I went to bed early.",
+      "options": [
+        {
+          "key": "A",
+          "text": "was working"
+        },
+        {
+          "key": "B",
+          "text": "worked"
+        },
+        {
+          "key": "C",
+          "text": "had been working"
+        },
+        {
+          "key": "D",
+          "text": "have worked"
+        },
+        {
+          "key": "E",
+          "text": "would be working"
+        }
+      ],
+      "answer": "C",
+      "why": "Эрт унтахаас өмнө бүтэн өдөр үргэлжилсэн ажлыг had been working илэрхийлнэ. All day нь хугацааг онцолжээ."
+    },
+    {
+      "id": "q14",
+      "label": "14",
+      "prompt": "James: I wish I ___ at the children like that.\nFrank: Why? They were very naughty.",
+      "options": [
+        {
+          "key": "A",
+          "text": "had shouted"
+        },
+        {
+          "key": "B",
+          "text": "hadn’t shouted"
+        },
+        {
+          "key": "C",
+          "text": "have shouted"
+        },
+        {
+          "key": "D",
+          "text": "shout"
+        },
+        {
+          "key": "E",
+          "text": "would shout"
+        }
+      ],
+      "answer": "B",
+      "why": "Хүүхдүүд рүү хашхирсандаа харамсаж байна. Wish + had not + past participle нь өнгөрсөнд хийсэн үйлээ хийгээгүй болоосой гэсэн утгатай."
+    },
+    {
+      "id": "q15",
+      "label": "15",
+      "prompt": "The newest collection won’t be ready on time ___ the delivery of materials was seriously delayed.",
+      "options": [
+        {
+          "key": "A",
+          "text": "due to"
+        },
+        {
+          "key": "B",
+          "text": "due the fact"
+        },
+        {
+          "key": "C",
+          "text": "owing to"
+        },
+        {
+          "key": "D",
+          "text": "due to the fact that"
+        },
+        {
+          "key": "E",
+          "text": "because of"
+        }
+      ],
+      "answer": "D",
+      "why": "The delivery ... was delayed нь эзэн, өгүүлэхүүнтэй бүтэн өгүүлбэр. Тиймээс due to the fact that гэж холбоно."
+    },
+    {
+      "id": "q16",
+      "label": "16",
+      "prompt": "This is the hotel ___ we stayed last month.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "where"
+        },
+        {
+          "key": "C",
+          "text": "whom"
+        },
+        {
+          "key": "D",
+          "text": "who’s"
+        },
+        {
+          "key": "E",
+          "text": "whose"
+        }
+      ],
+      "answer": "B",
+      "why": "Буудал бол байрласан газар. Where нь at which гэсэн утгатай бөгөөд stayed үйлдлийн байршлыг заана."
+    },
+    {
+      "id": "q17",
+      "label": "17",
+      "options": [
+        {
+          "key": "A",
+          "text": "don’t"
+        },
+        {
+          "key": "B",
+          "text": "before"
+        },
+        {
+          "key": "C",
+          "text": "the last day"
+        },
+        {
+          "key": "D",
+          "text": "registration"
+        },
+        {
+          "key": "E",
+          "text": "paying"
+        }
+      ],
+      "answer": "E",
+      "why": "Нөхцөлийн хэсэгт don’t register байна. Үр дагаврыг you will pay a late fee гэж гүйцээнэ. Paying дангаараа өгүүлэхүүн болж чадахгүй.",
+      "segments": [
+        "If you ",
+        {
+          "text": "don’t",
+          "mark": "A"
+        },
+        " register ",
+        {
+          "text": "before",
+          "mark": "B"
+        },
+        " ",
+        {
+          "text": "the last day",
+          "mark": "C"
+        },
+        " of regular ",
+        {
+          "text": "registration",
+          "mark": "D"
+        },
+        ", you ",
+        {
+          "text": "paying",
+          "mark": "E"
+        },
+        " a late fee."
+      ]
+    },
+    {
+      "id": "q18",
+      "label": "18",
+      "options": [
+        {
+          "key": "A",
+          "text": "the practice"
+        },
+        {
+          "key": "B",
+          "text": "a foreign language"
+        },
+        {
+          "key": "C",
+          "text": "to retain"
+        },
+        {
+          "key": "D",
+          "text": "a high level"
+        },
+        {
+          "key": "E",
+          "text": "proficiency"
+        }
+      ],
+      "answer": "A",
+      "why": "It is essential to practice гэж хэлнэ. Энд хэлээр дадлага хийх үйл шаардлагатай учраас the-г to болгоно.",
+      "segments": [
+        "It is essential ",
+        {
+          "text": "the practice",
+          "mark": "A"
+        },
+        " ",
+        {
+          "text": "a foreign language",
+          "mark": "B"
+        },
+        " in order ",
+        {
+          "text": "to retain",
+          "mark": "C"
+        },
+        " ",
+        {
+          "text": "a high level",
+          "mark": "D"
+        },
+        " of ",
+        {
+          "text": "proficiency",
+          "mark": "E"
+        },
+        "."
+      ]
+    },
+    {
+      "id": "q19",
+      "label": "19",
+      "prompt": "The daughter of your sister or brother is your ___.",
+      "options": [
+        {
+          "key": "A",
+          "text": "nephew"
+        },
+        {
+          "key": "B",
+          "text": "niece"
+        },
+        {
+          "key": "C",
+          "text": "sibling"
+        },
+        {
+          "key": "D",
+          "text": "couple"
+        },
+        {
+          "key": "E",
+          "text": "aunt"
+        }
+      ],
+      "answer": "B",
+      "why": "Ах, эгч, дүүгийн охиныг niece гэнэ. Эрэгтэй хүүхдийг nephew гэдэг."
+    },
+    {
+      "id": "q20",
+      "label": "20",
+      "prompt": "A boat for taking passengers and goods across water is a ___.",
+      "options": [
+        {
+          "key": "A",
+          "text": "trolley"
+        },
+        {
+          "key": "B",
+          "text": "truck"
+        },
+        {
+          "key": "C",
+          "text": "ferry"
+        },
+        {
+          "key": "D",
+          "text": "van"
+        },
+        {
+          "key": "E",
+          "text": "train"
+        }
+      ],
+      "answer": "C",
+      "why": "Ferry нь зорчигч, ачааг усан замаар нөгөө эрэгт хүргэдэг гатлага онгоц."
+    },
+    {
+      "id": "q21",
+      "label": "21",
+      "prompt": "My trousers are a bit loose, so I bought a leather ___.",
+      "options": [
+        {
+          "key": "A",
+          "text": "key ring"
+        },
+        {
+          "key": "B",
+          "text": "wrist-band"
+        },
+        {
+          "key": "C",
+          "text": "tie"
+        },
+        {
+          "key": "D",
+          "text": "belt"
+        },
+        {
+          "key": "E",
+          "text": "cufflink"
+        }
+      ],
+      "answer": "D",
+      "why": "Өмд сул байгаа учир бүс хэрэгтэй. Leather belt гэдэг нь арьсан бүс."
+    },
+    {
+      "id": "q22",
+      "label": "22",
+      "prompt": "A ___ person arrives and does something at the expected time.",
+      "options": [
+        {
+          "key": "A",
+          "text": "reserved"
+        },
+        {
+          "key": "B",
+          "text": "trustworthy"
+        },
+        {
+          "key": "C",
+          "text": "sensitive"
+        },
+        {
+          "key": "D",
+          "text": "reliable"
+        },
+        {
+          "key": "E",
+          "text": "punctual"
+        }
+      ],
+      "answer": "E",
+      "why": "Товлосон цагтаа ирж, ажлаа цагт нь хийдэг хүнийг punctual гэнэ."
+    },
+    {
+      "id": "q23",
+      "label": "23",
+      "prompt": "Match the verb “to consume” with the synonym.",
+      "options": [
+        {
+          "key": "A",
+          "text": "to worship"
+        },
+        {
+          "key": "B",
+          "text": "to use"
+        },
+        {
+          "key": "C",
+          "text": "to establish"
+        },
+        {
+          "key": "D",
+          "text": "to allow"
+        },
+        {
+          "key": "E",
+          "text": "to crane"
+        }
+      ],
+      "answer": "B",
+      "why": "Consume нь нөөц, эрчим хүч зэргийг хэрэглэх, зарцуулах утгаар use-тэй ойролцоо."
+    },
+    {
+      "id": "q24",
+      "label": "24",
+      "prompt": "Choose the opposite of the phrase “without any doubt”.",
+      "options": [
+        {
+          "key": "A",
+          "text": "hesitantly"
+        },
+        {
+          "key": "B",
+          "text": "constantly"
+        },
+        {
+          "key": "C",
+          "text": "completely"
+        },
+        {
+          "key": "D",
+          "text": "hopefully"
+        },
+        {
+          "key": "E",
+          "text": "mistakenly"
+        }
+      ],
+      "answer": "A",
+      "why": "Without any doubt нь огт эргэлзэхгүй гэсэн утгатай. Эсрэгээрээ hesitantly гэвэл эргэлзэн тээнэгэлзэж гэсэн санаа."
+    },
+    {
+      "id": "q25",
+      "label": "25",
+      "prompt": "After all the visitors had left, she experienced a feeling of complete ___.",
+      "options": [
+        {
+          "key": "A",
+          "text": "compassion"
+        },
+        {
+          "key": "B",
+          "text": "isolation"
+        },
+        {
+          "key": "C",
+          "text": "exposure"
+        },
+        {
+          "key": "D",
+          "text": "expression"
+        },
+        {
+          "key": "E",
+          "text": "submission"
+        }
+      ],
+      "answer": "B",
+      "why": "Бүх зочин явсны дараа ганцаардаж үлдсэн мэдрэмжийг isolation буюу тусгаарлагдсан байдал илэрхийлнэ."
+    },
+    {
+      "id": "q26",
+      "label": "26",
+      "prompt": "I wouldn’t say he was brilliant, but he is ___ at his job.",
+      "options": [
+        {
+          "key": "A",
+          "text": "arrogant"
+        },
+        {
+          "key": "B",
+          "text": "desperate"
+        },
+        {
+          "key": "C",
+          "text": "competent"
+        },
+        {
+          "key": "D",
+          "text": "disrespectful"
+        },
+        {
+          "key": "E",
+          "text": "strange"
+        }
+      ],
+      "answer": "C",
+      "why": "Гойд биш ч ажлаа чаддаг гэдэг санааг competent at his job илэрхийлнэ. But нь хоёр үнэлгээг ялгаж байна."
+    },
+    {
+      "id": "q27",
+      "label": "27",
+      "prompt": "I ___ my mother very closely.",
+      "options": [
+        {
+          "key": "A",
+          "text": "admire"
+        },
+        {
+          "key": "B",
+          "text": "assemble"
+        },
+        {
+          "key": "C",
+          "text": "applause"
+        },
+        {
+          "key": "D",
+          "text": "survive"
+        },
+        {
+          "key": "E",
+          "text": "resemble"
+        }
+      ],
+      "answer": "E",
+      "why": "Resemble someone гэдэг нь хэн нэгэнтэй төстэй байх. Closely нь маш адилхан гэдгийг тодруулна."
+    },
+    {
+      "id": "q28",
+      "label": "28",
+      "prompt": "If I can’t keep up with you, I can’t ___ .",
+      "options": [
+        {
+          "key": "A",
+          "text": "visit you"
+        },
+        {
+          "key": "B",
+          "text": "keep my promise"
+        },
+        {
+          "key": "C",
+          "text": "leave early"
+        },
+        {
+          "key": "D",
+          "text": "go as fast as you"
+        },
+        {
+          "key": "E",
+          "text": "call back later"
+        }
+      ],
+      "answer": "D",
+      "why": "Keep up with гэдэг нь хурдаар хоцрохгүй дагах. Тиймээс go as fast as you гэсэн тайлбар таарна.",
+      "topic": "Keep up with"
+    },
+    {
+      "id": "q29",
+      "label": "29",
+      "prompt": "To draw up the contract is to ___ the contract.",
+      "options": [
+        {
+          "key": "A",
+          "text": "sign"
+        },
+        {
+          "key": "B",
+          "text": "prepare"
+        },
+        {
+          "key": "C",
+          "text": "look over"
+        },
+        {
+          "key": "D",
+          "text": "lose"
+        },
+        {
+          "key": "E",
+          "text": "refuse"
+        }
+      ],
+      "answer": "B",
+      "why": "Draw up a contract нь гэрээг боловсруулж бэлтгэх үйл. Гарын үсэг зурах нь дараагийн алхам.",
+      "topic": "Draw up"
+    },
+    {
+      "id": "q30",
+      "label": "30",
+      "prompt": "to face a ___ / to rise to the ___ / to take up the ___ / to pose a ___",
+      "options": [
+        {
+          "key": "A",
+          "text": "challenge"
+        },
+        {
+          "key": "B",
+          "text": "treat"
+        },
+        {
+          "key": "C",
+          "text": "behavior"
+        },
+        {
+          "key": "D",
+          "text": "course"
+        },
+        {
+          "key": "E",
+          "text": "offer"
+        }
+      ],
+      "answer": "A",
+      "why": "Face a challenge, rise to the challenge, take up the challenge, pose a challenge гэсэн дөрвөн холбоонд challenge орно."
+    },
+    {
+      "id": "q31",
+      "label": "31",
+      "prompt": "A ___ of antibiotics / of treatment / of physiotherapy",
+      "options": [
+        {
+          "key": "A",
+          "text": "package"
+        },
+        {
+          "key": "B",
+          "text": "ton"
+        },
+        {
+          "key": "C",
+          "text": "course"
+        },
+        {
+          "key": "D",
+          "text": "drop"
+        },
+        {
+          "key": "E",
+          "text": "taste"
+        }
+      ],
+      "answer": "C",
+      "why": "A course of antibiotics, treatment, physiotherapy гэдэг нь тодорхой хугацаанд хийх цуврал эмчилгээг заана."
+    },
+    {
+      "id": "q32",
+      "label": "32",
+      "prompt": "Situation: Susan was going to begin sky-diving lessons this afternoon, but she changed her mind at the last minute because of fear. Which of the following idioms best describes Susan’s action in this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "to see the light"
+        },
+        {
+          "key": "B",
+          "text": "to chicken out"
+        },
+        {
+          "key": "C",
+          "text": "to give a ring"
+        },
+        {
+          "key": "D",
+          "text": "to sweat out"
+        },
+        {
+          "key": "E",
+          "text": "to get the message"
+        }
+      ],
+      "answer": "B",
+      "why": "Айгаад эцсийн мөчид шүхрээр үсрэхээс буцжээ. Chicken out нь айснаасаа болж зориг хүрэхгүй болих гэсэн хэлц."
+    },
+    {
+      "id": "q33",
+      "label": "33",
+      "prompt": "Situation: Susan and David had a big argument last month and stopped talking to each other. Last week, Susan saw David at the train station, smiled, and asked how his job was going. David smiled back and they chatted for an hour. Which of the following idioms best describes Susan’s action in this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "to break the ice"
+        },
+        {
+          "key": "B",
+          "text": "to hit the jackpot"
+        },
+        {
+          "key": "C",
+          "text": "to get one’s goat"
+        },
+        {
+          "key": "D",
+          "text": "to call the shots"
+        },
+        {
+          "key": "E",
+          "text": "to burn up the road"
+        }
+      ],
+      "answer": "A",
+      "why": "Маргалдсанаас хойш яриагүй байсан хоёрын нэг нь түрүүлж яриа эхлүүлжээ. Break the ice нь эвгүй уур амьсгалыг арилгах."
+    },
+    {
+      "id": "q34",
+      "label": "34",
+      "prompt": "Situation: Your car has broken down and your phone battery is dead. You say to a stranger: What is the most polite request?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Can I use your phone?"
+        },
+        {
+          "key": "B",
+          "text": "Would you mind if I borrow your phone?"
+        },
+        {
+          "key": "C",
+          "text": "Hey, can I borrow your phone?"
+        },
+        {
+          "key": "D",
+          "text": "Give me your phone, please."
+        },
+        {
+          "key": "E",
+          "text": "I can’t make a call. Lend me your phone, please."
+        }
+      ],
+      "answer": "B",
+      "why": "Would you mind if ...? нь танихгүй хүнээс зөвшөөрөл хүсэх эелдэг хэлбэр. Бусад сонголт илүү шууд шаардсан өнгөтэй.",
+      "caution": "Стандарт эелдэг хэлбэрт Would you mind if I borrowed ...? гэж өнгөрсөн цаг хэрэглэвэл зохино."
+    },
+    {
+      "id": "q35",
+      "label": "35",
+      "prompt": "Woman: Have you made up your mind which painting you want yet?\nMan: Mm. I like them both, but this one’s more in my price range.\nWoman: Others are interested, but I can give you till tomorrow. Why don’t you sleep on it and let me know?\nMan: That’s a good idea. Thanks. I’ll do that. What will the man probably do to the woman’s suggestion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He’s likely to go to bed at once."
+        },
+        {
+          "key": "B",
+          "text": "He wants the cheaper of the two paintings."
+        },
+        {
+          "key": "C",
+          "text": "He’s too tired to make a final decision."
+        },
+        {
+          "key": "D",
+          "text": "He’s short of money."
+        },
+        {
+          "key": "E",
+          "text": "He’s going to take time to think about it."
+        }
+      ],
+      "answer": "E",
+      "why": "Sleep on it нь шууд унтах утгагүй. Шийдвэрээ яаралгүй бодоод маргааш хариулахыг санал болгожээ."
+    },
+    {
+      "id": "q36",
+      "label": "36",
+      "prompt": "Ella: Where have you been? I haven’t seen you for ages.\nDan: We’re just on the roller coaster. Come over and hang out with us!\nElla: ___",
+      "options": [
+        {
+          "key": "A",
+          "text": "Your comments were exactly correct."
+        },
+        {
+          "key": "B",
+          "text": "I tell you, it’s depressing."
+        },
+        {
+          "key": "C",
+          "text": "I really don’t want to talk about it."
+        },
+        {
+          "key": "D",
+          "text": "Give me a ride, then."
+        },
+        {
+          "key": "E",
+          "text": "Even if it’s raining."
+        }
+      ],
+      "answer": "D",
+      "why": "Дан хамт байхыг урьсан тул очиход хүргээд өгөхийг хүссэн Give me a ride, then хамгийн ойр хариулт.",
+      "caution": "Ярианы үргэлжлэл тодорхой бус. Урилгатай хамгийн ойр холбоотой хариуг сонгов."
+    },
+    {
+      "id": "q37",
+      "label": "37",
+      "prompt": "Woman: The author gave a great talk about his book, didn’t he?\nMan: I thought he was rather flippant in his remark, actually.\nWoman: Oh, I just thought that was his manner of speaking.\nMan: Well, his book’s so successful, I guess he doesn’t care what people think. What can be inferred from the man’s opinion about the author?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He is reluctant to the author’s book."
+        },
+        {
+          "key": "B",
+          "text": "He thinks the author attempts to be clever."
+        },
+        {
+          "key": "C",
+          "text": "He doesn’t mind the author’s manner of speaking."
+        },
+        {
+          "key": "D",
+          "text": "He thinks the author is not concerned about other people."
+        },
+        {
+          "key": "E",
+          "text": "He assumes that the author makes a few remarks on his talk."
+        }
+      ],
+      "answer": "D",
+      "why": "Зохиолч бусад хүн юу бодохыг тоодоггүй гэж эрэгтэй шууд хэлжээ. Үүнийг not concerned гэж илэрхийлсэн."
+    },
+    {
+      "id": "q38",
+      "label": "38",
+      "prompt": "Man: Is my little talk on Shakespeare’s sonnet boring you?\nWoman: Why do you think that? I’m all ears.\nMan: It looks like you’re doodling.\nWoman: I’m not doodling, I’m taking notes. What can be inferred from the dialogue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She’s listening closely to what he’s saying."
+        },
+        {
+          "key": "B",
+          "text": "She’s writing down everything he says."
+        },
+        {
+          "key": "C",
+          "text": "He thinks Shakespeare’s sonnets are dull."
+        },
+        {
+          "key": "D",
+          "text": "The talk is boring to the woman."
+        },
+        {
+          "key": "E",
+          "text": "The woman is good at doodling."
+        }
+      ],
+      "answer": "A",
+      "why": "I’m all ears нь маш анхааралтай сонсож байна гэсэн хэлц. Эмэгтэй тэмдэглэл хийж байснаа тайлбарласан."
+    },
+    {
+      "id": "q39",
+      "label": "39",
+      "prompt": "What is the main idea of this reading?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Earthships are in many different countries."
+        },
+        {
+          "key": "B",
+          "text": "Environmentalists are concerned about energy."
+        },
+        {
+          "key": "C",
+          "text": "Earthships are environmentally friendly homes."
+        },
+        {
+          "key": "D",
+          "text": "Earthships look like typical houses."
+        },
+        {
+          "key": "E",
+          "text": "Earthships save energy."
+        }
+      ],
+      "answer": "C",
+      "why": "Дахин ашигласан материал, усны хэмнэлт, нарны эрчим хүчийг нэгтгэх гол санаа нь байгальд ээлтэй сууц юм."
+    },
+    {
+      "id": "q40",
+      "label": "40",
+      "prompt": "What is the main building material of earthships?",
+      "options": [
+        {
+          "key": "A",
+          "text": "concrete"
+        },
+        {
+          "key": "B",
+          "text": "old cans and bottles"
+        },
+        {
+          "key": "C",
+          "text": "used cardboard"
+        },
+        {
+          "key": "D",
+          "text": "cement"
+        },
+        {
+          "key": "E",
+          "text": "used tires"
+        }
+      ],
+      "answer": "E",
+      "why": "Гадна ханын үндсэн материал нь шороогоор дүүргэсэн хуучин дугуй. Картон нь завсрыг нөхдөг."
+    },
+    {
+      "id": "q41",
+      "label": "41",
+      "prompt": "Why do earthships need less energy to heat and cool them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are more energy efficient."
+        },
+        {
+          "key": "B",
+          "text": "They are built into the ground."
+        },
+        {
+          "key": "C",
+          "text": "They recycle water."
+        },
+        {
+          "key": "D",
+          "text": "They are typically very small."
+        },
+        {
+          "key": "E",
+          "text": "They were made of tires."
+        }
+      ],
+      "answer": "B",
+      "why": "Сууцыг газарт шигтгэн барьснаар доторх температур тогтвортой байдаг. Иймээс халааж хөргөхөд бага эрчим хүч ордог."
+    },
+    {
+      "id": "q42",
+      "label": "42",
+      "prompt": "In an earthship, old boxes would be used to ___ .",
+      "options": [
+        {
+          "key": "A",
+          "text": "fill outside walls"
+        },
+        {
+          "key": "B",
+          "text": "recycle water"
+        },
+        {
+          "key": "C",
+          "text": "create fertilizer"
+        },
+        {
+          "key": "D",
+          "text": "build inside walls"
+        },
+        {
+          "key": "E",
+          "text": "pay utility bills"
+        }
+      ],
+      "answer": "A",
+      "why": "Хуучин хайрцгийн картоноор гадна ханын дугуйнуудын хоорондох завсрыг дүүргэдэг."
+    },
+    {
+      "id": "q43",
+      "label": "43",
+      "prompt": "One benefit of the earthship is ___ .",
+      "options": [
+        {
+          "key": "A",
+          "text": "a facing south wall"
+        },
+        {
+          "key": "B",
+          "text": "keeping the temperature"
+        },
+        {
+          "key": "C",
+          "text": "solar panels"
+        },
+        {
+          "key": "D",
+          "text": "a low electricity payment"
+        },
+        {
+          "key": "E",
+          "text": "generating electricity"
+        }
+      ],
+      "answer": "D",
+      "why": "Эрчим хүч бага хэрэглэснээр эзний төлбөр буурдаг гэж эхэд дурдсан. Энэ нь өрхөд очих санхүүгийн ашиг юм.",
+      "caution": "Нарны хавтан цахилгаан үйлдвэрлэдэг нь бас үнэн. Энд эзэнд гарах хэмнэлтийг давуу тал гэж үзэв."
+    },
+    {
+      "id": "q44",
+      "label": "44",
+      "prompt": "The phrase “environmentally friendly” in paragraph 5 is closest in meaning to",
+      "options": [
+        {
+          "key": "A",
+          "text": "made from natural products"
+        },
+        {
+          "key": "B",
+          "text": "bad for the environment"
+        },
+        {
+          "key": "C",
+          "text": "good for the environment"
+        },
+        {
+          "key": "D",
+          "text": "found throughout the environment"
+        },
+        {
+          "key": "E",
+          "text": "to make environment clean"
+        }
+      ],
+      "answer": "C",
+      "why": "Environmentally friendly гэдэг нь байгаль орчинд ээлтэй, сөрөг нөлөө багатай гэсэн утгатай."
+    },
+    {
+      "id": "q45",
+      "label": "45",
+      "prompt": "45. ___",
+      "options": [
+        {
+          "key": "A",
+          "text": "concerned"
+        },
+        {
+          "key": "B",
+          "text": "stacking"
+        },
+        {
+          "key": "C",
+          "text": "faced up to"
+        },
+        {
+          "key": "D",
+          "text": "generate"
+        },
+        {
+          "key": "E",
+          "text": "require"
+        }
+      ],
+      "answer": "A",
+      "why": "Be concerned about нь ямар нэг зүйлд санаа зовох гэсэн бүтэц. Архитектор байгаль орчинд санаа тавьдаг."
+    },
+    {
+      "id": "q46",
+      "label": "46",
+      "prompt": "46. ___",
+      "options": [
+        {
+          "key": "A",
+          "text": "concerned"
+        },
+        {
+          "key": "B",
+          "text": "stacking"
+        },
+        {
+          "key": "C",
+          "text": "faced up to"
+        },
+        {
+          "key": "D",
+          "text": "generate"
+        },
+        {
+          "key": "E",
+          "text": "require"
+        }
+      ],
+      "answer": "B",
+      "why": "By угтварын дараа -ing хэлбэр орно. Stacking old tires гэдэг нь хуучин дугуйг давхарлан өрөх."
+    },
+    {
+      "id": "q47",
+      "label": "47",
+      "prompt": "47. ___",
+      "options": [
+        {
+          "key": "A",
+          "text": "concerned"
+        },
+        {
+          "key": "B",
+          "text": "stacking"
+        },
+        {
+          "key": "C",
+          "text": "faced up to"
+        },
+        {
+          "key": "D",
+          "text": "generate"
+        },
+        {
+          "key": "E",
+          "text": "require"
+        }
+      ],
+      "answer": "D",
+      "why": "Нарны хавтан цахилгаан үйлдвэрлэдэг учраас generate electricity гэж хэлнэ."
+    },
+    {
+      "id": "p2-1a",
+      "label": "a",
+      "prompt": "(a) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "choosing"
+        },
+        {
+          "key": "2",
+          "text": "choose"
+        },
+        {
+          "key": "3",
+          "text": "choice"
+        },
+        {
+          "key": "4",
+          "text": "chosen"
+        },
+        {
+          "key": "5",
+          "text": "choosy"
+        }
+      ],
+      "answer": "2",
+      "why": "Need to-ийн дараа үйл үгийн үндсэн хэлбэр орно. Choose between нь хэд хэдэн сургалтаас сонгох гэсэн утгатай."
+    },
+    {
+      "id": "p2-1b",
+      "label": "b",
+      "prompt": "(b) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "equally"
+        },
+        {
+          "key": "2",
+          "text": "equal"
+        },
+        {
+          "key": "3",
+          "text": "equality"
+        },
+        {
+          "key": "4",
+          "text": "unequal"
+        },
+        {
+          "key": "5",
+          "text": "equalize"
+        }
+      ],
+      "answer": "2",
+      "why": "Value нэр үгийг equal тэмдэг нэр тодотгоно. Aren’t of equal value гэвэл бүгд ижил үнэ цэнтэй биш."
+    },
+    {
+      "id": "p2-1c",
+      "label": "c",
+      "prompt": "(c) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "qualifier"
+        },
+        {
+          "key": "2",
+          "text": "qualified"
+        },
+        {
+          "key": "3",
+          "text": "qualification"
+        },
+        {
+          "key": "4",
+          "text": "quality"
+        },
+        {
+          "key": "5",
+          "text": "qualify"
+        }
+      ],
+      "answer": "4",
+      "why": "Quality and value гэдэгт чанар, үнэ цэнэ гэсэн хоёр нэр үгийг зэрэгцүүлжээ."
+    },
+    {
+      "id": "p2-1d",
+      "label": "d",
+      "prompt": "(d) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "validated"
+        },
+        {
+          "key": "2",
+          "text": "valid"
+        },
+        {
+          "key": "3",
+          "text": "validate"
+        },
+        {
+          "key": "4",
+          "text": "validly"
+        },
+        {
+          "key": "5",
+          "text": "validation"
+        }
+      ],
+      "answer": "1",
+      "why": "Хөтөлбөрийг эрх бүхий байгууллага баталгаажуулдаг тул is validated by гэсэн идэвхгүй хэв орно."
+    },
+    {
+      "id": "p2-1e",
+      "label": "e",
+      "prompt": "(e) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "additionally"
+        },
+        {
+          "key": "2",
+          "text": "additive"
+        },
+        {
+          "key": "3",
+          "text": "additional"
+        },
+        {
+          "key": "4",
+          "text": "added"
+        },
+        {
+          "key": "5",
+          "text": "add"
+        }
+      ],
+      "answer": "5",
+      "why": "Can-ийн дараа үндсэн хэлбэр орно. Add extra weight нь үнэлэмжийг нэмэх гэсэн санаа."
+    },
+    {
+      "id": "p2-1f",
+      "label": "f",
+      "prompt": "(f) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "facing"
+        },
+        {
+          "key": "2",
+          "text": "facial"
+        },
+        {
+          "key": "3",
+          "text": "face"
+        },
+        {
+          "key": "4",
+          "text": "faceless"
+        },
+        {
+          "key": "5",
+          "text": "deface"
+        }
+      ],
+      "answer": "3",
+      "why": "Take something at face value гэдэг нь мэдээллийг нягтлалгүй харагдаж байгаагаар нь хүлээн авах."
+    },
+    {
+      "id": "p2-2a",
+      "label": "a",
+      "prompt": "collaboration",
+      "options": [
+        {
+          "key": "1",
+          "text": "living or lasting forever"
+        },
+        {
+          "key": "2",
+          "text": "work together"
+        },
+        {
+          "key": "3",
+          "text": "ability to read and write"
+        },
+        {
+          "key": "4",
+          "text": "additional to your need"
+        },
+        {
+          "key": "5",
+          "text": "traditional stories and culture of a group of people"
+        }
+      ],
+      "answer": "2",
+      "why": "Collaboration гэдэг нь нэг зорилгын төлөө хамтран ажиллахыг хэлнэ."
+    },
+    {
+      "id": "p2-2b",
+      "label": "b",
+      "prompt": "dispensable",
+      "options": [
+        {
+          "key": "1",
+          "text": "living or lasting forever"
+        },
+        {
+          "key": "2",
+          "text": "work together"
+        },
+        {
+          "key": "3",
+          "text": "ability to read and write"
+        },
+        {
+          "key": "4",
+          "text": "additional to your need"
+        },
+        {
+          "key": "5",
+          "text": "traditional stories and culture of a group of people"
+        }
+      ],
+      "answer": "4",
+      "why": "Dispensable гэдэг нь зайлшгүй шаардлагагүй, байхгүй байсан ч болох зүйлийг хэлнэ."
+    },
+    {
+      "id": "p2-2c",
+      "label": "c",
+      "prompt": "immortal",
+      "options": [
+        {
+          "key": "1",
+          "text": "living or lasting forever"
+        },
+        {
+          "key": "2",
+          "text": "work together"
+        },
+        {
+          "key": "3",
+          "text": "ability to read and write"
+        },
+        {
+          "key": "4",
+          "text": "additional to your need"
+        },
+        {
+          "key": "5",
+          "text": "traditional stories and culture of a group of people"
+        }
+      ],
+      "answer": "1",
+      "why": "Immortal нь үхэшгүй, мөнхөд орших гэсэн утгатай."
+    },
+    {
+      "id": "p2-2d",
+      "label": "d",
+      "prompt": "folklore",
+      "options": [
+        {
+          "key": "1",
+          "text": "living or lasting forever"
+        },
+        {
+          "key": "2",
+          "text": "work together"
+        },
+        {
+          "key": "3",
+          "text": "ability to read and write"
+        },
+        {
+          "key": "4",
+          "text": "additional to your need"
+        },
+        {
+          "key": "5",
+          "text": "traditional stories and culture of a group of people"
+        }
+      ],
+      "answer": "5",
+      "why": "Folklore нь ард түмний уламжлалт аман зохиол, домог, зан заншлыг хамарна."
+    },
+    {
+      "id": "p2-2e",
+      "label": "e",
+      "prompt": "to disturb",
+      "options": [
+        {
+          "key": "1",
+          "text": "to interrupt"
+        },
+        {
+          "key": "2",
+          "text": "to contemplate"
+        },
+        {
+          "key": "3",
+          "text": "to copy"
+        },
+        {
+          "key": "4",
+          "text": "to implement"
+        },
+        {
+          "key": "5",
+          "text": "to include"
+        }
+      ],
+      "answer": "1",
+      "why": "Disturb нь хийж буй зүйлд саад болох утгаараа interrupt-тэй ойролцоо."
+    },
+    {
+      "id": "p2-2f",
+      "label": "f",
+      "prompt": "to imitate",
+      "options": [
+        {
+          "key": "1",
+          "text": "to interrupt"
+        },
+        {
+          "key": "2",
+          "text": "to contemplate"
+        },
+        {
+          "key": "3",
+          "text": "to copy"
+        },
+        {
+          "key": "4",
+          "text": "to implement"
+        },
+        {
+          "key": "5",
+          "text": "to include"
+        }
+      ],
+      "answer": "3",
+      "why": "Imitate гэдэг нь бусдын үйлдлийг дуурайх буюу copy хийх."
+    },
+    {
+      "id": "p2-2g",
+      "label": "g",
+      "prompt": "to contain",
+      "options": [
+        {
+          "key": "1",
+          "text": "to interrupt"
+        },
+        {
+          "key": "2",
+          "text": "to contemplate"
+        },
+        {
+          "key": "3",
+          "text": "to copy"
+        },
+        {
+          "key": "4",
+          "text": "to implement"
+        },
+        {
+          "key": "5",
+          "text": "to include"
+        }
+      ],
+      "answer": "5",
+      "why": "Contain нь дотроо агуулах гэсэн утгатай. Include мөн бүрэлдэхүүндээ багтаахыг хэлнэ."
+    },
+    {
+      "id": "p2-2h",
+      "label": "h",
+      "prompt": "to meditate",
+      "options": [
+        {
+          "key": "1",
+          "text": "to interrupt"
+        },
+        {
+          "key": "2",
+          "text": "to contemplate"
+        },
+        {
+          "key": "3",
+          "text": "to copy"
+        },
+        {
+          "key": "4",
+          "text": "to implement"
+        },
+        {
+          "key": "5",
+          "text": "to include"
+        }
+      ],
+      "answer": "2",
+      "why": "Meditate гэдэг нь гүн эргэцүүлэх утгаараа contemplate-тэй ойролцоо."
+    },
+    {
+      "id": "p2-3a",
+      "label": "a",
+      "prompt": "(a) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "mild"
+        },
+        {
+          "key": "2",
+          "text": "bright"
+        },
+        {
+          "key": "3",
+          "text": "fair"
+        },
+        {
+          "key": "4",
+          "text": "severe"
+        },
+        {
+          "key": "5",
+          "text": "humid"
+        }
+      ],
+      "answer": "2",
+      "why": "Тэргэл сар тэнгэрийг гэрэлтүүлж байгаа тул гэрэлтэй, тод гэсэн bright тохирно."
+    },
+    {
+      "id": "p2-3b",
+      "label": "b",
+      "prompt": "(b) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "depends"
+        },
+        {
+          "key": "2",
+          "text": "relies"
+        },
+        {
+          "key": "3",
+          "text": "focuses"
+        },
+        {
+          "key": "4",
+          "text": "decides"
+        },
+        {
+          "key": "5",
+          "text": "concentrates"
+        }
+      ],
+      "answer": "1",
+      "why": "Depend on нь ямар нэг зүйлээс хамаарах. Гариг харагдах эсэх нь жилийн улирлаас хамаарна."
+    },
+    {
+      "id": "p2-3c",
+      "label": "c",
+      "prompt": "(c) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "display"
+        },
+        {
+          "key": "2",
+          "text": "view"
+        },
+        {
+          "key": "3",
+          "text": "sight"
+        },
+        {
+          "key": "4",
+          "text": "show"
+        },
+        {
+          "key": "5",
+          "text": "stage"
+        }
+      ],
+      "answer": "3",
+      "why": "Одод бол нүдээр харж болох гайхамшигт үзэгдэл. An amazing sight гэсэн холбоо үг тохирно."
+    },
+    {
+      "id": "p2-3d",
+      "label": "d",
+      "prompt": "(d) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "different"
+        },
+        {
+          "key": "2",
+          "text": "sure"
+        },
+        {
+          "key": "3",
+          "text": "open"
+        },
+        {
+          "key": "4",
+          "text": "confusing"
+        },
+        {
+          "key": "5",
+          "text": "difficult"
+        }
+      ],
+      "answer": "5",
+      "why": "Хотын гэрэл од харахад саад болдог тул difficult to see буюу харахад хэцүү."
+    },
+    {
+      "id": "p2-3e",
+      "label": "e",
+      "prompt": "(e) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "special"
+        },
+        {
+          "key": "2",
+          "text": "rare"
+        },
+        {
+          "key": "3",
+          "text": "circle"
+        },
+        {
+          "key": "4",
+          "text": "powerful"
+        },
+        {
+          "key": "5",
+          "text": "typical"
+        }
+      ],
+      "answer": "4",
+      "why": "Алсын зүйлийг ойртуулж харахад хангалттай хүчтэй дуран хэрэгтэй. Powerful enough гэж тэмдэг нэрийн араас enough орно."
+    },
+    {
+      "id": "p2-3f",
+      "label": "f",
+      "prompt": "(f) ___",
+      "options": [
+        {
+          "key": "1",
+          "text": "advertising"
+        },
+        {
+          "key": "2",
+          "text": "positive"
+        },
+        {
+          "key": "3",
+          "text": "interesting"
+        },
+        {
+          "key": "4",
+          "text": "clear"
+        },
+        {
+          "key": "5",
+          "text": "brave"
+        }
+      ],
+      "answer": "3",
+      "why": "Аль хэдийн унтарсан оддыг одоо харж байгаа тухай бодол сонирхол төрүүлнэ. Бодлын шинжийг interesting тодотгоно."
+    }
+  ],
+  "passages": {
+    "39": "Naturally Better Homes In the 1970s, many people became concerned about energy. People had to face up to the fact that they used too much energy, and energy sources were not going to last forever. One architect, Michael Reynolds, decided to do something. He set out to design homes that were cheaper to build and more energy efficient. In addition, he wanted to do something about all the garbage. Finally, he came up with the idea of “earthships.” Although it sounds like a boat, an earthship is a house. However, unlike regular houses, earthships are constructed from garbage and are built using only ten percent of the energy needed to build a typical house. Moreover, after they are built, earthships use only ten percent of the energy required to heat, light, and cool a regular home. Although earthships sound unique, they can actually be built to look just like any other house. One of the big benefits of earthships is that they are made from recycled materials. The main construction material of an earthship is used tires that are filled with dirt. The dirt-filled tires are then laid flat and stacked like bricks. Because the tires are round, there is lots of extra space between the columns of tires. These spaces are filled with used cardboard. The tires and cardboard form the outside walls of an earthship. The inside walls between rooms in the earthship do not need to be as strong as the outside walls; therefore, the inside walls are made with old cans, bottles, and cement that are eventually covered and painted to look just like walls in a typical home. Another benefit of an earthship is that it saves energy and natural resources. For example, an earthship uses less water. Rain water, which is collected on the roof, is used for drinking and bathing. Furthermore, earthships need much less energy for heating and cooling because they are built into the ground, which keeps the temperature inside the house from getting too hot or too cold. In the long run, this helps earthship owners lower their utility bills. As well, one wall of an earthship usually faces south. Therefore, solar heat helps to warm the house, and solar panels built on the roof generate electricity to run appliances in the house. All of these features make earthships very environmentally friendly. That’s one of the reasons they have become popular throughout the world. Earthships have been built in Bolivia, Australia, Mexico, Japan, Canada, England, Scotland, and all over the US. Maybe in the near future, an earthship will be landing near you!",
+    "45": "A man who was 45. ___ about the environment came up with the idea of earthships. An earthship is a special kind of house that is environmentally friendly. On the outside, an earthship looks like a typical house. However, the outside walls are made of 46. ___ old tires and putting cardboard between the tires. Other nice features of an earthship include solar panels that 47. ___ electricity and tanks that collect rain water on the roof. Earthships not only help us recycle waste, but they help save natural resources in the long run.",
+    "48": "You’ve decided which subject and type of course you want, and how to study it. You need to (a) ___ between different course titles and providers. There are many courses and they aren’t of (b) ___ value. The only way to assess the (c) ___ and value of a course is by research. Read course guides carefully and note if a course is (d) ___ by a recognized body. This can (e) ___ extra weight to your qualification. Don’t take everything you read at (f) ___ value; check out the facts about each course yourself.",
+    "62": "The night sky can be incredible. The most obvious thing is the moon which, when full, can be very (a)___ and light up the sky. If we’re lucky, we can also see planets such as Mercury, Venus, Mars and Jupiter, although it (b)___ on the time of year of course. Another amazing (c)___ is the stars. These can be (d) ___ to see if we’re in the middle of a town or city. However, away from city lights, we might see hundreds or even thousands of them. If we have a (e)___ enough telescope, we can get a really close look at them, too. It’s (f) ___ to think that the stars we see on Earth have actually died. I don’t really understand the science, but apparently, because of the speed of light, we’re actually looking into the past. I think that’s pretty awesome."
+  }
+}

@@ -8,6 +8,8 @@ import type { LearningStyle } from '@/lib/learning-style';
 export type GameKind = 'SENTENCE_BUILDER' | 'TYPE_RUSH' | 'DRAW_GUESS' | 'TUG_OF_WAR' | 'LISTENING';
 
 export type LearningOverview = {
+  promotion?: {id:string;body:string}|null;
+  assessment?: {achieved:string|null; takenAt:string; correct:number; delta:number|null; focus:{level:string;passed:boolean;skills:{skill:string;label:string;correct:number;total:number;required:number;missing:number}[]}}|null;
   profile: {
     currentLevel: LevelCode;
     selfAssessedLevel: LevelCode | null;
@@ -17,7 +19,7 @@ export type LearningOverview = {
     learningStyleCompleted: boolean;
     mbtiType: string | null;
   } | null;
-  /** Төлсөн түвшин тогтоох тест → өөрийн үнэлгээ → идэвхтэй түвшин */
+  /** Профайлын идэвхтэй түвшин */
   recommendedLevel: LevelCode;
   access: { isVip: boolean; staff: boolean; freeGrammarRules: number; freeDailyPlays: number };
   activity: { streakDays: number; activeToday: boolean; activeDaysLast7: number };

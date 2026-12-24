@@ -1,3 +1,4 @@
+import { applyAssessment } from '../progress/level-assessment';
 // backend/src/placement-test/placement-test.service.ts
 // Түвшин тогтоох тест: нэвтрэхгүй өгнө → хариулт серверт дүгнэгдэж хадгалагдана →
 // үр дүнг QPay төлбөр (анхдагч 3000₮) төлсний дараа л нээж харуулна. Төлбөр зөвхөн QPay-ээр.
@@ -494,7 +495,8 @@ export class PlacementTestService implements OnModuleInit, OnModuleDestroy {
 
   private async markPaid(id: string, qpayPaymentId: string | null, source: PlacementActivationSource) {
     const now = new Date();
-    return this.prisma.placementTest.update({
+    return this.prisma.$transaction(async tx=>{
+    const result=await tx.placementTest.update({
       where: { id },
       data: {
         paymentStatus: PaymentStatus.PAID,
@@ -503,6 +505,9 @@ export class PlacementTestService implements OnModuleInit, OnModuleDestroy {
         activationSource: source,
         qpayCheckedAt: now,
       },
+    });
+    if(result.userId) await applyAssessment(tx,result.userId);
+    return result;
     });
   }
 

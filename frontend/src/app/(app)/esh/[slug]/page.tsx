@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Params): Metadata {
   const exam = findEshExam(params.slug);
-  return exam ? { title: `${exam.title} · ${exam.subject} — ColorEnglish`, description: exam.summary } : {};
+  return exam ? { title: `${exam.title} · ${exam.subject} — ColorEnglish`, description: exam.summary } : {title:'ЭЕШ · '+params.slug};
 }
 
 export default function EshExamPage({ params }: Params) {

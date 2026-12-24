@@ -1,3 +1,4 @@
+import {applyAssessment,promotionTitle} from './level-assessment';
 // backend/src/progress/learning-overview.service.ts
 // Хэрэглэгчийн dashboard — бүх хэсгийн (дүрэм, өгүүллэг, тоглоом, сонсох, тест) явцыг нэг дуудлагаар.
 import { Injectable } from '@nestjs/common';
@@ -24,6 +25,8 @@ export class LearningOverviewService {
   ) {}
 
   async getOverview(userId: string) {
+    const assessment=await this.prisma.$transaction(tx=>applyAssessment(tx,userId));
+    const promotion=await this.prisma.notification.findFirst({where:{userId,title:promotionTitle,isRead:false},orderBy:{createdAt:'desc'},select:{id:true,body:true}});
     const today = ubDayIndex(new Date());
     const todayStart = new Date(today * DAY_MS - UB_OFFSET_MS);
     const windowStart = new Date((today - ACTIVITY_WINDOW_DAYS) * DAY_MS - UB_OFFSET_MS);
@@ -99,7 +102,7 @@ export class LearningOverviewService {
 
     const paidPlacement = placement?.paymentStatus === PaymentStatus.PAID ? placement : null;
     const recommendedLevel: LevelCode =
-      paidPlacement?.level ?? profile?.placementLevel ?? profile?.selfAssessedLevel ?? profile?.currentLevel ?? LevelCode.A1;
+      profile?.currentLevel ?? paidPlacement?.level ?? profile?.placementLevel ?? profile?.selfAssessedLevel ?? LevelCode.A1;
 
     return {
       profile: profile
@@ -113,7 +116,7 @@ export class LearningOverviewService {
             mbtiType: profile.mbtiCompletedAt ? profile.mbtiType : null,
           }
         : null,
-      recommendedLevel,
+      recommendedLevel, assessment, promotion,
       access: {
         isVip: isVip || staff,
         staff,

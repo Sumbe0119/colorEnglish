@@ -3,6 +3,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { scoreExam } from '@/lib/esh/score';
 import Link from 'next/link';
 import { ArrowLeft, BookOpenText, Eye, EyeOff, Info, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -113,6 +114,18 @@ function Session({ exam, scope }: { exam: EshExam; scope: string }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(storageKey(scope));
+      if (!raw && exam.sourceUrl) {
+        const old = localStorage.getItem('ce:paper:' + scope.slice(exam.slug.length + 1) + ':' + exam.slug);
+        if (old) {
+          const entries = JSON.parse(old);
+          const picks: Record<string, string> = {};
+          for (const section of exam.sections) for (const task of section.tasks) for (const q of task.questions) {
+            const legacy = q.id.replace(/^q/, '').replace(/^p2-(\d)([a-h])$/, '2.$1.$2');
+            if (q.options.some(o => o.key === entries[legacy])) picks[q.id] = entries[legacy];
+          }
+          setSaved({picks, revealed: {}});
+        }
+      }
       if (raw) {
         const data = JSON.parse(raw);
         if (data?.picks && data.revealed && (!data.deadline || Number.isFinite(data.deadline))) setSaved(data);
@@ -121,7 +134,7 @@ function Session({ exam, scope }: { exam: EshExam; scope: string }) {
     } catch {
       setStorageError(true);
     }
-  }, [scope]);
+  }, [scope, exam]);
 
   const persist = useCallback(
     (next: Saved) => {
@@ -159,8 +172,7 @@ function Session({ exam, scope }: { exam: EshExam; scope: string }) {
     const timer = window.setTimeout(() => persist({...saved, finished:true}), Math.max(0, deadline - Date.now()));
     return () => clearTimeout(timer);
   }, [timed, saved, persist]);
-  const points = exam.sections.flatMap(s => s.tasks).reduce((sum, t) =>
-    sum + Number(t.points.split('×')[1].split(' ')[0]) * t.questions.filter(q => saved.picks[q.id] === q.answer).length, 0);
+  const points = scoreExam(exam, saved.picks);
   const reset = () => {
     if (!window.confirm('Одоогийн оролдлогыг цэвэрлэж дасгал эхлэх үү?')) return;
     setReview(false);
@@ -178,6 +190,10 @@ function Session({ exam, scope }: { exam: EshExam; scope: string }) {
       <header>
         <p className="ce-kicker">{exam.subject}</p>
         <h1 className="mt-1 font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">{exam.title}</h1>
+        <p className="mt-2 text-sm text-mist-300">
+          ColorEnglish-ийн сургалтын үнэлгээ · Албан ёсны түлхүүр биш.
+          {exam.sourceUrl && <a className="ml-2 underline" href={exam.sourceUrl} target="_blank" rel="noopener noreferrer">БҮТ-ийн эх PDF ↗</a>}
+        </p>
         <details className="mt-4 rounded-xl border border-ink-700 bg-ink-900 p-3"><summary className="cursor-pointer text-sm font-bold text-subject">Шалгалтын бүтэц, тайлбар</summary><p className="ce-intro">{exam.summary}</p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -192,7 +208,8 @@ function Session({ exam, scope }: { exam: EshExam; scope: string }) {
         <p className="mt-3 text-xs leading-5 text-mist-500">
           Хариулт, тайлбарыг ColorEnglish бэлтгэсэн. Энэ нь албан ёсны хариултын түлхүүр биш. «Анхаар» гэсэн тэмдэгтэй асуултыг багштайгаа нягтлаарай.
         </p>
-        </details>\n        {storageError && <p role="alert">Төхөөрөмжид хадгалж чадсангүй.</p>}
+        </details>
+        {storageError && <p role="alert">Төхөөрөмжид хадгалж чадсангүй.</p>}
         {!timed && <div className="mt-4 flex flex-wrap gap-3">
           <button className="btn-chunky w-full px-4 py-3 sm:w-auto" onClick={() => {
             if ((attempted.length || done) && !window.confirm('Өмнөх оролдлогыг сольж сорил эхлэх үү?')) return;

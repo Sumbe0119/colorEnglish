@@ -50,3 +50,16 @@
 - [x] Суралцагчийн болон админ үндсэн замуудыг 320, 1366 өргөнд шалгав. Зарим хуучин админ зам автоматаар шилждэг. Төлбөрийн багц зэрэг үүсэхэд гарсан 500 засагдаж үнийн хуудас дахин нээгдсэн.
 - [x] Frontend lint, typecheck, asset test, тусдаа хуулбарын production build, Nest build, 7 Jest тест.
 - [ ] Бодит төлбөр, олон тоглогч, амьд анги, өгүүллэг болон клипийн дэлгэрэнгүй төлөвүүдийг бүрэн шалгаагүй. Flutter энэ шатанд өөрчлөөгүй.
+
+## 2026 B/C/D and learning levels
+- [x] Verify three EEC PDFs, expose web and Flutter links and web answer sheets. Check public /esh at 320 and 1366 px.
+- [x] Add skill gaps and promotion notifications. Verify unpaid exclusion and repeated promotion in rolled-back PostgreSQL test.
+- [ ] Verify keys and reuse rights before importing and grading. Test authenticated web flow with running API and real devices.
+
+- [x] Render B/C/D question excerpts from hash-checked EEC sources and retain 67 individual selections. Test score weights with isolated fixtures.
+- [ ] Obtain official B/C/D keys before enabling live scores.
+
+## 2026 English text practice (supersedes PDF-only plan)
+- [x] B/C/D text tasks, explanations, non-official practice scores, timed review, previous selection migration.
+- [x] Test all four exams with node frontend/paper-score.test.cjs.
+- [ ] Compare with official keys if published. Verify republication rights before deployment.

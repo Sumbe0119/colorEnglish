@@ -30,3 +30,13 @@ backend дотроос node prisma/seed-esh.cjs papers.json ажиллуулах
 
 ## Нэвтэрсэн UI шалгалт
 Дэлгэцийн шалгалт, орчны цэвэрлэгээ, үлдсэн хамрах хүрээг TASKS.md-д тэмдэглэв. Дотоод загварын файл frontend/src/app/interior.css. Анхдагч багц үүсгэхдээ зэрэг ирэх хүсэлтэд createMany ба skipDuplicates ашигладаг болов.
+
+## 2026 English papers and level evidence
+B/C/D link to the official EEC materials catalogue files. Web answers stay in the current browser per user and paper. No verified keys or republication permission established. No grading or question import. Flutter opens the source PDFs.
+Learning level uses completed unlocked placement results. Require 3/4 grammar, 2/3 vocabulary and 1/1 reading per successive band. This is a product threshold with limited reading evidence and no speaking, writing or listening assessment. No automatic downgrade.
+
+## B/C/D web follow-up
+PDF.js renders question regions on demand. No third-party PDF is committed. Each variant has 47 multiple-choice and 20 numbered responses. The key registry is intentionally empty pending verification. Automated checks: node frontend/paper-score.test.cjs. The scoring weights follow A for 17–18 (3 points each, despite the printed 3x2 for two questions), pending official confirmation.
+
+## B/C/D text revision
+Replaced the previous PDF viewer and empty key registry. The three JSON files contain text and editorial solutions, not verified official keys. The shared 2026 scoring code assigns 80+20 points. Review cautions before interpreting results, especially C17. No Flutter changes for this revision.

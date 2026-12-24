@@ -2,6 +2,7 @@
 // Хэрэглэгчийн самбар — шинэ хэрэглэгчид «хаанаас эхлэх», ColorEnglish-д юу байгааг бүгдийг нь нэг дор харуулна.
 'use client';
 
+import { LevelReport } from './level-report';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ClipboardCheck, Crown, Flame, GraduationCap, Headphones, Layers, RotateCcw } from 'lucide-react';
@@ -37,7 +38,7 @@ function Hero({ overview, name }: { overview: LearningOverview; name: string }) 
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-900 px-3 py-1.5 text-mist-200">
               <GraduationCap className="h-3.5 w-3.5 text-brand" aria-hidden />
-              Таны түвшин: {formatSelfAssessedLevel(overview.recommendedLevel)}
+              Сурах түвшин: {formatSelfAssessedLevel(overview.recommendedLevel)}
             </span>
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 ${
@@ -143,6 +144,7 @@ export function DashboardView({ levels, totalRules }: { levels: DashboardLevel[]
           </Link>
         ))}
       </nav>
+      <LevelReport overview={overview} />
       <LevelPath overview={overview} levels={levels} />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <TodayPlan overview={overview} className="xl:col-span-2" />
