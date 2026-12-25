@@ -1,3 +1,6 @@
+import { proofread } from './proofread';
+import { createHash } from 'node:crypto';
+import { bilingualData } from './bilingual-data';
 import { readdir } from 'node:fs/promises';
 import { COVERS_DIR } from '../uploads/uploads.paths';
 import { visibleReadingContent } from './visible-content';
@@ -101,6 +104,7 @@ export class ReadingService {
     });
     // Check local covers in one directory read. Keep remote URLs unchanged.
     const prefix = '/api/uploads/covers/';
+    for(const s of stories) s.title=s.title.replace(/^Priates of the Caribbean/, 'Pirates of the Caribbean');
     if (!stories.some(s => s.coverUrl?.startsWith(prefix))) return stories;
     const files = new Set(await readdir(COVERS_DIR).catch(() => [] as string[]));
     return stories.map(s => {
@@ -172,10 +176,15 @@ export class ReadingService {
     });
     if (!story) throw new NotFoundException('Өгүүллэг олдсонгүй');
 
+    const visible = visibleReadingContent(story, access.isPro);
     const chapterBodies = story.chapters.map((c) => c.body).join('\n\n');
     return {
       ...story,
-      ...visibleReadingContent(story, access.isPro),
+      ...visible,
+      title: story.title.replace(/^Priates of the Caribbean/, 'Pirates of the Caribbean'),
+      chapters: visible.chapters.map(ch => ch.canRead
+        ? proofread(ch, bilingualData[createHash('sha256').update(ch.body).digest('hex')] ?? [])
+        : ch),
       isPro: access.isPro,
       stats: {
         chapters: story.chapters.length,

@@ -22,9 +22,8 @@ import {
   getReadingStory,
   ReadingChapter,
   ReadingStory,
-  ReadingWord,
 } from '@/lib/reading-services';
-import { ReadingPassage } from '@/components/reading/reading-passage';
+import { BookPage } from '@/components/reading/book-page';
 import { StorySpeechControls } from '@/components/reading/story-speech-controls';
 import {
   findNextSentenceStart,
@@ -55,22 +54,6 @@ function snapToWordStart(body: string, charIndex: number): number {
   return starts[0] ?? 0;
 }
 
-function shiftWords(words: ReadingWord[], pageStart: number, pageEnd: number): ReadingWord[] {
-  return words
-    .filter(
-      (w) =>
-        typeof w.startOffset === 'number' &&
-        typeof w.endOffset === 'number' &&
-        w.startOffset >= pageStart &&
-        w.startOffset < pageEnd,
-    )
-    .map((w) => ({
-      ...w,
-      startOffset: (w.startOffset as number) - pageStart,
-      endOffset: Math.min(w.endOffset as number, pageEnd) - pageStart,
-    }));
-}
-
 export default function ReadingChapterPage() {
   const { id, chapterId } = useParams<{ id: string; chapterId: string }>();
   const router = useRouter();
@@ -84,6 +67,7 @@ export default function ReadingChapterPage() {
   const [playing, setPlaying] = useState(false);
   const [speechChar, setSpeechChar] = useState(-1);
   const [resumeAt, setResumeAt] = useState(0);
+  const [showMn,setShowMn]=useState(true);
   const [pageIndex, setPageIndex] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -167,7 +151,7 @@ export default function ReadingChapterPage() {
   );
 
   const safePageIndex = Math.min(pageIndex, Math.max(0, pages.length - 1));
-  const currentPage = pages[safePageIndex] ?? { start: 0, end: 0, text: '' };
+  const currentPage = pages[safePageIndex];
 
   useEffect(() => {
     intentionalStopRef.current = true;
@@ -349,30 +333,9 @@ export default function ReadingChapterPage() {
   }
 
   const canResume = !playing && resumeAt > 0 && resumeAt < chapter.body.length;
-  const pageWords = shiftWords(chapter.words ?? [], currentPage.start, currentPage.end);
-  const localSpeechChar =
-    speechChar < 0 ? -1 : Math.max(-1, Math.min(currentPage.end, speechChar) - currentPage.start);
-  const speechOnThisPage =
-    speechChar >= 0 && speechChar >= currentPage.start && speechChar < currentPage.end;
-
-  const passage = (
-    <ReadingPassage
-      body={currentPage.text}
-      words={pageWords}
-      storyId={story.id}
-      tone="immersive"
-      speechHighlight={{
-        active: (playing || speechChar >= 0) && (speechOnThisPage || speechChar >= currentPage.end),
-        charIndex:
-          speechChar >= currentPage.end
-            ? currentPage.text.length
-            : speechOnThisPage
-              ? localSpeechChar
-              : -1,
-      }}
-    />
-  );
-
+  const spread=Math.floor(safePageIndex/2)*2;
+  const renderPage=(index:number)=><BookPage key={chapter.id+':'+index} page={pages[index]} number={index+1} chapter={chapter} highlight={speechChar} show={showMn}/>;
+  const translations=!!chapter.sentences?.length&&<button className="min-h-11 px-2 text-sm" aria-pressed={showMn} onClick={()=>setShowMn(!showMn)}>{showMn?'Орчуулга нуух':'Орчуулга харах'}</button>;
   return (
     <>
       {/* —— Mobile immersive reader —— */}
@@ -410,7 +373,8 @@ export default function ReadingChapterPage() {
             else goPage(-1);
           }}
         >
-          {passage}
+          <div className="flex justify-between items-center"><button className="min-h-11" disabled={!safePageIndex} onClick={()=>goPage(-1)}>Өмнөх</button>{translations}<button className="min-h-11" disabled={safePageIndex>=pages.length-1} onClick={()=>goPage(1)}>Дараах</button></div>
+          {renderPage(safePageIndex)}
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8">
@@ -650,16 +614,15 @@ export default function ReadingChapterPage() {
           onRestart={resetToStart}
         />
 
-        <div className="rounded-2xl border border-ink-700 bg-ink-900 p-6 md:p-8">
-          <ReadingPassage
-            body={chapter.body}
-            words={chapter.words ?? []}
-            storyId={story.id}
-            speechHighlight={{
-              active: playing || speechChar >= 0,
-              charIndex: speechChar,
-            }}
-          />
+        <div className="flex items-center justify-between py-3">
+          <button className="min-h-11 disabled:opacity-40" disabled={!spread} onClick={()=>setPageIndex(spread-2)}>← Өмнөх нүүр</button>
+          {translations}
+          <span>{spread+1}{pages[spread+1]?'–'+(spread+2):''} / {pages.length}</span>
+          <button className="min-h-11 disabled:opacity-40" disabled={spread+2>=pages.length} onClick={()=>setPageIndex(spread+2)}>Дараах нүүр →</button>
+        </div>
+        <div className="grid grid-cols-2 gap-px rounded-lg bg-[#544433] p-2 shadow-xl">
+          {renderPage(spread)}
+          {pages[spread+1]?renderPage(spread+1):<div className="bg-[#fbf4df]" aria-hidden/>}
         </div>
 
         <div className="mt-6 flex flex-wrap justify-between gap-3">

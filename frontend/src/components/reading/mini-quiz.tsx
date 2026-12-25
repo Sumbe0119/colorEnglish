@@ -1,23 +1,23 @@
 // frontend/src/components/reading/mini-quiz.tsx
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
-import { UserReadingWord } from '@/lib/reading-services';
-import { speakEnglishWord } from '@/components/reading/reading-utils';
+import { useMemo, useState } from "react";
+import { UserReadingWord } from "@/lib/reading-services";
+import { speakEnglishWord } from "@/components/reading/reading-utils";
 
 const FALLBACK_DISTRACTORS = [
-  'байх',
-  'явдаг',
-  'том',
-  'жижиг',
-  'хурдан',
-  'удаан',
-  'сайхан',
-  'муу',
-  'хүн',
-  'байшин',
-  'нохой',
-  'муур',
+  "байх",
+  "явдаг",
+  "том",
+  "жижиг",
+  "хурдан",
+  "удаан",
+  "сайхан",
+  "муу",
+  "хүн",
+  "байшин",
+  "нохой",
+  "муур",
 ];
 
 function shuffle<T>(arr: T[]): T[] {
@@ -100,12 +100,15 @@ export function MiniQuiz({
       <h2 className="mt-2 font-display text-2xl font-semibold text-mist-50">
         «{current.word}» гэж юу гэсэн үг вэ?
       </h2>
-      <p className="mt-1 text-sm text-mist-400">Зөв монгол орчуулгыг сонгоно уу</p>
+      <p className="mt-1 text-sm text-mist-400">
+        Зөв монгол орчуулгыг сонгоно уу
+      </p>
 
       <div className="mt-6 grid gap-2">
         {choices.map((choice) => {
           const isCorrect = selected === choice && choice === current.meaningMn;
-          const isWrongPick = selected === choice && choice !== current.meaningMn;
+          const isWrongPick =
+            selected === choice && choice !== current.meaningMn;
           return (
             <button
               key={choice}
@@ -114,10 +117,10 @@ export function MiniQuiz({
               onClick={() => handlePick(choice)}
               className={
                 isCorrect
-                  ? 'rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-4 py-3 text-left text-sm text-emerald-300'
+                  ? "rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-4 py-3 text-left text-sm text-emerald-300"
                   : isWrongPick
-                    ? 'rounded-xl border border-danger/50 bg-danger/15 px-4 py-3 text-left text-sm text-danger'
-                    : 'rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-left text-sm text-mist-100 hover:border-brand/40 hover:bg-ink-800'
+                    ? "rounded-xl border border-danger/50 bg-danger/15 px-4 py-3 text-left text-sm text-danger"
+                    : "rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-left text-sm text-mist-100 hover:border-brand/40 hover:bg-ink-800"
               }
             >
               {choice}
@@ -127,7 +130,9 @@ export function MiniQuiz({
       </div>
 
       {wrong && (
-        <p className="mt-4 text-center text-sm text-danger">Буруу — дахин оролдоорой</p>
+        <p className="mt-4 text-center text-sm text-danger">
+          Буруу — дахин оролдоорой
+        </p>
       )}
       {submitting && (
         <p className="mt-4 text-center text-sm text-mist-400">Хадгалж байна…</p>

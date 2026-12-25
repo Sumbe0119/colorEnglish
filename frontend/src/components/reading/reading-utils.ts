@@ -182,7 +182,7 @@ export function splitBodyIntoPages(
   if (!trimmed) return [{ start: 0, end: 0, text: '' }];
 
   const sentences: { start: number; end: number }[] = [];
-  const re = /[^.!?\n]+[.!?]+(?:["')\]]+)?|\S[^\n]*(?:\n|$)/g;
+  const re = /[^.!?\n]+[.!?]+(?:["”’')\]]+)?|\S[^\n]*(?:\n|$)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(trimmed)) !== null) {
     const start = m.index;

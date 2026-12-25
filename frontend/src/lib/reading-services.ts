@@ -14,6 +14,7 @@ export interface ReadingWord {
 }
 
 export interface ReadingChapter {
+  sentences?: {start:number;end:number;mn:string}[];
   id: string;
   storyId: string;
   title: string;
