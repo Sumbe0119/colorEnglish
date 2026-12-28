@@ -61,7 +61,8 @@ export type GrammarRule = {
   titleMn: string;
   hook: string;
   summary: string;
-  description: string;
+  description?: string;
+  selfCheck?: { prompt: string; answer: string };
   structure: string;
   structureParts: StructurePart[];
   tip: string;

@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Аль үйлдэл нь түрүүлж болсон бэ?";
+
 export const b1Rule02: GrammarRule = {
   id: 2,
   title: 'Past Perfect',
   titleMn: 'Өнгөрсөн төгссөн цаг — өнгөрсөн үйлдлээс ч өмнө болсон үйлдэл',
-  hook: '«Би буудал дээр очиход галт тэрэг ЯВЧИХСАН байсан» — өнгөрсөн хоёр үйлдлийн аль нь түрүүлж болсныг тодорхой хэлж сурцгаая.',
-  summary: 'had + Verb3 нь өнгөрсөн цагийн тодорхой нэг мөчөөс ӨМНӨ аль хэдийн болж дууссан үйлдлийг заана. Хоёр өнгөрсөн үйлдлийг харьцуулан «энэ нь түрүүлж болсон» гэдгийг тодруулна: When I arrived, the train had left.',
-  description: 'A2 түвшинд бид Past Simple (I arrived) болон Past Continuous (I was walking) хоёрыг үзсэн — хоёулаа өнгөрсөн нэг цэг дээрх үйлдлийг заадаг. Past Perfect бол «өнгөрсний өнгөрсөн» юм. Өгүүлбэрт өнгөрсөн хоёр үйлдэл байхад аль нь ЭХЭЛЖ болсныг had + Verb3-аар заана. When I got home, my wife had cooked dinner — би гэртээ ирэхээс өмнө эхнэр минь хоол хийчихсэн байсан. Хэрэв When I got home, my wife cooked dinner гэвэл би ирсний ДАРАА хоол хийсэн гэсэн утга болно. Present Perfect (have done) одоо цагтай харьцуулж «одоо хүртэл» гэдэг бол Past Perfect (had done) өнгөрсөн цагийн нэг мөчтэй харьцуулж «тэр үе хүртэл» гэдэг. Хэлбэр нь бүх биед адил had тул Present Perfect-ээс амархан. Монголоор «-чихсан байсан», «-сан байсан» гэсэн давхар өнгөрсөн хэлбэр яг энэ утгыг өгдөг: явчихсан байсан, хийчихсэн байсан.',
+  hook: "Өнгөрсөн хоёр явдлын аль нь түрүүлснийг тодруулна.",
+  summary: "«Намайг очиход явчихсан байсан» гэдэгт явах нь түрүүлжээ. Түүнийг had left, дараа нь очсоныг arrived гэж хэлнэ. Had-ийн дараа үйл үгийн гурав дахь хэлбэр орно.",
+  selfCheck: { prompt: "Биднийг очиход кино аль хэдийн эхэлчихсэн байсан.", answer: "The film had already started when we arrived." },
   structure: 'Subject + had + Verb3 (past participle) + … (before / when / by the time …)',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule02: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-02-1',
       ruleId: 2,
       kind: 'fill',
-      question: 'By the time I got to the station, the train ___.',
-      options: ['left', 'has left', 'had left', 'was leaving'],
+      question: "By the time I got to the station, the train ___. (аль хэдийн явчихсан байсан)",
+      options: ["had left","had leave","has left","was left"],
       answer: 'had left',
-      explanation: 'By the time + Past Simple (got) байгаа тул түүнээс өмнө болсон үйлдэл нь Past Perfect: had left. has left одоо цагтай холбогдоно, энд өнгөрсөн мөч байна.',
-      hint: 'Би очихоос ӨМНӨ галт тэрэг явчихсан байсан.',
+      explanation: "Намайг буудалд очихоос өмнө галт тэрэг явчихсан тул had left хэрэглэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-02-2',
       ruleId: 2,
       kind: 'fill',
-      question: 'She was very tired because she ___ all night.',
+      question: "She was very tired because she ___ all night. (түрүүлж болсон явдлыг Past Perfect цагаар хэл)",
       options: ['hadn\'t slept', 'didn\'t sleep', 'hasn\'t slept', 'doesn\'t sleep'],
       answer: 'hadn\'t slept',
-      explanation: 'Ядарсан (was tired) байдлын шалтгаан нь түүнээс өмнө болсон — унтаагүй байсан. Өнгөрсний өмнөх үйлдэл тул Past Perfect: hadn\'t slept.',
-      hint: 'Ядрахаас өмнө шөнөжин унтаагүй байсан.',
+      explanation: "Ядарснаас нь өмнөх шөнө унтаагүйг Past Perfect-ээр онцлоход hadn’t slept орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-02-3',
       ruleId: 2,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Тэр оройн хоолоо идэж дуусгаад зурагт үзсэн. (эхний үйлдлийг Past Perfect цагаар хэл)",
       options: [
         'I had visited Paris last summer.',
         'When I called her, she has already gone out.',
@@ -214,10 +217,10 @@ export const b1Rule02: GrammarRule = {
         'Before she came here, she has lived in Erdenet.',
       ],
       answer: 'After he had finished dinner, he watched TV.',
-      explanation: 'Түрүүлж болсон үйлдэл (хоолоо дуусгасан) Past Perfect, дараагийнх (ТВ үзсэн) Past Simple. Эхнийх нь ганц үйлдэл тул Past Simple байх ёстой; бусад нь өнгөрсөн мөчтэй has хэрэглэсэн алдаатай.',
-      hint: 'Хоёр өнгөрсөн үйлдэл, зөв дараалалтай нь аль вэ?',
+      explanation: "Оройн хоолоо дуусгасан нь зурагт үзэхээс өмнө болсон тул had finished гэж хэлж болно.",
     },
     {
+      hint: quizHint,
       id: 'b1-02-4',
       ruleId: 2,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule02: GrammarRule = {
         'When I come home, my mother has cooked dinner.',
       ],
       answer: 'When I came home, my mother had cooked dinner.',
-      explanation: '«Хийчихсэн байсан» — би ирэхээс өмнө хоол бэлэн болчихсон байсан. Түрүүлж болсон үйлдэл had cooked, дараагийнх came.',
-      hint: '«-чихсэн байсан» = had + V3.',
+      explanation: "Намайг ирэхээс өмнө хоолоо хийж дуусгасан тул had cooked орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-5", ruleId: 2, kind: "fill",
+      question: "They had already ___ home.",
+      options: ["gone","went","go","going"], answer: "gone",
+      explanation: "Had-ийн араас go-ийн гурав дахь хэлбэр gone орно. Already нь аль хэдийн гэсэн утгатай.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-6", ruleId: 2, kind: "fill",
+      question: "Had he ___ before you arrived?",
+      options: ["gone","went","go","going"], answer: "gone",
+      explanation: "Асуултад had-ийг урд гаргасан ч gone хэвээр байна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-7", ruleId: 2, kind: "fill",
+      question: "We hadn’t ___ far when our car broke down.",
+      options: ["gone","went","go","going"], answer: "gone",
+      explanation: "Машин эвдрэхээс өмнө хол яваагүйг hadn’t gone far гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-8", ruleId: 2, kind: "fill",
+      question: "By the time I arrived yesterday, she ___ eaten.",
+      options: ["had","has","have","did"], answer: "had",
+      explanation: "Өчигдөр намайг ирэхээс өмнө хооллосон тул had eaten орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-9", ruleId: 2, kind: "fill",
+      question: "I ___ never flown before that trip.",
+      options: ["had","has","have","did"], answer: "had",
+      explanation: "Тэр аяллаас өмнө нисэж үзээгүйг had never flown гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-2-10", ruleId: 2, kind: "fill",
+      question: "They ___ already paid when I got there yesterday.",
+      options: ["had","has","have","did"], answer: "had",
+      explanation: "Намайг очихоос өмнө төлбөрөө хийчихсэн тул had already paid гэнэ.",
     },
   ],
 };

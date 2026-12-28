@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Энэ үг үйлдэгч үү, тусагдахуун уу, эзэмшлийг зааж байна уу?";
+
 export const a2Rule16: GrammarRule = {
   id: 16,
   title: 'Pronouns: object, possessive, indefinite',
   titleMn: 'Төлөөний үгс — тусагдахуун, эзэмшлийн, тодорхойгүй',
-  hook: '«Намайг хараач. Энэ минийх. Хэн нэгэн залгасан» — me, mine, someone гэдгийг зөв газар нь тавьж чадаж байна уу?',
-  summary: 'Үйл үг, угтвар үгийн ард эзэн төлөөний үг (I, he) биш тусагдахуун төлөөний үг (me, him) орно. mine, yours, hers гэх мэт эзэмшлийн төлөөний үг нэр үггүй дангаараа ордог бол someone, anything, everyone гэх мэт тодорхойгүй төлөөний үгс тодорхой бус хүн, юмыг заана.',
-  description: 'А1-д бид I, you, he гэх мэт эзэн төлөөний үг болон my, your, his гэх мэт эзэмшил заах үгсийг үзсэн. Одоо төлөөний үгийн үлдсэн гурван бүлгийг сурна. Нэгдүгээрт, үйлдлийг хүлээн авч байгаа хүн, юмыг тусагдахуун төлөөний үгээр (me, you, him, her, it, us, them) хэлнэ; эдгээр нь үйл үгийн ард (She loves him) болон угтвар үгийн ард (with me, for them) ордог. Хоёрдугаарт, эзэмшлийн төлөөний үг (mine, yours, his, hers, ours, theirs) нь my book гэх мэт үгийн оронд нэр үггүйгээр дангаараа ордог: This book is mine. Гуравдугаарт, тодорхойгүй төлөөний үгс some-, any-, no-, every- угтвартай: someone, anything, nothing, everyone. Эдгээр нь some / any-гийн дүрмийг дагана — some- батлахад, any- үгүйсгэх, асуухад, no- нь батлах үйл үгтэй хамт үгүйсгэлийн утга илэрхийлнэ. Монголоор «намайг», «надад», «минийх» гэж нөхцөлөөр ялгадаг зүйлийг англиар өөр өөр үгээр хэлдэг тул хүснэгтийг бүхэлд нь цээжлэх нь хамгийн хялбар арга.',
+  hook: "Хүн, эд зүйлийн нэрийг давталгүй орлуулна.",
+  summary: "«Намайг» гэвэл me, «миний ном» гэвэл my book, «минийх» гэвэл mine. Нэр нь тодорхойгүй хүнийг someone, асуултад «хэн нэгэн» гэвэл ихэвчлэн anyone гэж хэлнэ.",
+  selfCheck: { prompt: "Хэн нэгэн надад залгасан.", answer: "Someone called me." },
   structure: 'Subject + verb + object pronoun · This is + possessive pronoun · some- / any- / no- / every- + one / thing / where',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -185,30 +187,31 @@ export const a2Rule16: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'a2-16-1',
       ruleId: 16,
       kind: 'fill',
       question: 'My grandmother lives far away, so we don\'t see ___ often.',
       options: ['she', 'her', 'hers', 'herself'],
       answer: 'her',
-      explanation: 'see үйл үгийн ард тусагдахуун хэлбэр her орно. she зөвхөн эзэн болно; hers нь эзэмшлийн төлөөний үг («түүнийх»); herself энд утгын хувьд тохирохгүй.',
-      hint: 'Үйл үгийн ард ямар хэлбэр орох вэ?',
+      explanation: "Grandmother нь see үйл үгийн тусагдахуун болсон тул she-ийн оронд her хэрэглэнэ.",
     },
     {
+      hint: quizHint,
       id: 'a2-16-2',
       ruleId: 16,
       kind: 'fill',
-      question: 'I knocked on the door, but ___ answered.',
+      question: "I knocked on the door, but ___ answered. (хэн ч хариулаагүй)",
       options: ['anyone', 'someone', 'nobody', 'everyone'],
       answer: 'nobody',
-      explanation: '«Хэн ч хариулсангүй» гэсэн утга, үйл үг батлах хэлбэртэй (answered) тул nobody. anyone үгүйсгэх үйл үгтэй хэрэгтэй (didn\'t answer); someone, everyone утгын хувьд but-тай зөрчилдөнө.',
-      hint: 'but байна — хүлээсэн зүйл болсонгүй.',
+      explanation: "«Хэн ч хариулаагүй» гэвэл nobody answered гэнэ. Nobody өөрөө үгүйсгэсэн утгатай.",
     },
     {
+      hint: quizHint,
       id: 'a2-16-3',
       ruleId: 16,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Цүнх минийх гэдгийг хэрхэн хэлэх вэ?",
       options: [
         'This bag is my.',
         'This bag is mine.',
@@ -216,10 +219,10 @@ export const a2Rule16: GrammarRule = {
         'This bag is me.',
       ],
       answer: 'This bag is mine.',
-      explanation: 'Нэр үггүй «минийх» гэхэд mine. my-ийн ард заавал нэр үг байх ёстой; mine-ийн ард нэр үг орохгүй; me бол тусагдахуун төлөөний үг, эзэмшил заахгүй.',
-      hint: 'Ард нь нэр үг байхгүй бол аль хэлбэр вэ?',
+      explanation: "«Минийх» гэж дангаар нь хэлэхэд mine орно. My-ийн ард bag гэх мэт нэр үг хэрэгтэй.",
     },
     {
+      hint: quizHint,
       id: 'a2-16-4',
       ruleId: 16,
       kind: 'translate',
@@ -231,8 +234,49 @@ export const a2Rule16: GrammarRule = {
         'I bought anything at the market.',
       ],
       answer: 'I didn\'t buy anything at the market.',
-      explanation: 'Үгүйсгэх үйл үг didn\'t-тэй any- хэрэглэнэ. didn\'t + nothing давхар үгүйсгэл тул буруу; something батлах өгүүлбэрт; bought anything гэвэл үгүйсгэл алга болно.',
-      hint: 'Нэг өгүүлбэрт нэг л үгүйсгэл.',
+      explanation: "Didn’t buy гэж үгүйсгэсэн тул «юу ч» гэсэн утгад anything хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-5", ruleId: 16, kind: "fill",
+      question: "She called ___.",
+      options: ["me","mine","my","I"], answer: "me",
+      explanation: "Залгасан хүн нь she, дуудлага хүлээн авсан нь me байна.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-6", ruleId: 16, kind: "fill",
+      question: "This is ___ pen. (миний)",
+      options: ["me","mine","my","I"], answer: "my",
+      explanation: "Pen нэр үгийн өмнө миний гэсэн my хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-7", ruleId: 16, kind: "fill",
+      question: "The red one is ___.",
+      options: ["me","mine","my","I"], answer: "mine",
+      explanation: "Улаан нь минийх гэвэл mine хэрэглэнэ. Нэр үгийг дахин хэлэхгүй.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-8", ruleId: 16, kind: "fill",
+      question: "___ know the answer.",
+      options: ["I","Me","Mine","My"], answer: "I",
+      explanation: "Know үйл үгийн эзэн нь I байна.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-9", ruleId: 16, kind: "fill",
+      question: "Can you help ___?",
+      options: ["me","mine","my","I"], answer: "me",
+      explanation: "Тусламж авах хүнийг help-ийн дараа me гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-16-10", ruleId: 16, kind: "fill",
+      question: "Is this notebook ___? (минийх)",
+      options: ["me","mine","my","I"], answer: "mine",
+      explanation: "Дэвтэр минийх эсэхийг асуухад mine дангаар орно.",
     },
   ],
 };

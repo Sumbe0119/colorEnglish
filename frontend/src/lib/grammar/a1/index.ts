@@ -1,5 +1,5 @@
 // frontend/src/lib/grammar/a1/index.ts
-// A1 түвшний 15 дүрэм — дараалал нь заах дараалал.
+// A1 түвшний 24 дүрэм — дараалал нь заах дараалал.
 import type { GrammarRule, QuizQuestion } from '../types';
 import { rule01 } from './rule-01';
 import { rule02 } from './rule-02';
@@ -17,6 +17,16 @@ import { rule13 } from './rule-13';
 import { rule14 } from './rule-14';
 import { rule15 } from './rule-15';
 
+import { rule16 } from './rule-16';
+import { rule17 } from './rule-17';
+import { rule18 } from './rule-18';
+import { rule19 } from './rule-19';
+import { rule20 } from './rule-20';
+import { rule21 } from './rule-21';
+import { rule22 } from './rule-22';
+import { rule23 } from './rule-23';
+import { rule24 } from './rule-24';
+
 export const A1_RULES: GrammarRule[] = [
   rule01,
   rule02,
@@ -33,6 +43,15 @@ export const A1_RULES: GrammarRule[] = [
   rule13,
   rule14,
   rule15,
+  rule16,
+  rule17,
+  rule18,
+  rule19,
+  rule20,
+  rule21,
+  rule22,
+  rule23,
+  rule24,
 ];
 
 export const A1_QUIZ: QuizQuestion[] = A1_RULES.flatMap((rule) => rule.quiz);

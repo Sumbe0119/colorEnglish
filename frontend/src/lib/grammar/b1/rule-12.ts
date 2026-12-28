@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Дам асуултын дараалал эсвэл лавлах хэсгийн туслах үйл үгийг шалгаарай.";
+
 export const b1Rule12: GrammarRule = {
   id: 12,
   title: 'Indirect questions & question tags',
   titleMn: 'Эелдэг шууд бус асуулт ба асуултын сүүл — Could you tell me …? / …, isn\'t it?',
-  hook: '«Банк хаана байдгийг хэлж өгөхгүй юу?», «Өнөөдөр дулаахан байна, тийм үү?» — эелдэг асуулт асууж, батлуулж сурцгаая.',
-  summary: 'Шууд бус асуулт (Could you tell me where the bank is?) нь энгийн асуултаас илүү эелдэг бөгөөд эхлэл хэллэгийн ард энгийн өгүүлбэрийн дараалал (эзэн + үйл үг) ирнэ, do/does/did алга болно. Асуултын сүүл (You\'re Mongolian, aren\'t you?) нь мэдэгдлийн төгсгөлд туслах үйл үг + төлөөний үг нэмж батлуулах, зөвшөөрөл асуух арга.',
-  description: 'A1-д бид энгийн асуултыг (Where is the bank? Do you like tea?) үзсэн. Эдгээр нь зөв боловч танихгүй хүнээс, албан газарт асуухад шууд, бүр бүдүүлэг сонсогдож болно. B1-д хоёр илүү боловсронгуй бүтэц үзнэ. Нэгдүгээрт, ШУУД БУС АСУУЛТ: Could you tell me …?, Do you know …?, I\'d like to know …, I wonder … гэсэн эелдэг эхлэлийн ард асуултаа залгана. Гэхдээ өмнөх дүрэмд үзсэн reported questions-тэй адил ард нь асуултын дараалал БИШ, энгийн дараалал ирнэ: Could you tell me where the bank IS? (where is the bank биш). Yes/No асуултад if / whether нэмнэ: Do you know if the shop is open? Цаг ухраахгүй — энэ шууд бус яриа биш, одоогийн эелдэг асуулт. Хоёрдугаарт, АСУУЛТЫН СҮҮЛ (question tag): мэдэгдлийн ард богино асуулт нэмж «тийм үү?», «биз дээ?» гэж батлуулна. Дүрэм: батлах өгүүлбэрт үгүйсгэсэн сүүл (You\'re tired, aren\'t you?), үгүйсгэсэн өгүүлбэрт батлах сүүл (You aren\'t tired, are you?). Сүүлд өгүүлбэрийн туслах үйл үгийг (be, do, have, will, can) давтана. Монголоор «тийм үү», «биз дээ», «биш үү» гэсэн нэг л сүүл бүх өгүүлбэрт ордог бол англиар туслах үйл үг, төлөөний үг, батлах/үгүйсгэх бүгд өгүүлбэрээ дагаж өөрчлөгддөг тул тусгайлан сурна.',
+  hook: "Эелдгээр лавлаж, мэдсэн зүйлээ бататган асууна.",
+  summary: "Where is the bank? гэдгийг Could you tell me …? дотор оруулбал where the bank is болно. Бататгаж асуухдаа You’re coming, aren’t you? гэж туслах үйл үгийн батлах, үгүйсгэх хэлбэрийг солино.",
+  selfCheck: { prompt: "Та галт тэрэг хэдэн цагт хөдлөхийг хэлж өгч болох уу?", answer: "Could you tell me what time the train leaves?" },
   structure: 'Could you tell me + wh-word / if + subject + verb? · Statement, + auxiliary (+ not) + pronoun?',
   structureParts: [
     { text: 'Could you tell me', part: 'verb' },
@@ -183,30 +185,31 @@ export const b1Rule12: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-12-1',
       ruleId: 12,
       kind: 'fill',
       question: 'Could you tell me ___?',
       options: ['where is the station', 'where the station is', 'where does the station', 'the station where is'],
       answer: 'where the station is',
-      explanation: 'Шууд бус асуултад асуух үгийн ард энгийн дараалал: the station is. Асуултын дараалал (is the station) эхлэлд аль хэдийн байгаа тул давхардахгүй.',
-      hint: 'Эзэн + үйл үг гэсэн дараалал.',
+      explanation: "Дам асуултад where-ийн дараа the station, дараа нь is орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-12-2',
       ruleId: 12,
       kind: 'fill',
       question: 'You\'ve been to London, ___?',
       options: ['isn\'t it', 'haven\'t you', 'didn\'t you', 'aren\'t you'],
       answer: 'haven\'t you',
-      explanation: 'Мэдэгдэлд have (Present Perfect) байгаа тул сүүлд haven\'t + you. Батлах өгүүлбэр → үгүйсгэсэн сүүл. isn\'t it зөвхөн it is-тэй.',
-      hint: 'Туслах үйл үг нь юу вэ?',
+      explanation: "You’ve нь you have гэсэн товчлол. Батлах өгүүлбэрийг haven’t you? гэж лавлана.",
     },
     {
+      hint: quizHint,
       id: 'b1-12-3',
       ruleId: 12,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Би хоцорчихлоо, тийм үү?",
       options: [
         'Do you know if does the shop open on Sunday?',
         'She doesn\'t eat meat, doesn\'t she?',
@@ -214,10 +217,10 @@ export const b1Rule12: GrammarRule = {
         'Let\'s go home, will we?',
       ],
       answer: 'I\'m late, aren\'t I?',
-      explanation: 'I am-ын сүүл aren\'t I — зөв. if-ийн ард does байхгүй (if the shop opens); үгүйсгэсэн өгүүлбэрт батлах сүүл (does she); Let\'s-ийн сүүл shall we.',
-      hint: 'I am-ын онцгой сүүл.',
+      explanation: "I am гэж эхэлсэн батлах өгүүлбэрийн түгээмэл лавлах төгсгөл нь aren’t I? юм.",
     },
     {
+      hint: quizHint,
       id: 'b1-12-4',
       ruleId: 12,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule12: GrammarRule = {
         'Do you know if goes this bus to the centre?',
       ],
       answer: 'Do you know if this bus goes to the centre?',
-      explanation: '«Эсэхийг» = if, дараа нь энгийн дараалал this bus goes. that нь Yes/No асуултад хэрэглэгдэхгүй, does давхардахгүй.',
-      hint: '«Эсэх» = if + эзэн + үйл үг.',
+      explanation: "«Эсэхийг» гэдгийг if-ээр холбож, this bus goes гэж энгийн өгүүлбэрийн дарааллаар хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-5", ruleId: 12, kind: "fill",
+      question: "Do you know where ___?",
+      options: ["it is","is it","does it","it be"], answer: "it is",
+      explanation: "Do you know гэж асуулт эхэлсэн тул дотор нь where it is гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-6", ruleId: 12, kind: "fill",
+      question: "Could you tell me how big ___?",
+      options: ["it is","is it","does it","it be"], answer: "it is",
+      explanation: "Хэмжээг дам асуухдаа how big it is гэж эзнийг is-ийн өмнө тавина.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-7", ruleId: 12, kind: "fill",
+      question: "I wonder what time ___.",
+      options: ["it is","is it","does it","it be"], answer: "it is",
+      explanation: "I wonder-ийн дараа what time it is гэсэн дараалал хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-8", ruleId: 12, kind: "fill",
+      question: "She's a doctor, ___?",
+      options: ["isn't she","doesn't she","didn't she","hasn't she"], answer: "isn't she",
+      explanation: "She’s a doctor гэдэгт ’s нь is учраас isn’t she? гэж лавлана.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-9", ruleId: 12, kind: "fill",
+      question: "She plays tennis, ___?",
+      options: ["isn't she","doesn't she","didn't she","hasn't she"], answer: "doesn't she",
+      explanation: "Plays нь энгийн одоо цагийн ганц тоо тул doesn’t she? гэж лавлана.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-12-10", ruleId: 12, kind: "fill",
+      question: "She left early, ___?",
+      options: ["isn't she","doesn't she","didn't she","hasn't she"], answer: "didn't she",
+      explanation: "Left нь өнгөрсөн цаг учраас didn’t she? гэж лавлана.",
     },
   ],
 };

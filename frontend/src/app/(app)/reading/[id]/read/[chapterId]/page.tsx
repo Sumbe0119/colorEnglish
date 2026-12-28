@@ -75,7 +75,8 @@ export default function ReadingChapterPage() {
   const resumeBaseRef = useRef(0);
   const intentionalStopRef = useRef(false);
   const fallbackTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{x:number;y:number}|null>(null);
+  const mobileScroll = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -146,11 +147,26 @@ export default function ReadingChapterPage() {
   };
 
   const pages = useMemo(
-    () => splitBodyIntoPages(chapter?.body ?? '', 420),
-    [chapter?.body],
+    () => {
+      if (story?.title !== 'Alice in Wonderland' || !chapter?.sentences?.length)
+        return splitBodyIntoPages(chapter?.body ?? '', 420);
+      // Keep each translation beside its entire source, including dialogue.
+      const result: {start:number;end:number;text:string}[] = [];
+      let start = 0;
+      for (const line of chapter.sentences) {
+        if (line.end-start > 420 && line.start>start) {
+          result.push({start,end:line.start,text:chapter.body.slice(start,line.start)});
+          start=line.start;
+        }
+      }
+      result.push({start,end:chapter.body.length,text:chapter.body.slice(start)});
+      return result;
+    },
+    [chapter,story?.title],
   );
 
   const safePageIndex = Math.min(pageIndex, Math.max(0, pages.length - 1));
+  useEffect(()=>{ if(mobileScroll.current) mobileScroll.current.scrollTop=0; },[safePageIndex,chapterId]);
   const currentPage = pages[safePageIndex];
 
   useEffect(() => {
@@ -334,12 +350,12 @@ export default function ReadingChapterPage() {
 
   const canResume = !playing && resumeAt > 0 && resumeAt < chapter.body.length;
   const spread=Math.floor(safePageIndex/2)*2;
-  const renderPage=(index:number)=><BookPage key={chapter.id+':'+index} page={pages[index]} number={index+1} chapter={chapter} highlight={speechChar} show={showMn}/>;
+  const renderPage=(index:number)=><BookPage alice={story.title==='Alice in Wonderland'} key={chapter.id+':'+index} page={pages[index]} number={index+1} chapter={chapter} highlight={speechChar} show={showMn}/>;
   const translations=!!chapter.sentences?.length&&<button className="min-h-11 px-2 text-sm" aria-pressed={showMn} onClick={()=>setShowMn(!showMn)}>{showMn?'Орчуулга нуух':'Орчуулга харах'}</button>;
   return (
     <>
       {/* —— Mobile immersive reader —— */}
-      <div className="relative flex min-h-[100dvh] flex-col bg-black text-sky-300 md:hidden">
+      <div className="relative flex h-[100dvh] min-h-0 flex-col bg-black text-sky-300 md:hidden">
         <div className="flex items-center gap-3 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <Link
             href={`/reading/${id}`}
@@ -359,21 +375,25 @@ export default function ReadingChapterPage() {
         </div>
 
         <div
-          className="flex-1 overflow-y-auto px-5 pb-36 pt-4"
-          onTouchStart={(e) => {
-            touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+          ref={mobileScroll}
+          className="min-h-0 flex-1 overflow-y-auto px-3 pb-40"
+          onTouchCancel={()=>{touchStart.current=null}}
+          onTouchStart={e=>{
+            const t=e.touches[0];
+            touchStart.current=e.touches.length===1?{x:t.clientX,y:t.clientY}:null;
           }}
-          onTouchEnd={(e) => {
-            const start = touchStartX.current;
-            touchStartX.current = null;
-            if (start == null) return;
-            const dx = (e.changedTouches[0]?.clientX ?? start) - start;
-            if (Math.abs(dx) < 56) return;
+          onTouchEnd={e=>{
+            const start=touchStart.current;
+            touchStart.current=null;
+            if(!start||e.touches.length)return;
+            const t=e.changedTouches[0];
+            const dx=t.clientX-start.x;
+            if(Math.abs(dx)<56||Math.abs(dx)<1.5*Math.abs(t.clientY-start.y))return;
             if (dx < 0) goPage(1);
             else goPage(-1);
           }}
         >
-          <div className="flex justify-between items-center"><button className="min-h-11" disabled={!safePageIndex} onClick={()=>goPage(-1)}>Өмнөх</button>{translations}<button className="min-h-11" disabled={safePageIndex>=pages.length-1} onClick={()=>goPage(1)}>Дараах</button></div>
+          <div className="sticky top-0 z-10 flex justify-between items-center bg-black"><button className="min-h-11" disabled={!safePageIndex} onClick={()=>goPage(-1)}>Өмнөх</button>{translations}<button className="min-h-11" disabled={safePageIndex>=pages.length-1} onClick={()=>goPage(1)}>Дараах</button></div>
           {renderPage(safePageIndex)}
         </div>
 

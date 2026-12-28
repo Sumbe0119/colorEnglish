@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Үйлдэлд өртсөн зүйл ганц уу, олон уу? Хэзээ болсон бэ?";
+
 export const b1Rule07: GrammarRule = {
   id: 7,
   title: 'Passive voice',
   titleMn: 'Үйлдэгдэх хэв — хэн хийсэн нь биш, юу болсон нь чухал',
-  hook: '«Энэ байшинг 1950 онд барьсан», «Миний утсыг хулгайлчихжээ» — хэн хийснийг мэдэхгүй эсвэл чухал биш үед үйлдлийг өөрийг нь онцолж сурцгаая.',
-  summary: 'be + Verb3 (past participle) нь үйлдлийн тусагдахууныг өгүүлбэрийн эзэн болгож, үйлдлийг хэн хийсэн нь бус ЮУ БОЛСОН нь чухал гэдгийг заана. Цаг нь be үйл үгээр илэрхийлэгдэнэ: is made, was made, has been made, will be made. Үйлдэгчийг хэлэх бол by + хүн.',
-  description: 'A1, A2-д бид үзсэн бүх өгүүлбэр үйлдэх хэвтэй (active) байсан: эзэн үйлдлийг хийнэ — Bat built this house. Үйлдэгдэх хэвэнд (passive) тусагдахуун эзэн болно: This house was built by Bat. Хэзээ хэрэглэх вэ? Үйлдэгчийг мэдэхгүй (My phone was stolen — хэн хулгайлсныг мэдэхгүй), чухал биш (The road is being repaired — хэн засаж байгаа нь сонин биш), эсвэл ойлгомжтой (He was arrested — цагдаа баривчилсан нь ойлгомжтой) үед. Мөн албан бичиг, мэдээ, шинжлэх ухааны бичвэрт үйлдлийг өөрийг нь онцлохын тулд их хэрэглэдэг. Бүтэц нь be + V3, харин be үйл үг нь цагаа дагана: A1-д үзсэн am/is/are (Present Simple passive), A2-д үзсэн was/were (Past Simple passive), have/has been (Present Perfect passive), will be (Future passive), can be (модаль passive). Тэгэхээр passive нь шинэ цаг биш, харин үзсэн цагуудаа өөр өнцгөөс хэрэглэх арга юм. Монгол хэлэнд «-гд» (баригдсан, хулгайлагдсан) залгавар үйлдэгдэх хэвийг үүсгэдэг ч монголоор ихэвчлэн эзэнгүй өгүүлбэрээр «барьсан», «хулгайлчихжээ» гэж хэлдэг тул англиар passive хэрэглэх газрыг таньж сурах нь чухал.',
+  hook: "Үйлдлийг хэн хийснээс илүү юу болсныг онцолно.",
+  summary: "«Энэ гүүрийг 2010 онд барьсан» гэхэд англиар гүүрийг эхэнд тавьж болно. The bridge was built гэж хэлнэ. Цагаа be үйл үгээр зааж, үндсэн үйл үгийг гурав дахь хэлбэрт оруулна.",
+  selfCheck: { prompt: "Энэ сургуулийг 1995 онд барьсан.", answer: "This school was built in 1995." },
   structure: 'Subject (object of action) + be (am / is / was / has been / will be) + Verb3 + (by + agent)',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule07: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-07-1',
       ruleId: 7,
       kind: 'fill',
       question: 'This temple ___ in the 17th century.',
       options: ['built', 'was built', 'is built', 'has built'],
       answer: 'was built',
-      explanation: 'Сүм өөрөө барьдаггүй, баригддаг — passive. 17-р зуун гэсэн өнгөрсөн цаг тул was built. built дангаараа active, is built одоо цаг.',
-      hint: 'Хэн барьсан нь чухал биш, өнгөрсөн цаг.',
+      explanation: "Сүмийг барьсан учраас үйлдэгдэх хэв хэрэглэнэ. Өнгөрсөн цагийн ганц тоонд was built орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-07-2',
       ruleId: 7,
       kind: 'fill',
-      question: 'The new road ___ at the moment, so the traffic is terrible.',
+      question: "The new road ___ at the moment. (засвар яг одоо үргэлжилж байна)",
       options: ['is repaired', 'is being repaired', 'was repaired', 'repairs'],
       answer: 'is being repaired',
-      explanation: 'at the moment — яг одоо үргэлжилж байгаа тул Present Continuous passive: is being repaired. is repaired гэвэл байнга засдаг гэсэн утга.',
-      hint: 'Яг одоо болж байгаа passive.',
+      explanation: "Яг одоо замыг засаж байгаа тул үйлдэгдэх хэвийн үргэлжилсэн хэлбэр is being repaired орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-07-3',
       ruleId: 7,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Захидлыг эмээ маань бичсэн. (үйлдэгдэх хэвээр)",
       options: [
         'The accident was happened yesterday.',
         'I am born in 2000.',
@@ -214,10 +217,10 @@ export const b1Rule07: GrammarRule = {
         'This car made in Japan.',
       ],
       answer: 'The letter was written by my grandmother.',
-      explanation: 'was + V3 + by + үйлдэгч — зөв passive. happen passive болдоггүй; born өнгөрсөн (was born); made-ийн өмнө be (was made) хэрэгтэй.',
-      hint: 'be + V3 бүрэн, тусагдахуунтай үйл үг.',
+      explanation: "Захидлыг эмээ бичсэн. Захидлыг эхэнд тавьсан тул was written гэж хэлээд бичсэн хүнийг by-аар заана.",
     },
     {
+      hint: quizHint,
       id: 'b1-07-4',
       ruleId: 7,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule07: GrammarRule = {
         'These phones were made in China.',
       ],
       answer: 'These phones are made in China.',
-      explanation: '«Үйлдвэрлэдэг» — байнгын үнэн, одоо цаг; утас өөрөө үйлдвэрлэдэггүй тул passive: are made. were made гэвэл өнгөрсөн болно.',
-      hint: 'Одоо цагийн passive, байнгын үнэн.',
+      explanation: "Утаснуудыг одоо үйлдвэрлэдэг тул олон тооны одоо цагийн үйлдэгдэх хэвээр are made гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-5", ruleId: 7, kind: "fill",
+      question: "This bridge was ___ in 2010.",
+      options: ["built","build","building","builds"], answer: "built",
+      explanation: "Гүүрийг 2010 онд барьсан тул was built хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-6", ruleId: 7, kind: "fill",
+      question: "New homes are being ___ here.",
+      options: ["built","build","building","builds"], answer: "built",
+      explanation: "Одоо баригдаж буй олон байшинг are being built гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-7", ruleId: 7, kind: "fill",
+      question: "The school will be ___ next year.",
+      options: ["built","build","building","builds"], answer: "built",
+      explanation: "Ирэх жил баригдах сургуулийг will be built гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-8", ruleId: 7, kind: "fill",
+      question: "The doors ___ locked at midnight yesterday.",
+      options: ["was","were","is","are"], answer: "were",
+      explanation: "Doors олон тоо, yesterday өнгөрсөн хугацаа тул were locked гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-9", ruleId: 7, kind: "fill",
+      question: "Tea ___ grown here every year.",
+      options: ["was","were","is","are"], answer: "is",
+      explanation: "Tea нь тоолдоггүй нэр үг. Жил бүр тарьдаг тул is grown орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-7-10", ruleId: 7, kind: "fill",
+      question: "My bag ___ stolen last night.",
+      options: ["was","were","is","are"], answer: "was",
+      explanation: "Нэг цүнхийг урьд шөнө хулгайлсан тул was stolen гэнэ.",
     },
   ],
 };

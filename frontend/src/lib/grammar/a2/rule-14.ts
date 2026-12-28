@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Than, the эсвэл as … as байгааг анзаараарай.";
+
 export const a2Rule14: GrammarRule = {
   id: 14,
   title: 'Comparatives & superlatives',
   titleMn: 'Харьцуулсан ба хамгийн зэрэг — -аас илүү, хамгийн',
-  hook: 'Улаанбаатар Дархнаас том. Харин Монголын хамгийн том хот аль вэ? — «-аас том», «хамгийн том» гэдгийг англиар яаж хэлэх вэ?',
-  summary: 'Хоёр зүйлийг харьцуулахад богино тэмдэг нэрэнд -er, урт тэмдэг нэрийн өмнө more нэмээд than-аар холбоно: bigger than, more interesting than. Гурав ба түүнээс олон зүйлээс хамгийн нь гэхэд the + -est / the most хэрэглэнэ: the biggest, the most interesting.',
-  description: 'Хоёр хүн, юмыг харьцуулахад тэмдэг нэрийн харьцуулсан зэрэг (comparative), гурав ба түүнээс олноос хамгийнхыг ялгахад хамгийн зэрэг (superlative) хэрэглэнэ. Аль хэлбэрийг сонгохыг тэмдэг нэрийн урт шийднэ: нэг үет богино үгэнд -er / -est залгана (tall → taller → the tallest), хоёр ба түүнээс олон үет урт үгийн өмнө more / the most тавина (expensive → more expensive → the most expensive). -y-ээр төгссөн хоёр үет үг богино үг шиг -ier / -iest авна: happy → happier → the happiest. Цөөн хэдэн үг өөрийн онцгой хэлбэртэй: good → better → the best, bad → worse → the worst. Харьцуулсан зэргийн ард than (…-аас) ирдэг бол хамгийн зэргийн өмнө үргэлж the тавина. Монголоор «-аас илүү том», «хамгийн том» гэж тусдаа үгээр хэлдэг бол англиар тэмдэг нэр өөрөө хувирдаг гэдгийг санаарай. Мөн дайвар үгийг адилхан харьцуулж болно: faster, more slowly, better.',
+  hook: "Хоёр зүйлийг харьцуулж, бүлгээс нэгийг онцолно.",
+  summary: "«А-аас хямд» гэдэгт -аас нь англиар cheaper than A болно. Бүлэг дотроо хамгийн хямд бол the cheapest. Expensive зэрэг урт үгэнд more, the most хэрэглэнэ.",
+  selfCheck: { prompt: "Энэ цүнх тэр цүнхнээс хямд.", answer: "This bag is cheaper than that one." },
   structure: 'A + be + adjective-er / more adjective + than + B · the + adjective-est / the most adjective',
   structureParts: [
     { text: 'A', part: 'subject' },
@@ -185,30 +187,31 @@ export const a2Rule14: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'a2-14-1',
       ruleId: 14,
       kind: 'fill',
       question: 'My new laptop is ___ than my old one.',
       options: ['more fast', 'faster', 'fastest', 'the fastest'],
       answer: 'faster',
-      explanation: 'Хоёр зүйлийг than-аар харьцуулж байгаа тул харьцуулсан зэрэг. fast богино үг тул -er авна, more fast буруу. fastest / the fastest бол хамгийн зэрэг — than-тай хамт орохгүй.',
-      hint: 'than байна — хоёр зүйлийг харьцуулж байна.',
+      explanation: "Хоёр зөөврийн компьютерын хурдыг харьцуулахдаа faster than гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'a2-14-2',
       ruleId: 14,
       kind: 'fill',
       question: 'This is ___ film I have ever seen.',
       options: ['the most interesting', 'the interestingest', 'more interesting', 'most interesting'],
       answer: 'the most interesting',
-      explanation: 'interesting урт үг тул the most. -est залгахгүй. more interesting бол харьцуулсан зэрэг, энд «хамгийн» гэсэн утга хэрэгтэй. the-гүй most interesting хамгийн зэрэг болж чадахгүй.',
-      hint: 'Урт тэмдэг нэр, «хамгийн» утгатай — the-гээ бүү мартаарай.',
+      explanation: "Үзсэн бүх киноноос хамгийн сонирхолтойг онцолж the most interesting гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'a2-14-3',
       ruleId: 14,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Түүний англи хэл минийхээс сайн гэдгийг хэрхэн хэлэх вэ?",
       options: [
         'Her English is more good than mine.',
         'Her English is gooder than mine.',
@@ -216,10 +219,10 @@ export const a2Rule14: GrammarRule = {
         'Her English is better from mine.',
       ],
       answer: 'Her English is better than mine.',
-      explanation: 'good онцгой хэлбэртэй: better. more good, gooder гэж байхгүй. Харьцуулалтад from биш than хэрэглэнэ.',
-      hint: 'good-ын харьцуулсан зэрэг дүрэм дагадаггүй.',
+      explanation: "Good-ийн харьцуулсан зэрэг better. Mine гэдэг нь энд my English-ийг орлож байна.",
     },
     {
+      hint: quizHint,
       id: 'a2-14-4',
       ruleId: 14,
       kind: 'translate',
@@ -231,8 +234,49 @@ export const a2Rule14: GrammarRule = {
         'This is the bigest shop of the city.',
       ],
       answer: 'This is the biggest shop in the city.',
-      explanation: 'big богино үг тул -est, сүүлийн g давхарлана: biggest. the most big буруу; bigger бол харьцуулсан зэрэг; bigest зөв бичгийн алдаа, мөн газар заахад in the city гэнэ.',
-      hint: 'Богино үг, нэг эгшиг + нэг гийгүүлэгчээр төгсдөг.',
+      explanation: "Бүх дэлгүүрээс хамгийн томыг the biggest гэнэ. Big дээр -est нэмэхэд g давхардана.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-5", ruleId: 14, kind: "fill",
+      question: "My cousin is ___ than my brother.",
+      options: ["taller","tallest","tall","more tall"], answer: "taller",
+      explanation: "Хоёр хүний өндрийг харьцуулахад taller than орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-6", ruleId: 14, kind: "fill",
+      question: "She is the ___ in our class.",
+      options: ["taller","tallest","tall","more tall"], answer: "tallest",
+      explanation: "Ангиасаа хамгийн өндөр бол the tallest гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-7", ruleId: 14, kind: "fill",
+      question: "I'm as ___ as my dad.",
+      options: ["taller","tallest","tall","more tall"], answer: "tall",
+      explanation: "As … as-ийн дунд үндсэн хэлбэр tall хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-8", ruleId: 14, kind: "fill",
+      question: "This is ___ than mine.",
+      options: ["better","best","good","more good"], answer: "better",
+      explanation: "Good-ийн харьцуулсан зэрэг нь better. Энд than оржээ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-9", ruleId: 14, kind: "fill",
+      question: "It's the ___ of all.",
+      options: ["better","best","good","more good"], answer: "best",
+      explanation: "Бүгдээс хамгийн сайн гэвэл the best of all гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-14-10", ruleId: 14, kind: "fill",
+      question: "It tastes as ___ as before.",
+      options: ["better","best","good","more good"], answer: "good",
+      explanation: "Өмнөхтэй адил сайхан амттай гэдгийг as good as before гэж хэлнэ.",
     },
   ],
 };

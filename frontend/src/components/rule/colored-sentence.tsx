@@ -85,6 +85,7 @@ export function SpeakButton({
   className?: string;
   label?: string;
 }) {
+  const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   // Компонент бүрт тогтвортой (identity хадгалагдсан) reset функц — claim/release харьцуулалтад хэрэгтэй.
   const reset = useRef(() => setPlaying(false)).current;
@@ -103,6 +104,7 @@ export function SpeakButton({
 
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
+    setFailed(false);
     run.current += 1;
     if (playing) {
       stopSpeech();
@@ -118,17 +120,23 @@ export function SpeakButton({
       releaseSpeech(reset);
       reset();
     };
-    void speakEnglish(stripMarkup(text), { onEnd: finish, onError: finish });
+    const fail = () => {
+      if (run.current !== id || !isSpeechOwner(reset)) return;
+      finish();
+      setFailed(true);
+    };
+    void speakEnglish(stripMarkup(text), { onEnd: finish, onError: fail }).catch(fail);
   };
 
   return (
+    <span className="relative inline-flex shrink-0">
     <button
       type="button"
       onClick={toggle}
       aria-label={playing ? 'Зогсоох' : label}
       title={playing ? 'Зогсоох' : label}
       className={cn(
-        'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors',
+        'inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-md border transition-colors',
         playing
           ? 'border-brand/50 bg-brand/15 text-brand'
           : 'border-ink-600 bg-ink-800/70 text-mist-400 hover:border-brand/40 hover:text-brand',
@@ -137,6 +145,8 @@ export function SpeakButton({
     >
       {playing ? <Square className="h-3 w-3" /> : <Volume2 className="h-3.5 w-3.5" />}
     </button>
+    {failed && <span role="status" className="absolute bottom-full right-0 z-10 w-36 rounded-md border border-danger/40 bg-ink-900 p-2 text-xs text-danger">Дуудлага тоглосонгүй. Дахин оролдоно уу.</span>}
+    </span>
   );
 }
 

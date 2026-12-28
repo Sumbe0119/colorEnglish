@@ -49,7 +49,7 @@ export function Section({
         >
           <Icon className="h-4 w-4" />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-36 break-words">
           <h3 className="font-display text-base font-semibold text-mist-50">{title}</h3>
           {subtitle && <p className="mt-0.5 text-xs text-mist-400">{subtitle}</p>}
         </div>

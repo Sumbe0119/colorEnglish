@@ -83,6 +83,9 @@ export class GrammarService {
     }
     for (const r of results) {
       this.assertRuleId(level, r.ruleId);
+      if (['a1', 'a2', 'b1'].includes(level) && r.total !== 10) {
+        throw new BadRequestException('Хичээлийн шалгалт 10 асуулттай байна. Хуудсаа шинэчилж дахин оролдоно уу.');
+      }
       if (r.correct > r.total) throw new BadRequestException('Зөв хариулт нийт асуултаас их байж болохгүй');
     }
 

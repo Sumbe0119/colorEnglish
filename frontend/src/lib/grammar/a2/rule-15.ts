@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Ширхгээр тоолох уу, хэмжээгээр хэлэх үү?";
+
 export const a2Rule15: GrammarRule = {
   id: 15,
   title: 'too / enough / much / many / little / few',
   titleMn: 'Хэмжээ заах үгс — хэт, хангалттай, их, цөөн',
-  hook: '«Хэт халуун», «хангалттай мөнгө», «цөөхөн хүн», «жаахан цаг» — хэмжээгээ англиар нарийн хэлж чадаж байна уу?',
-  summary: 'much / little тоологдохгүй, many / few тоологдох нэр үгтэй, a lot of хоёуланд нь орно. too нь «хэт их, хэрэгтэйгээс илүү» гэсэн сөрөг утгатай, enough нь «хангалттай» гэсэн утгатай бөгөөд тэмдэг нэрийн ард, нэр үгийн өмнө ордог.',
-  description: 'А1-д бид some / any болон тоологдох, тоологдохгүй нэр үгийн ялгааг үзсэн. Одоо хэмжээг илүү нарийн хэлж сурна. much (их) болон little (бага) нь water, money, time гэх мэт тоологдохгүй нэр үгтэй, many (олон) болон few (цөөн) нь books, people, cars гэх мэт тоологдох нэр үгтэй хэрэглэнэ. a lot of хоёуланд нь тохирох тул батлах өгүүлбэрт хамгийн аюулгүй сонголт юм. a little / a few нь «жаахан, хэдэн» гэсэн эерэг утгатай бол а-гүй little / few нь «бараг байхгүй» гэсэн сөрөг утгатай. too + тэмдэг нэр (too hot) нь «хэрэгтэйгээс хэт их» гэсэн сөрөг утга илэрхийлдэг тул very-тэй андуурч болохгүй. enough (хангалттай) нэр үгийн өмнө (enough money), харин тэмдэг нэрийн ард (big enough) ордог онцлогтой. How much / How many асуултын үгс ч энэ дүрмийг дагана: How much water? How many people?',
+  hook: "Хэр их, хэр олон, хүрэлцэх эсэхийг хэлнэ.",
+  summary: "Тоолдог зүйлд many, few, хэмждэг зүйлд much, little хэрэглэнэ. Too hot бол хэт халуун, warm enough бол хангалттай дулаан. Enough нь нэр үгийн өмнө, тэмдэг нэрийн дараа орно.",
+  selfCheck: { prompt: "Бидэнд хангалттай цаг алга.", answer: "We don’t have enough time." },
   structure: 'too + adjective · adjective + enough · enough + noun · much / little + uncountable · many / few + countable',
   structureParts: [
     { text: 'too', part: 'modifier' },
@@ -187,30 +189,31 @@ export const a2Rule15: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'a2-15-1',
       ruleId: 15,
       kind: 'fill',
       question: 'There isn\'t ___ milk in the fridge.',
       options: ['many', 'much', 'few', 'a few'],
       answer: 'much',
-      explanation: 'milk тоологдохгүй, өгүүлбэр үгүйсгэх хэлбэртэй тул much. many, few, a few зөвхөн тоологдох олон тооны нэр үгтэй ордог.',
-      hint: 'Сүүг тоолж болох уу?',
+      explanation: "Milk-ийг хэмжээгээр авч үзсэн тул much хэрэглэнэ. Many нь ширхгээр тоолдог нэр үгтэй орно.",
     },
     {
+      hint: quizHint,
       id: 'a2-15-2',
       ruleId: 15,
       kind: 'fill',
-      question: 'The coffee is ___ for me. I can\'t drink it.',
-      options: ['very hot', 'too hot', 'hot enough', 'enough hot'],
+      question: "The coffee is ___ for me to drink. (ууж чадахааргүй халуун)",
+      options: ["too hot","hot too","too much hot","enough hot"],
       answer: 'too hot',
-      explanation: '«Ууж чадахгүй» гэдэг нь хэтэрсэн, асуудалтай гэсэн утга тул too hot. very hot зүгээр л тайлбар; hot enough «хангалттай халуун» гэсэн эерэг утгатай; enough hot дараалал буруу.',
-      hint: 'Ууж чадахгүй байгаа — асуудал байна.',
+      explanation: "Ууж чадахааргүй халуун учраас too hot буюу хэт халуун гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'a2-15-3',
       ruleId: 15,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Өрөө бидэнд хангалттай том гэдгийг хэрхэн хэлэх вэ?",
       options: [
         'This room is enough big for us.',
         'This room is big enough for us.',
@@ -218,14 +221,14 @@ export const a2Rule15: GrammarRule = {
         'This room is big too for us.',
       ],
       answer: 'This room is big enough for us.',
-      explanation: 'enough тэмдэг нэрийн ард орно: big enough. enough big буруу дараалал. too болон enough хоёрыг давхар хэрэглэхгүй. big too утгагүй.',
-      hint: 'Тэмдэг нэрийн ард уу, өмнө үү?',
+      explanation: "Enough нь тэмдэг нэрийн дараа орно. Big enough гэдэг нь хангалттай том гэсэн утгатай.",
     },
     {
+      hint: quizHint,
       id: 'a2-15-4',
       ruleId: 15,
       kind: 'translate',
-      question: 'Надад хэдэн асуулт байна.',
+      question: "Надад асуух хэдэн зүйл бий. (хэд байгааг онцолж байна)",
       options: [
         'I have a little questions.',
         'I have few questions.',
@@ -233,8 +236,49 @@ export const a2Rule15: GrammarRule = {
         'I have much questions.',
       ],
       answer: 'I have a few questions.',
-      explanation: 'questions тоологдох, «хэдэн» гэдэг эерэг утгатай тул a few. a little тоологдохгүй нэр үгтэй; few «бараг байхгүй» гэсэн сөрөг утгатай; much тоологдох олон тоотой орохгүй.',
-      hint: '«Хэдэн» — зарим нь бий, эерэг утга.',
+      explanation: "Questions нь тоологдоно. A few гэвэл хэдэн асуулт бий, few гэвэл цөөн байгааг онцолно.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-5", ruleId: 15, kind: "fill",
+      question: "How ___ eggs do we need?",
+      options: ["many","much","few","little"], answer: "many",
+      explanation: "Өндгийг ширхгээр тоолох тул how many eggs гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-6", ruleId: 15, kind: "fill",
+      question: "How ___ flour is left?",
+      options: ["many","much","few","little"], answer: "much",
+      explanation: "Гурилын хэмжээг how much flour гэж асууна.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-7", ruleId: 15, kind: "fill",
+      question: "Only a ___ seats remain.",
+      options: ["many","much","few","little"], answer: "few",
+      explanation: "Seats олон тоотой. Цөөн хэдэн суудлыг a few seats гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-8", ruleId: 15, kind: "fill",
+      question: "Add a ___ salt.",
+      options: ["many","much","few","little"], answer: "little",
+      explanation: "Давсыг хэмжээгээр хэлнэ. Бага зэрэг гэвэл a little salt гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-9", ruleId: 15, kind: "fill",
+      question: "There isn't ___ milk. (их үлдээгүй)",
+      options: ["many","much","few","little"], answer: "much",
+      explanation: "Milk нь тоолдоггүй нэр үг тул isn’t much milk орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-15-10", ruleId: 15, kind: "fill",
+      question: "We don't have ___ plates. (олон биш)",
+      options: ["many","much","few","little"], answer: "many",
+      explanation: "Тавгийг ширхгээр тоолдог тул олон биш гэвэл don’t have many plates гэнэ.",
     },
   ],
 };

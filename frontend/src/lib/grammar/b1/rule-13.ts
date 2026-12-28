@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Тодруулга нь хүн, зүйл, эзэмшил эсвэл газрын алийг зааж байна вэ?";
+
 export const b1Rule13: GrammarRule = {
   id: 13,
   title: 'Defining vs. non-defining relative clauses',
   titleMn: 'Тодотгол гишүүн өгүүлбэрийн хоёр төрөл — заавал хэрэгтэй ба нэмэлт мэдээлэл',
-  hook: '«Миний Дарханд амьдардаг ах» (нэг ах) уу, «Миний ах, Дарханд амьдардаг» (ганц ах, нэмэлт мэдээлэл) үү? Таслал утгыг өөрчилдөг.',
-  summary: 'Тодорхойлох (defining) тодотгол өгүүлбэр нь ЯМАР хүн/юмны тухай ярьж байгааг тодруулна, таслалгүй, that хэрэглэж болно, тусагдахууны төлөөний үгийг орхиж болно. Тодорхойлохгүй (non-defining) тодотгол өгүүлбэр нь аль хэдийн тодорхой хүн/юмны тухай НЭМЭЛТ мэдээлэл өгнө, таслалтай, that хэрэглэхгүй, төлөөний үгийг орхиж болохгүй. Мөн whose (хэний), whom, where, when-ийг үзнэ.',
-  description: 'A2 түвшинд бид who / which / that / where-ээр тодотгол өгүүлбэр үүсгэж сурсан: The man who lives next door is a doctor. Эдгээр нь бүгд ТОДОРХОЙЛОХ (defining) тодотгол байсан — аль хүн, аль юмны тухай ярьж байгааг заана, хасвал утга дутуу болно. B1-д хоёр дахь төрлийг нэмнэ: ТОДОРХОЙЛОХГҮЙ (non-defining) тодотгол. Энэ нь аль хэдийн тодорхой байгаа хүн, юмны тухай нэмэлт, хажуугийн мэдээлэл өгнө: My brother, who lives in Darkhan, is a doctor — надад ганц ах бий, тэр Дарханд амьдардаг (нэмэлт), эмч. Харьцуулбал My brother who lives in Darkhan is a doctor — надад хэд хэдэн ах бий, Дарханд амьдардаг нь эмч. Хоёр төрлийн гурван ялгаа: (1) non-defining нь таслалаар тусгаарлагдана, (2) non-defining-д that хэрэглэхгүй — зөвхөн who / which / whose / where, (3) non-defining-д төлөөний үгийг орхиж болохгүй. Мөн шинэ төлөөний үгс: whose (хэний — эзэмшил), whom (хэнийг — албан ёсны тусагдахуун), when (хэзээ — цаг), why (яагаад — шалтгаан). Which нь non-defining-д өмнөх бүтэн өгүүлбэрийг ч заадаг: He passed the exam, which surprised everyone. Монголоор тодотгол өгүүлбэр тодотгож буй үгийнхээ ӨМНӨ ирдэг (Дарханд амьдардаг ах) бол англиар АРД нь ирдэг (brother who lives in Darkhan), таслалын ялгаа монголд хэлбэрээр биш аялгаар илэрдэг.',
+  hook: "Ялгаж заасан болон нэмэлт мэдээллийг ялган бичнэ.",
+  summary: "My brother who lives in Darkhan гэвэл аль ахыгаа хэлж байгааг тодруулна. My brother, who lives in Darkhan, гэвэл Дарханд амьдардаг нь нэмэлт мэдээлэл. Ийм таслалтай хэсэгт that хэрэглэхгүй.",
+  selfCheck: { prompt: "Дарханд амьдардаг Бат бол миний найз.", answer: "Bat, who lives in Darkhan, is my friend." },
   structure: 'Noun + who / which / that + clause (defining, таслалгүй) · Noun, + who / which + clause, (non-defining, таслалтай)',
   structureParts: [
     { text: 'My brother', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule13: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-13-1',
       ruleId: 13,
       kind: 'fill',
       question: 'My mother, ___ is a nurse, works at night.',
       options: ['that', 'who', 'which', 'whose'],
       answer: 'who',
-      explanation: 'Таслалтай non-defining тодотгол, хүний тухай тул who. that non-defining-д хэрэглэхгүй, which юманд, whose эзэмшилд.',
-      hint: 'Таслалтай бол that болохгүй.',
+      explanation: "Ээжийн тухай нэмэлт мэдээллийг таслалаар тусгаарлаж, хүнийг who-оор заана. Энд that хэрэглэдэггүй.",
     },
     {
+      hint: quizHint,
       id: 'b1-13-2',
       ruleId: 13,
       kind: 'fill',
       question: 'That\'s the woman ___ son won the competition.',
       options: ['who', 'which', 'whose', 'that'],
       answer: 'whose',
-      explanation: '«Хүү нь тэмцээнд түрүүлсэн эмэгтэй» — эзэмшил (her son) тул whose. Ард нь нэр үг (son) байгаа нь whose-ийн шинж.',
-      hint: '«-ын нь» = эзэмшил.',
+      explanation: "Хүү нь хэнийх болохыг заасан тул whose son гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-13-3',
       ruleId: 13,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Тэр ажилд орсон нь хэнийг ч гайхшруулаагүй.",
       options: [
         'Paris, that is the capital of France, is beautiful.',
         'The man which lives next door is a doctor.',
@@ -214,14 +217,14 @@ export const b1Rule13: GrammarRule = {
         'The hotel, we stayed in, was expensive.',
       ],
       answer: 'She got the job, which surprised nobody.',
-      explanation: 'Non-defining which өмнөх бүтэн өгүүлбэрийг заана — зөв. Paris-ийн ард that болохгүй (which); хүнд which биш who; non-defining-д төлөөний үгийг орхихгүй (which we stayed in).',
-      hint: 'Таслалын ард that байж болохгүй, төлөөний үг орхигдохгүй.',
+      explanation: "Ажилд орсон явдлыг бүхэлд нь which зааж байгаа тул өмнө нь таслал тавина.",
     },
     {
+      hint: quizHint,
       id: 'b1-13-4',
       ruleId: 13,
       kind: 'translate',
-      question: 'Энэ бол миний өссөн хот.',
+      question: "Энэ бол миний өссөн хот. (яг аль хотыг хэлж байгааг тодруул)",
       options: [
         'This is the town where I grew up.',
         'This is the town which I grew up.',
@@ -229,8 +232,49 @@ export const b1Rule13: GrammarRule = {
         'This is the town who I grew up.',
       ],
       answer: 'This is the town where I grew up.',
-      explanation: 'Газар + өссөн (in the town) — where. Аль хот гэдгийг тодорхойлж байгаа тул таслалгүй defining. which гэвэл угтвар үг (in which) хэрэгтэй болно.',
-      hint: 'Газар заасан defining тодотгол.',
+      explanation: "Чухам аль хотыг хэлж байгааг ялгаж байгаа тул town where I grew up гэж таслалгүй бичнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-5", ruleId: 13, kind: "fill",
+      question: "My aunt, ___ lives in Japan, called.",
+      options: ["who","which","whose","where"], answer: "who",
+      explanation: "Авга эсвэл нагац эгчийн тухай нэмэлт мэдээлэлд who хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-6", ruleId: 13, kind: "fill",
+      question: "My car, ___ is blue, broke down.",
+      options: ["who","which","whose","where"], answer: "which",
+      explanation: "Машины тухай нэмэлт мэдээллийг which is blue гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-7", ruleId: 13, kind: "fill",
+      question: "Bat, ___ son is a pilot, is here.",
+      options: ["who","which","whose","where"], answer: "whose",
+      explanation: "Батын хүүг зааж байгаа тул whose son гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-8", ruleId: 13, kind: "fill",
+      question: "This is the park ___ we met.",
+      options: ["who","which","whose","where"], answer: "where",
+      explanation: "Уулзсан газраа the park where we met гэж тодруулна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-9", ruleId: 13, kind: "fill",
+      question: "My phone, ___ I bought yesterday, is broken.",
+      options: ["who","which","whose","where"], answer: "which",
+      explanation: "Өчигдөр авсан зүйл нь утас. Таслалаар тусгаарласан тайлбарт which хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-13-10", ruleId: 13, kind: "fill",
+      question: "The man ___ keys I found thanked me.",
+      options: ["who","which","whose","where"], answer: "whose",
+      explanation: "Олсон түлхүүрүүд нь тэр хүнийх тул whose keys гэнэ.",
     },
   ],
 };

@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Одоогийн нөхцөлийг өөрөөр төсөөлж байна уу?";
+
 export const b1Rule05: GrammarRule = {
   id: 5,
   title: 'Second conditional',
   titleMn: 'Хоёрдугаар нөхцөл — бодит бус, төсөөллийн «хэрэв … байсан бол … байх байсан»',
-  hook: '«Хэрэв би сая доллартай байсан бол дэлхийгээр аялах байсан» — бодит байдалд байхгүй, зүгээр л төсөөлж буй нөхцөлийг хэлж сурцгаая.',
-  summary: 'If + Past Simple, + would + Verb1 нь одоо эсвэл ирээдүйд бодитоор болох магадлал багатай, төсөөллийн нөхцөл ба түүний үр дагаврыг заана. Past Simple хэрэглэж байгаа ч өнгөрсөн цагийн тухай биш — «бодит биш» гэдгийг л заана.',
-  description: 'A2 түвшинд бид Zero conditional (If you heat ice, it melts — үргэлж үнэн) болон First conditional (If it rains, I will stay home — ирээдүйд бодитоор болж магадгүй) хоёрыг үзсэн. Second conditional бол огт өөр ертөнц: одоо байгаа бодит байдлаас ӨӨР төсөөллийн нөхцөл. If I had a million dollars, I would travel the world — надад сая доллар БАЙХГҮЙ, зүгээр л төсөөлж байна. Хэлбэр нь If + Past Simple, would + Verb1. Энд Past Simple хэрэглэж байгаа нь өнгөрсөн цагийг заадаггүй, харин «энэ бодит биш, зөвхөн төсөөлөл» гэдгийг заана. First conditional-тай харьцуулбал: If I have time, I will help you (цаг гарах магадлалтай) — If I had time, I would help you (одоо цаг байхгүй, харамсалтай). be үйл үгийг бүх биед were гэж хэрэглэдэг: If I were you, I would … — «би чиний оронд байсан бол» гэсэн зөвлөгөөний бүтэц. Мөн would-ын оронд could (чадах байсан), might (магадгүй) хэрэглэж болно. Монголоор «хэрэв … байсан бол … байх байсан» гэсэн хэлбэр бодит бус нөхцөлийг яг илэрхийлдэг тул монгол орчуулга нь дүрмийг ойлгоход тусална.',
+  hook: "Одоогийн байдлыг өөрөөр төсөөлж ярина.",
+  summary: "«Хэрэв завтай байсан бол» гэдэг нь одоо завгүй гэсэн санаа байж болно. If I had time гэж өнгөрсөн хэлбэр хэрэглээд, төсөөлсөн үр дүнг would дээр үндсэн үйл үг нэмж хэлнэ.",
+  selfCheck: { prompt: "Би чиний оронд бол түүн рүү залгах байсан.", answer: "If I were you, I’d call her." },
   structure: 'If + subject + Past Simple, + subject + would / could / might + Verb1',
   structureParts: [
     { text: 'If', part: 'modifier' },
@@ -183,30 +185,31 @@ export const b1Rule05: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-05-1',
       ruleId: 5,
       kind: 'fill',
       question: 'If I ___ a car, I would drive to work.',
       options: ['have', 'had', 'would have', 'will have'],
       answer: 'had',
-      explanation: 'Үр дагаврын хэсэгт would байгаа тул Second conditional — if-ийн хэсэгт Past Simple: had. would, will-ийг if-ийн хэсэгт хэрэглэхгүй.',
-      hint: 'would байвал if-ийн хэсэгт ямар цаг вэ?',
+      explanation: "Одоо машингүй ч машинтай бол гэж төсөөлсөн тул if I had гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-05-2',
       ruleId: 5,
       kind: 'fill',
-      question: 'If I ___ you, I would apologise to her.',
-      options: ['am', 'was', 'were', 'be'],
+      question: "If I ___ you, I would apologise to her. (албан бичгийн хэв маяг)",
+      options: ["were","am","will be","be"],
       answer: 'were',
-      explanation: 'If I were you — тогтсон хэллэг, бүх биед were. «Би чиний оронд байсан бол» гэсэн зөвлөгөө.',
-      hint: 'Зөвлөгөөний тогтсон хэллэг.',
+      explanation: "Бусдын оронд өөрийгөө тавьж зөвлөхөд If I were you гэдэг хэвшмэл хэллэг хэрэглэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-05-3',
       ruleId: 5,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Хэрэв надад зав байсан бол би чамд туслах байсан. (одоо завгүй)",
       options: [
         'If I would have time, I would help you.',
         'If I had time, I will help you.',
@@ -214,14 +217,14 @@ export const b1Rule05: GrammarRule = {
         'If I have time, I would help you.',
       ],
       answer: 'If I had time, I would help you.',
-      explanation: 'Second conditional: If + Past Simple, would + V1. If-ийн хэсэгт would байхгүй; Past Simple-тэй would хослоно, will биш.',
-      hint: 'Past Simple + would.',
+      explanation: "Одоогийн байдлыг өөрөөр төсөөлөхөд if I had time, үр дүнд I would help гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-05-4',
       ruleId: 5,
       kind: 'translate',
-      question: 'Хэрэв би далайн ойролцоо амьдардаг байсан бол өдөр бүр сэлэх байсан.',
+      question: "Би далайн ойролцоо амьдардаг бол өдөр бүр сэлэх байсан. (одоо хол амьдардаг)",
       options: [
         'If I lived near the sea, I would swim every day.',
         'If I live near the sea, I will swim every day.',
@@ -229,8 +232,49 @@ export const b1Rule05: GrammarRule = {
         'If I lived near the sea, I swim every day.',
       ],
       answer: 'If I lived near the sea, I would swim every day.',
-      explanation: '«Амьдардаг байсан бол … сэлэх байсан» — бодит бус төсөөлөл (би далайн ойролцоо амьдардаггүй). If + Past Simple, would + V1.',
-      hint: '«-сан бол … -х байсан» = Second conditional.',
+      explanation: "Одоо далайн ойролцоо амьдардаггүй учраас төсөөлсөн нөхцөлд lived, үр дүнд would swim орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-5", ruleId: 5, kind: "fill",
+      question: "If I ___ more time, I would travel.",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Завтай гэж төсөөлөхдөө if I had more time гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-6", ruleId: 5, kind: "fill",
+      question: "If she ___ a car, she would drive.",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Тэр машинтай байсан бол гэдгийг if she had a car гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-7", ruleId: 5, kind: "fill",
+      question: "What would you do if you ___ a year off?",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Бүтэн жил амрах боломжтой гэж төсөөлсөн тул if you had a year off орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-8", ruleId: 5, kind: "fill",
+      question: "If I were free, I ___ with you.",
+      options: ["would go","went","will go","going"], answer: "would go",
+      explanation: "Завтай байсан бол хамт явах байсныг I would go гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-9", ruleId: 5, kind: "fill",
+      question: "If he ___ now, he would arrive early.",
+      options: ["would go","went","will go","going"], answer: "went",
+      explanation: "Одоо гарвал гэж төсөөлөхдөө if he went now гэнэ. Went нь энд өнгөрсөн явдал заахгүй.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-5-10", ruleId: 5, kind: "fill",
+      question: "We ___ abroad if we could.",
+      options: ["would go","went","will go","going"], answer: "would go",
+      explanation: "Боломжтой байсан бол гадаад явах байсныг we would go abroad гэнэ.",
     },
   ],
 };

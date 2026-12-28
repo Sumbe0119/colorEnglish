@@ -62,6 +62,25 @@ type Props = {
   intro: string;
 };
 
+const goals: Partial<Record<GrammarLevel, string[]>> = {
+  a1: [
+    'Өөрийгөө танилцуулж, гэр бүл, эд зүйлсээ нэрлэх. Хэн, юу, хаана байгааг хэлэх.',
+    'Өдөр бүр хийдэг зүйлээ одоо хийж буй үйлдлээс ялгах. Асуулт тавьж, үгүйсгэж хариулах.',
+    'Юу чаддагаа хэлэх, зөвшөөрөл асуух, өчигдөр хийсэн зүйлээ ярих.',
+    'Цаг товлох, зам заах, тоо хэмжээ асуух, эелдгээр захиалах.',
+  ],
+  a2: [
+    'Өнгөрсөн явдлыг дарааллаар ярих. Хийж үзсэн зүйлээ хэзээ хийснээс нь ялгаж хэлэх.',
+    'Уулзалт товлох, төлөвлөгөөгөө тайлбарлах, хүсэлт тавих, зөвлөгөө өгөх.',
+    'Үнэ, хэмжээ, тоо ширхгийг харьцуулах. Сонголтынхоо шалтгаан, нөхцөлийг хэлэх.',
+  ],
+  b1: [
+    'Үйл явдлыг холбоотой ярихдаа аль нь түрүүлж болсон, хэр удаан үргэлжилснийг тодруулах.',
+    'Хүний хэлсэн үг, асуулт, хүсэлтийг дамжуулах. Мэдээллийг эелдгээр лавлах.',
+    'Сонголтоо үндэслэлтэй тайлбарлаж, өөр нөхцөлд юу хийхээ төсөөлөн ярих.',
+  ],
+};
+
 export function GrammarLevelPage({ level, rules, headingLead, headingAccent, intro }: Props) {
   const rulesById = useMemo<ReadonlyMap<number, GrammarRule>>(
     () => new Map(rules.map((rule) => [rule.id, rule])),
@@ -191,9 +210,16 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
       setQuizSave({ sessionKey, results, status: 'saving', newlyUnlocked: [] });
       try {
         const outcome = await recordQuiz(results);
+        const unlocked = new Set(outcome.newlyUnlocked);
+        // Эхний үнэгүй хичээлүүд болон давтан шалгалтын дараах хичээл аль хэдийн нээлттэй байж болно.
+        const single = results.length === 1 ? results[0] : undefined;
+        if (single && outcome.progress.rules[single.ruleId]?.passed &&
+            outcome.progress.rules[single.ruleId + 1]?.canOpen) {
+          unlocked.add(single.ruleId + 1);
+        }
         setQuizSave((prev) =>
           prev?.sessionKey === sessionKey
-            ? { sessionKey, results, status: 'saved', newlyUnlocked: outcome.newlyUnlocked }
+            ? { sessionKey, results, status: 'saved', newlyUnlocked: [...unlocked] }
             : prev,
         );
       } catch {
@@ -270,7 +296,21 @@ export function GrammarLevelPage({ level, rules, headingLead, headingAccent, int
         <h1 className="ce-heading max-w-3xl">
           {headingLead} <span className="text-brand">{headingAccent}</span>
         </h1>
-        <p className="ce-intro">{intro}</p>
+        {goals[level] ? (
+          <section className="mt-4 max-w-3xl text-sm leading-6 text-mist-200">
+            <h2 className="font-semibold text-mist-50">{level.toUpperCase()} түвшний гол чадварууд</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-brand">
+              {goals[level]?.map(goal => <li key={goal}>{goal}</li>)}
+            </ul>
+            {level === 'b1' && <p className="mt-2 text-mist-300">Гүнзгийрүүлж үзэх сэдэв — ирээдүйд дууссан байх үйлдэл (4), өнгөрсөн явдлыг өөрөөр төсөөлөх (6), өнгөрснийг таамаглах (10).</p>}
+            <details className="mt-2">
+              <summary className="cursor-pointer py-2 font-medium text-brand">Хичээл бүрээр юу сурч болох вэ?</summary>
+              <ol className="list-decimal space-y-1 pl-6">
+                {rules.map(rule => <li key={rule.id}>{rule.hook}</li>)}
+              </ol>
+            </details>
+          </section>
+        ) : <p className="ce-intro">{intro}</p>}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-ink-900 px-4 py-3">
           <ProgressPill

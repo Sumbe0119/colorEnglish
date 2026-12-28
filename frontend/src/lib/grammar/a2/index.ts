@@ -1,5 +1,5 @@
 // frontend/src/lib/grammar/a2/index.ts
-// A2 түвшний 16 дүрэм — дараалал нь заах дараалал.
+// A2 түвшний 22 дүрэм — дараалал нь заах дараалал.
 import type { GrammarRule, QuizQuestion } from '../types';
 import { a2Rule01 } from './rule-01';
 import { a2Rule02 } from './rule-02';
@@ -18,6 +18,13 @@ import { a2Rule14 } from './rule-14';
 import { a2Rule15 } from './rule-15';
 import { a2Rule16 } from './rule-16';
 
+import { a2Rule17 } from './rule-17';
+import { a2Rule18 } from './rule-18';
+import { a2Rule19 } from './rule-19';
+import { a2Rule20 } from './rule-20';
+import { a2Rule21 } from './rule-21';
+import { a2Rule22 } from './rule-22';
+
 export const A2_RULES: GrammarRule[] = [
   a2Rule01,
   a2Rule02,
@@ -35,6 +42,12 @@ export const A2_RULES: GrammarRule[] = [
   a2Rule14,
   a2Rule15,
   a2Rule16,
+  a2Rule17,
+  a2Rule18,
+  a2Rule19,
+  a2Rule20,
+  a2Rule21,
+  a2Rule22,
 ];
 
 export const A2_QUIZ: QuizQuestion[] = A2_RULES.flatMap((rule) => rule.quiz);

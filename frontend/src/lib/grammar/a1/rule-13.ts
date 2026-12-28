@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Байршлыг заасан монгол үг англиар нэр үгийн аль талд орох вэ?";
+
 export const rule13: GrammarRule = {
   id: 13,
   title: 'in / on / under / next to',
   titleMn: 'Байршил заах угтвар үгс',
-  hook: 'Утас минь хаана байна? Ширээн дээр үү, цүнхэн дотор уу, сандлын доор уу? — энэ дөрвөн үг хариулна.',
-  summary: 'in / on / under / next to бол байршил заах угтвар үгс. Хүн, юмс хаана байгааг хэлнэ: in = дотор, on = гадаргуу дээр, under = доор, next to = яг хажууд. Угтвар үг нэр үгийнхээ ӨМНӨ орно.',
-  description: 'in / on / under / next to бол байршил заах угтвар үгс (place preposition). Хүн, юмсын орон зайн байрлалыг хэлнэ. in = дотор, хүрээнд; on = гадаргуу дээр, хүрэлцэж байгаа; under = доод талд; next to = яг хажууд. Хамгийн түгээмэл загвар: эзэн + be + угтвар үг + нэр үг. Монголоор «ширээн дээр» гэхэд «дээр» нэр үгийн ард ордог бол англиар on ширээний өмнө ирнэ: on the table. Энэ дөрвөн үгийг мэдвэл юмаа хаана байгааг хэлж, «хаана?» гэсэн асуултад хариулж чадна.',
+  hook: "Юмны байршлыг заана.",
+  summary: "«Хайрцаг дотор» гэхэд дотор нь ард орно. Англиар in the box гэж урд нь тавина. Гадаргуу дээр бол on, доор бол under, хажууд бол next to хэрэглэнэ.",
+  selfCheck: { prompt: "Түлхүүр цүнхэн дотор байна.", answer: "The key is in the bag." },
   structure: 'Subject + be + preposition + noun',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -166,31 +168,32 @@ export const rule13: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: '13-1',
-      explanation: 'Байршил хэлэхэд be-ийн ард угтвар үг орно: under the table = ширээний доор. does, have, are бол үйл үг — is-ийн ард шууд орж чадахгүй.',
+      explanation: "Ширээний доор гэдгийг under the table гэж хэлнэ. Under нь нэр үгийн өмнө орно.",
       ruleId: 13,
       kind: 'fill',
-      question: 'The cat is ___ the table.',
-      options: ['under', 'does', 'have', 'are'],
+      question: "The cat is ___ the table. (ширээн доор)",
+      options: ["under","in","on","next to"],
       answer: 'under',
-      hint: 'be-ийн ард байршил заах үг хэрэгтэй.',
     },
     {
+      hint: quizHint,
       id: '13-2',
-      explanation: 'Зураг хананы гадаргуу дээр өлгөөтэй тул on. in the wall гэвэл хананы дотор, under буруу утга, next бол to-гүй учраас дутуу.',
+      explanation: "Ханын гадаргуу дээр байгаа зургийг on the wall гэж хэлнэ.",
       ruleId: 13,
       kind: 'fill',
-      question: 'There is a picture ___ the wall.',
+      question: "There is a picture ___ the wall. (ханан дээр өлгөсөн)",
       options: ['on', 'in', 'under', 'next'],
       answer: 'on',
-      hint: 'Хана бол гадаргуу.',
     },
     {
+      hint: quizHint,
       id: '13-3',
-      explanation: 'next to бүтнээрээ нэг угтвар үг, нэр үгийнхээ өмнө орно. to-г орхих, угтвар үгийг ард нь тавих, be-г орхих гурвуулаа буруу.',
+      explanation: "«Хажууд» гэсэн утгыг next to гэсэн хоёр үг хамт илэрхийлнэ.",
       ruleId: 13,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Банк кафены хажууд байгааг хэрхэн хэлэх вэ?",
       options: [
         'The bank is next the café.',
         'The bank is next to the café.',
@@ -198,14 +201,14 @@ export const rule13: GrammarRule = {
         'The bank next to the café.',
       ],
       answer: 'The bank is next to the café.',
-      hint: 'Угтвар үг хоёр үгтэй, нэр үгийн өмнө.',
     },
     {
+      hint: quizHint,
       id: '13-4',
-      explanation: 'Цүнхэн дотор тул in. on гэвэл цүнхэн дээр. Угтвар үг нэр үгийн ард орохгүй, be (are) орхиж болохгүй.',
+      explanation: "Цүнхэн дотор гэвэл in my bag гэнэ. Keys олон тоо учраас are орно.",
       ruleId: 13,
       kind: 'translate',
-      question: 'Түлхүүр миний цүнхэнд байна.',
+      question: "Түлхүүрүүд миний цүнхэн дотор байна.",
       options: [
         'The keys are on my bag.',
         'The keys are my bag in.',
@@ -213,7 +216,48 @@ export const rule13: GrammarRule = {
         'The keys are in my bag.',
       ],
       answer: 'The keys are in my bag.',
-      hint: 'Монгол хэлний «-д» энд «дотор» гэсэн утгатай.',
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-5", ruleId: 13, kind: "fill",
+      question: "The milk is ___ the fridge. (дотор)",
+      options: ["in","on","under","next to"], answer: "in",
+      explanation: "Хөргөгч дотор гэдэг нь in the fridge.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-6", ruleId: 13, kind: "fill",
+      question: "My hat is ___ the bed. (дээр)",
+      options: ["in","on","under","next to"], answer: "on",
+      explanation: "Орны гадаргуу дээр байгаа тул on the bed гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-7", ruleId: 13, kind: "fill",
+      question: "The dog is ___ the table. (доор)",
+      options: ["in","on","under","next to"], answer: "under",
+      explanation: "Ширээний доор байрлаж байгаа тул under хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-8", ruleId: 13, kind: "fill",
+      question: "Our school is ___ the library. (хажууд)",
+      options: ["in","on","under","next to"], answer: "next to",
+      explanation: "Номын сангийн хажууд гэвэл next to the library гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-9", ruleId: 13, kind: "fill",
+      question: "Put it ___ the box. (дотор)",
+      options: ["in","on","under","next to"], answer: "in",
+      explanation: "Хайрцаг дотор хий гэвэл put it in the box гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-13-10", ruleId: 13, kind: "fill",
+      question: "The clock is ___ the wall. (хананд)",
+      options: ["in","on","under","next to"], answer: "on",
+      explanation: "Хананд тогтоосон цагийг on the wall гэж хэлнэ.",
     },
   ],
 };

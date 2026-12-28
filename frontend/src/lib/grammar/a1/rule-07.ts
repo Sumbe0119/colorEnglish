@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Эзнийг he, she, it гэж орлуулж болох уу?";
+
 export const rule07: GrammarRule = {
   id: 7,
   title: 'don\'t / doesn\'t',
   titleMn: 'Үгүйсгэх — don\'t / doesn\'t',
-  hook: 'Хийдэггүй, дургүй, мэдэхгүй, байхгүй — энэ бүхнийг англиар яаж хэлэх вэ?',
-  summary: 'Энгийн одоо цагт үйл үгийг don\'t / doesn\'t гэсэн үгээр үгүйсгэнэ. I/You/We/They-тэй don\'t, He/She/It-тэй doesn\'t. Дараа нь үйл үг үргэлж үндсэн хэлбэрээрээ, -s-гүй.',
-  description: 'Монголоор «иддэггүй», «мэдэхгүй», «байхгүй» гэж үйл үгийн сүүлд залгаж үгүйсгэдэг. Англиар үүнийг тусдаа үгээр, үйл үгийн ӨМНӨ хийнэ: don\'t (do not) эсвэл doesn\'t (does not). Энэ хоёр бол энгийн одоо цагийн (Present Simple) үгүйсгэх хэлбэр. Сонголт нь зөвхөн эзнээс хамаарна: I/You/We/They-тэй don\'t, He/She/It-тэй doesn\'t. Хамгийн чухал нь don\'t/doesn\'t-ийн дараа үндсэн үйл үг үндсэн хэлбэрээрээ (base form) үлдэнэ: «She likes» гэдэг ч «She doesn\'t like», хэзээ ч «doesn\'t likes» биш. -s аль хэдийн does дотор орчихсон гэж бодоорой.',
+  hook: "Хийдэггүй зүйлээ хэлнэ.",
+  summary: "Монголын «-даггүй» гэсэн утгыг үйл үгийн өмнө don’t эсвэл doesn’t тавьж илэрхийлнэ. He, she, it дээр doesn’t хэрэглэсэн тул үндсэн үйл үгэнд дахин -s залгахгүй.",
+  selfCheck: { prompt: "Тэр эмэгтэй кофе уудаггүй.", answer: "She doesn’t drink coffee." },
   structure: 'Subject + don\'t / doesn\'t + base verb',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -149,31 +151,32 @@ export const rule07: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: '7-1',
-      explanation: 'doesn\'t орсон үед дараагийн үйл үг үндсэн хэлбэрээрээ байна: like. likes-д -s давхардсан, liked нь өнгөрсөн цаг, liking нь -ing хэлбэр — doesn\'t-тэй хамт орохгүй.',
+      explanation: "Doesn’t-ийн дараа like үндсэн хэлбэрээрээ орно.",
       ruleId: 7,
       kind: 'fill',
       question: 'She doesn\'t ___ coffee.',
       options: ['likes', 'like', 'liked', 'liking'],
       answer: 'like',
-      hint: '-s аль хэдийн doesn\'t дотор байна. Дахин хэрэгтэй юу?',
     },
     {
+      hint: quizHint,
       id: '7-2',
-      explanation: 'My parents = they, олон тоо тул don\'t. doesn\'t нь зөвхөн he/she/it-д. Ганц not-оор үйл үг үгүйсгэхгүй. aren\'t бол be-ийн хэлбэр, live гэсэн энгийн үйл үгтэй хамт орохгүй.',
+      explanation: "My parents нь олон тоо тул don’t live гэж үгүйсгэнэ.",
       ruleId: 7,
       kind: 'fill',
       question: 'My parents ___ live in Ulaanbaatar.',
       options: ['don\'t', 'doesn\'t', 'not', 'aren\'t'],
       answer: 'don\'t',
-      hint: 'My parents-ийг ямар төлөөний үгээр сольж болох вэ?',
     },
     {
+      hint: quizHint,
       id: '7-3',
-      explanation: 'He-тэй doesn\'t, дараа нь have үндсэн хэлбэрээрээ. don\'t нь he-д таарахгүй, doesn\'t has-д -s давхардсан, «He not have»-д туслах үйл үг алга.',
+      explanation: "He has a car гэдгийг үгүйсгэхэд has нь doesn’t have болно.",
       ruleId: 7,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Тэр залуу машингүй гэдгийг хэрхэн хэлэх вэ?",
       options: [
         'He doesn\'t have a car.',
         'He don\'t have a car.',
@@ -181,14 +184,14 @@ export const rule07: GrammarRule = {
         'He not have a car.',
       ],
       answer: 'He doesn\'t have a car.',
-      hint: 'Эзэн нь he. Үгүйсгэлд has хэвээр үлдэх үү?',
     },
     {
+      hint: quizHint,
       id: '7-4',
-      explanation: '«-даггүй» = doesn\'t + үндсэн хэлбэр. don\'t нь she-д буруу, speaks-д -s давхардсан, isn\'t нь be-ийн хэлбэр — энгийн үйл үг speak-ийг isn\'t-ээр үгүйсгэхгүй.',
+      explanation: "She speaks гэдгийг үгүйсгэхдээ she doesn’t speak гэнэ.",
       ruleId: 7,
       kind: 'translate',
-      question: 'Тэр англиар ярьдаггүй.',
+      question: "Тэр бүсгүй англиар ярьдаггүй.",
       options: [
         'She doesn\'t speak English.',
         'She don\'t speak English.',
@@ -196,7 +199,48 @@ export const rule07: GrammarRule = {
         'She isn\'t speak English.',
       ],
       answer: 'She doesn\'t speak English.',
-      hint: '«Ярьдаггүй» гэдэгт be байна уу, энгийн үйл үг байна уу?',
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-5", ruleId: 7, kind: "fill",
+      question: "I ___ eat fish.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "don't",
+      explanation: "I eat гэдгийг I don’t eat гэж үгүйсгэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-6", ruleId: 7, kind: "fill",
+      question: "My cat ___ like water.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "doesn't",
+      explanation: "My cat нь ганц тоо учраас doesn’t like гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-7", ruleId: 7, kind: "fill",
+      question: "They ___ speak French.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "don't",
+      explanation: "They-тэй don’t speak хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-8", ruleId: 7, kind: "fill",
+      question: "Bat ___ drive.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "doesn't",
+      explanation: "Bat нь нэг хүний нэр тул doesn’t drive гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-9", ruleId: 7, kind: "fill",
+      question: "We ___ need help.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "don't",
+      explanation: "We need гэдгийг we don’t need гэж үгүйсгэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-7-10", ruleId: 7, kind: "fill",
+      question: "This computer ___ work.",
+      options: ["don't","doesn't","isn't","aren't"], answer: "doesn't",
+      explanation: "This computer нь нэг зүйл учраас doesn’t work гэнэ.",
     },
   ],
 };

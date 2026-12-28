@@ -35,3 +35,13 @@ export function scoreByRule(questions: QuizQuestion[], answers: Record<string, s
   }
   return [...map.values()];
 }
+
+/** Монгол тайлбарыг дуудлагад оруулахгүй. — нь ялгац гишүүн орохгүйг заана. */
+export function completedSentence(q: QuizQuestion): string {
+  if (q.kind !== 'fill') return q.answer;
+  return q.question
+    .replace(/\s*\([^()]*[А-Яа-яӨөҮү][^()]*\)\s*$/u, '')
+    .replace('___', q.answer === '—' ? '' : q.answer)
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}

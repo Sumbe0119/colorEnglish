@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Эзний дараа -ing хэлбэртэй үйл үгийг холбох ямар үг хэрэгтэй вэ?";
+
 export const rule12: GrammarRule = {
   id: 12,
   title: 'Present Continuous',
   titleMn: 'Одоо үргэлжлэх цаг — яг одоо, энэ үед',
-  hook: 'Яг одоо юу хийж байна? Энэ долоо хоногт юу болж байна? Хоёуланг нь нэг цагаар хэлнэ.',
-  summary: 'Present Continuous (одоо үргэлжлэх цаг) нь яг одоо эсвэл энэ үед болж байгаа, түр зуурын, өөрчлөгдөж буй үйлдлийг хэлнэ. Томьёо: am/is/are + үйл үг-ing. Хоёулаа заавал хэрэгтэй.',
-  description: 'Present Continuous буюу одоо үргэлжлэх цаг нь ярьж байх мөчид болж байгаа үйлдлийг хэлнэ: «I am reading» — би яг одоо уншиж байна. Мөн энэ үед түр үргэлжилж буй ажил, түр зуурын нөхцөл, аажмаар өөрчлөгдөж буй байдал, бүр урьдчилан тохирсон ойрын ирээдүйн төлөвлөгөөг ч илэрхийлнэ. Монголоор «-ж байна» гэж хэлдэг ихэнх зүйл энэ цагт таарна. Бүтэц нь хоёр хэсэгтэй: be (am/is/are) + үйл үг-ing. Аль нэгийг нь орхивол өгүүлбэр буруу болно. Present Simple-ээс ялгах арга энгийн: зуршил бол «-даг», яг одоо бол «-ж байна».',
+  hook: "Яг одоо юу хийж байгаагаа хэлнэ.",
+  summary: "«Ном уншдаг» бол I read books. «Одоо ном уншиж байна» бол I am reading a book. Эзэнд тохирсон am, is, are дээр үйл үгийн -ing хэлбэрийг нэмнэ.",
+  selfCheck: { prompt: "Тэд одоо хоол хийж байна.", answer: "They are cooking now." },
   structure: 'Subject + am/is/are + verb-ing',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -199,18 +201,19 @@ export const rule12: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: '12-1',
-      explanation: 'The baby = it → is. «Look!» бол дохио үг: яг одоо болж байгаа тул am/is/are + verb-ing. am зөвхөн I-тэй, are олон тоотой, does нь Present Simple-ийн туслах үйл үг.',
+      explanation: "The baby нь ганц тоо. Яг одоо унтаж байгааг is sleeping гэж хэлнэ.",
       ruleId: 12,
       kind: 'fill',
       question: 'Look! The baby ___ sleeping.',
       options: ['am', 'is', 'are', 'does'],
       answer: 'is',
-      hint: 'The baby-г ямар төлөөний үгээр сольж болох вэ?',
     },
     {
+      hint: quizHint,
       id: '12-2',
-      explanation: '«at the moment» → одоо үргэлжлэх цаг. They-тэй are, дараа нь заавал -ing: are playing. «are play»-д -ing дутуу, «is playing»-д is буруу, «playing» ганцаараа be-гүй.',
+      explanation: "They-тэй are хэрэглэнэ. Яг одоо тоглож байгаа тул playing орно.",
       ruleId: 12,
       kind: 'fill',
       question: 'They ___ football at the moment.',
@@ -218,11 +221,12 @@ export const rule12: GrammarRule = {
       answer: 'are playing',
     },
     {
+      hint: quizHint,
       id: '12-3',
-      explanation: 'is + writing хоёулаа хэрэгтэй. «She writing»-д is алга, «is write»-д -ing алга. write e-гээ хаяад -ing авна: writing, writeing биш.',
+      explanation: "Write-ийн төгсгөлийн e-г хасаад -ing залгана. She is writing гэнэ.",
       ruleId: 12,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Тэр эмэгтэй яг одоо захиа бичиж байгааг зөв илэрхийлсэн өгүүлбэрийг сонгоно уу.",
       options: [
         'She is writing a letter now.',
         'She writing a letter now.',
@@ -230,11 +234,11 @@ export const rule12: GrammarRule = {
         'She is writeing a letter now.',
       ],
       answer: 'She is writing a letter now.',
-      hint: 'be болон -ing хоёулаа байна уу? Үсгийн дүрмийг шалгаарай.',
     },
     {
+      hint: quizHint,
       id: '12-4',
-      explanation: '«сурч байна» → am + learning. I-тэй зөвхөн am; «I learning»-д be алга, «am learn»-д -ing алга, «I is» буруу.',
+      explanation: "Энэ жил үргэлжилж буй суралцах үйл явцыг I am learning гэж хэлнэ.",
       ruleId: 12,
       kind: 'translate',
       question: 'Би энэ жил герман хэл сурч байна.',
@@ -245,7 +249,48 @@ export const rule12: GrammarRule = {
         'I is learning German this year.',
       ],
       answer: 'I am learning German this year.',
-      hint: 'I-тэй ямар be хэрэглэдэг вэ? Үйл үг ямар төгсгөлтэй вэ?',
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-5", ruleId: 12, kind: "fill",
+      question: "I ___ cooking now.",
+      options: ["am","is","are","be"], answer: "am",
+      explanation: "I-тэй am cooking гэнэ. Now нь яг одоог заана.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-6", ruleId: 12, kind: "fill",
+      question: "The boys ___ playing.",
+      options: ["am","is","are","be"], answer: "are",
+      explanation: "The boys олон тоо тул are playing хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-7", ruleId: 12, kind: "fill",
+      question: "My mum ___ reading.",
+      options: ["am","is","are","be"], answer: "is",
+      explanation: "My mum нь ганц хүн тул is reading гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-8", ruleId: 12, kind: "fill",
+      question: "What ___ you doing?",
+      options: ["am","is","are","be"], answer: "are",
+      explanation: "You are doing гэдгийг асуухад What are you doing? болно.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-9", ruleId: 12, kind: "fill",
+      question: "It ___ raining again.",
+      options: ["am","is","are","be"], answer: "is",
+      explanation: "Цаг агаарын it-тэй is raining гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-12-10", ruleId: 12, kind: "fill",
+      question: "We ___ not leaving yet.",
+      options: ["am","is","are","be"], answer: "are",
+      explanation: "We-тэй are хэрэглэж, дараа нь not тавьж үгүйсгэнэ.",
     },
   ],
 };

@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Холбох үгийн дараа бүтэн өгүүлбэр үү, нэр үг үү?";
+
 export const a2Rule13: GrammarRule = {
   id: 13,
   title: 'because / although / however',
   titleMn: 'Холбоос үгс — шалтгаан, үр дагавар, эсрэгцэл',
-  hook: '«Бороо орсон учраас гэртээ үлдсэн. Хэдийгээр ядарсан ч ажилласан. Гэвч …» — хоёр санааг нэг утсаар холбож сурцгаая.',
-  summary: 'because шалтгаан, so үр дагавар, although / even though нэг өгүүлбэр доторх эсрэгцэл, however шинэ өгүүлбэр эхлүүлэх эсрэгцлийг заана. Эдгээр үгийг зөв газар нь тавьж, таслалыг нь зөв хэрэглэвэл богино өгүүлбэрүүд чинь урсамтгай яриа болно.',
-  description: 'A1 түвшинд бид and, but, or гэсэн гурван холбоос үгээр өгүүлбэр холбож сурсан. Одоо санаа хоорондын хамаарлыг илүү нарийн заах үгсийг үзнэ. because (учир нь) шалтгаанаа хэлнэ: I stayed at home because it was raining. so (тиймээс) үр дагаврыг хэлнэ: It was raining, so I stayed at home. although болон even though (хэдийгээр) хоёр эсрэг санааг нэг өгүүлбэрт багтаана: Although it was raining, we went out. however (гэвч, гэхдээ) мөн эсрэгцэл заадаг боловч энэ нь шинэ өгүүлбэрийг эхлүүлдэг, ардаа заавал таслалтай: It was raining. However, we went out. Монголоор шалтгааныг «учир нь», «тул», «болохоор» гэж үйл үгийн ард залгадаг бол англиар because-ийн ард бүтэн өгүүлбэр (эзэн + үйл үг) ирдэг. Энэ дөрвөн үгийг ялгаж чадвал бичих, ярих хэл чинь А1-ийн тасархай өгүүлбэрээс гарч, жинхэнэ холбоотой яриа болно.',
+  hook: "Учир шалтгаан болон эсрэг санааг холбоно.",
+  summary: "«Учраас» гэвэл because, «хэдий … ч» гэвэл although хэрэглэнэ. Although орсон өгүүлбэрт давхар but хэрэггүй. Шинэ өгүүлбэрээр эсрэг санаа эхлүүлэхэд However, гэж бичиж болно.",
+  selfCheck: { prompt: "Хүйтэн байсан ч бид гарсан.", answer: "Although it was cold, we went out." },
   structure: 'Clause + because / although + subject + verb …',
   structureParts: [
     { text: 'Clause', part: 'plain' },
@@ -183,30 +185,31 @@ export const a2Rule13: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'a2-13-1',
       ruleId: 13,
       kind: 'fill',
-      question: 'We didn\'t go to the park ___ it was raining.',
+      question: "We didn't go to the park ___ it was raining. (шалтгаан)",
       options: ['so', 'because', 'although', 'however'],
       answer: 'because',
-      explanation: 'Бороо орсон нь паркт очоогүйн шалтгаан тул because. so үр дагавар заана, although эсрэгцэл, however бол шинэ өгүүлбэр эхлүүлдэг тул өгүүлбэрийн дунд ингэж орохгүй.',
-      hint: '«Яагаад?» гэсэн асуултын хариулт байна.',
+      explanation: "Яагаад яваагүйн шалтгааныг бүтэн өгүүлбэрээр хэлсэн тул because хэрэглэнэ.",
     },
     {
+      hint: quizHint,
       id: 'a2-13-2',
       ruleId: 13,
       kind: 'fill',
-      question: '___ he was very tired, he finished the report.',
+      question: "___ he was very tired, he finished the report. (ядарсан ч)",
       options: ['Because', 'So', 'Although', 'However'],
       answer: 'Although',
-      explanation: 'Ядарсан мөртлөө тайлангаа дуусгасан — эсрэгцэл. Because бол шалтгаан болох тул утга таарахгүй, So өгүүлбэрийн эхэнд ингэж орохгүй, However-ийн ард таслал орж, бүлэг өгүүлбэр залгадаггүй.',
-      hint: 'Хүлээгдэж байснаас өөр зүйл болжээ.',
+      explanation: "Ядарсан ч тайлангаа дуусгасан гэсэн эсрэг санааг Although холбоно.",
     },
     {
+      hint: quizHint,
       id: 'a2-13-3',
       ruleId: 13,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Хүйтэн байсан ч гадаа гарснаа бичихэд аль нь зөв бэ?",
       options: [
         'It was cold, however we went out.',
         'Although it was cold, but we went out.',
@@ -214,10 +217,10 @@ export const a2Rule13: GrammarRule = {
         'Because it was cold, so we went out.',
       ],
       answer: 'It was cold. However, we went out.',
-      explanation: 'however шинэ өгүүлбэр эхлүүлж, ардаа таслалтай байна. Таслалаар дунд нь холбох буруу; although-той but давхар орохгүй; because-тэй so давхар орохгүй.',
-      hint: 'however-ийн өмнө цэг, ард нь таслал.',
+      explanation: "Эсрэг санааг шинэ өгүүлбэрээр эхлүүлсэн тул However-ийн дараа таслал тавина.",
     },
     {
+      hint: quizHint,
       id: 'a2-13-4',
       ruleId: 13,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const a2Rule13: GrammarRule = {
         'The school was closed so the snow.',
       ],
       answer: 'The school was closed because of the snow.',
-      explanation: 'the snow бол нэр үг тул because of. Дангаар because-ийн ард эзэн + үйл үг байх ёстой. although эсрэгцэл, so үр дагавар заадаг тул утга буруу.',
-      hint: 'Ард нь үйл үг байна уу, нэр үг байна уу?',
+      explanation: "The snow нь нэр үгийн бүлэг тул because of хэрэглэнэ. Because хэрэглэвэл because it snowed гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-5", ruleId: 13, kind: "fill",
+      question: "We stayed in ___ it was raining. (шалтгаан)",
+      options: ["because","although","however","because of"], answer: "because",
+      explanation: "Бороо орсон нь шалтгаан. It was raining бүтэн өгүүлбэр тул because орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-6", ruleId: 13, kind: "fill",
+      question: "He ran ___ he was tired. (ядарсан ч)",
+      options: ["because","although","however","because of"], answer: "although",
+      explanation: "Ядарсан ч гүйсэн гэсэн эсрэг санааг although холбоно.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-7", ruleId: 13, kind: "fill",
+      question: "It was late. ___, we continued.",
+      options: ["However","Because","Although","Because of"], answer: "However",
+      explanation: "Эсрэг санааг шинэ өгүүлбэрээр эхлүүлсэн тул However гэж томоор бичиж, ард нь таслал тавина.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-8", ruleId: 13, kind: "fill",
+      question: "We stopped ___ the snow. (цаснаас болж)",
+      options: ["because","although","however","because of"], answer: "because of",
+      explanation: "The snow нэр үгийн бүлэг тул шалтгааныг because of the snow гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-9", ruleId: 13, kind: "fill",
+      question: "She smiled ___ she was nervous. (сандарсан ч)",
+      options: ["because","although","however","because of"], answer: "although",
+      explanation: "Сандарсан ч инээмсэглэснийг although she was nervous гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a2-13-10", ruleId: 13, kind: "fill",
+      question: "I left ___ I was ill. (учраас)",
+      options: ["because","although","however","because of"], answer: "because",
+      explanation: "Өвдсөн нь явсны шалтгаан тул because I was ill орно.",
     },
   ],
 };

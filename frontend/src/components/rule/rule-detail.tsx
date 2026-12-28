@@ -119,27 +119,49 @@ export function RuleDetail({
           </h2>
           <p className="mt-1.5 text-sm font-medium text-brand">{rule.titleMn}</p>
 
-          <p className="mt-5 max-w-2xl font-display text-base leading-7 text-mist-100">{rule.hook}</p>
+          <p className="mt-5 max-w-2xl font-display text-base leading-7 text-mist-100">{rule.selfCheck && <strong className="block text-sm text-brand">Хичээлийн зорилго</strong>}{rule.hook}</p>
 
           <div className="mt-5 rounded-xl border border-brand/30 bg-brand/10 px-4 py-3.5">
             <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
-              Товчхондоо
+              {rule.selfCheck ? "Хэрхэн хэлэх вэ?" : "Товчхондоо"}
             </span>
             <p className="text-sm leading-6 text-mist-50">{rule.summary}</p>
           </div>
 
-          <p className="mt-5 max-w-3xl text-sm leading-7 text-mist-300">{rule.description}</p>
+          {rule.selfCheck ? (
+            <div className="mt-5 text-sm leading-6 text-mist-100">
+              <h3 className="font-semibold">Англиар хэлээд үзээрэй</h3>
+              <p>{rule.selfCheck.prompt}</p>
+              <details className="mt-1">
+                <summary className="cursor-pointer py-2 font-medium text-brand">Жишиг хариу үзэх</summary>
+                <p lang="en">{rule.selfCheck.answer}</p>
+              </details>
+            </div>
+          ) : <p className="mt-5 max-w-3xl text-sm leading-7 text-mist-300">{rule.description}</p>}
         </div>
       </header>
 
       {/* ── Бүтэц + Санах арга ─────────────────────────────────── */}
+      <Section icon={Quote} title="Жишээ өгүүлбэр" subtitle={rule.forms.length ? "Өнгө бүр өгүүлбэрийн нэг гишүүнийг заана" : "Орчуулгыг нууж өөрийгөө шалгаарай"}>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {rule.examples.map((example) => (
+            <ExampleRow key={example.en} example={example} showMn={showMn} size="lg" />
+          ))}
+        </div>
+      </Section>
+
+      {/* ── Монгол хэлтэй харьцуулбал ──────────────────────────── */}
+      {rule.forms.length > 0 && <details open={rule.selfCheck ? undefined : true} className="space-y-5">
+        <summary className="ce-panel cursor-pointer p-4 font-medium text-brand">
+          Бүтэц, хэрэглээ, харилцан яриа
+        </summary>
       <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
         <div className="ce-panel p-5">
           <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.2em] text-mist-400">
             Үндсэн бүтэц
           </span>
           <StructureChips parts={rule.structureParts} separator={separator} />
-          <code className="mt-3 block break-words text-xs leading-5 text-mist-500">{rule.structure}</code>
+          {!rule.selfCheck && <code className="mt-3 block break-words text-xs leading-5 text-mist-500">{rule.structure}</code>}
         </div>
 
         <div className="ce-panel border-modifier/30 p-5">
@@ -151,15 +173,6 @@ export function RuleDetail({
       </div>
 
       {/* ── Жишээ ──────────────────────────────────────────────── */}
-      <Section icon={Quote} title="Жишээ өгүүлбэр" subtitle="Өнгө бүр өгүүлбэрийн нэг гишүүнийг заана">
-        <div className="grid gap-2 sm:grid-cols-2">
-          {rule.examples.map((example) => (
-            <ExampleRow key={example.en} example={example} showMn={showMn} size="lg" />
-          ))}
-        </div>
-      </Section>
-
-      {/* ── Монгол хэлтэй харьцуулбал ──────────────────────────── */}
       <Section
         icon={Languages}
         title={rule.mongolianContrast.title}
@@ -203,7 +216,7 @@ export function RuleDetail({
       </Section>
 
       {/* ── Хэлбэрүүд ──────────────────────────────────────────── */}
-      <Section icon={Layers} title="Өгүүлбэрийн хэлбэрүүд" subtitle="Батлах, үгүйсгэх, асуух — бүгд нэг дор">
+      <Section icon={Layers} title="Өгүүлбэрийн хэлбэрүүд" subtitle="Жишээгээр харьцуулаарай">
         <div className="space-y-3">
           {rule.forms.map((form) => (
             <div key={`${form.label}-${form.structure}`} className="ce-panel-muted p-4">
@@ -245,7 +258,7 @@ export function RuleDetail({
       <DialogueSection lines={rule.dialogue} showMn={showMn} />
 
       {/* ── Анхаарах зүйлс ─────────────────────────────────────── */}
-      <Section icon={Sparkles} title="Анхаарах зүйлс" subtitle="Жижиг боловч чухал нарийн ширийн">
+      <Section icon={Sparkles} title="Анхаарах зүйлс">
         <ul className="space-y-2.5">
           {rule.notes.map((note) => (
             <li key={note} className="flex gap-3 text-sm leading-6 text-mist-200">
@@ -257,6 +270,7 @@ export function RuleDetail({
       </Section>
 
       {/* ── Түгээмэл алдаа ─────────────────────────────────────── */}
+      </details>}
       <Section icon={AlertTriangle} title="Түгээмэл алдаа" subtitle="Ингэж бүү хэл — ингэж хэл" tone="danger">
         <div className="space-y-3">
           {rule.commonMistakes.map((mistake) => (
@@ -348,17 +362,21 @@ export function RuleDetail({
 function DialogueSection({ lines, showMn }: { lines: DialogueLine[]; showMn: boolean }) {
   const [current, setCurrent] = useState<number | null>(null);
   const cancelled = useRef(false);
+  const [playError, setPlayError] = useState(false);
+  const delay = useRef<number | undefined>(undefined);
   const linesRef = useRef(lines);
   linesRef.current = lines;
 
   // Тогтвортой reset — өөр товч дуугарахад claimSpeech энэ функцийг дуудна.
   const reset = useRef(() => {
+    window.clearTimeout(delay.current);
     cancelled.current = true;
     setCurrent(null);
   }).current;
 
   useEffect(() => {
     return () => {
+      window.clearTimeout(delay.current);
       cancelled.current = true;
       if (isSpeechOwner(reset)) {
         releaseSpeech(reset);
@@ -378,10 +396,11 @@ function DialogueSection({ lines, showMn }: { lines: DialogueLine[]; showMn: boo
     void speakEnglish(stripMarkup(linesRef.current[i].en), {
       onEnd: () => {
         if (cancelled.current) return;
-        window.setTimeout(() => playFrom(i + 1), 380);
+        delay.current = window.setTimeout(() => playFrom(i + 1), 380);
       },
       onError: () => {
         if (cancelled.current) return;
+        setPlayError(true);
         releaseSpeech(reset);
         setCurrent(null);
       },
@@ -395,6 +414,7 @@ function DialogueSection({ lines, showMn }: { lines: DialogueLine[]; showMn: boo
       reset();
       return;
     }
+    setPlayError(false);
     cancelled.current = false;
     claimSpeech(reset);
     playFrom(0);
@@ -406,13 +426,13 @@ function DialogueSection({ lines, showMn }: { lines: DialogueLine[]; showMn: boo
     <Section
       icon={MessageCircle}
       title="Амьд яриа"
-      subtitle="Дүрэм бодит ярианд хэрхэн сонсогдох вэ"
+      subtitle="Харилцан яриаг бүхэлд нь эсвэл мөр бүрээр сонсоорой."
       action={
         <button
           type="button"
           onClick={playAll}
           className={cn(
-            'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+            'inline-flex min-h-10 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
             current !== null
               ? 'border-brand/50 bg-brand/15 text-brand'
               : 'border-ink-600 bg-ink-800 text-mist-300 hover:border-brand/40 hover:text-brand',
@@ -423,6 +443,7 @@ function DialogueSection({ lines, showMn }: { lines: DialogueLine[]; showMn: boo
         </button>
       }
     >
+      {playError && <p role="status" className="mb-3 text-sm text-danger">Яриаг тоглуулж чадсангүй. Дахин оролдоно уу.</p>}
       <div className="space-y-2.5">
         {lines.map((line, i) => {
           const left = line.speaker === firstSpeaker;

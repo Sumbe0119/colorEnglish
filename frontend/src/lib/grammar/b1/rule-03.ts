@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Урьд нь хийдэг байсан уу, одоо дассан уу?";
+
 export const b1Rule03: GrammarRule = {
   id: 3,
   title: 'used to / would / be used to',
   titleMn: 'used to / would / be used to — өнгөрсөн зуршил ба дасал',
-  hook: '«Би багадаа өдөр бүр хөл бөмбөг тоглодог байсан, одоо тоглохоо больсон» — одоо байхгүй болсон өнгөрсөн зуршлыг хэлж, «дассан» гэдгээс нь ялгаж сурцгаая.',
-  summary: 'used to + Verb1 нь өнгөрсөнд байнга байсан, одоо байхгүй болсон зуршил, төлөв байдлыг заана. would + Verb1 мөн өнгөрсөн давтагдсан үйлдлийг заах ч төлөв байдалд хэрэглэхгүй. be / get used to + Verb-ing бол огт өөр утгатай: «дассан, дасаж байгаа».',
-  description: 'A2 түвшинд бид Past Simple-ээр өнгөрсөн үйлдлийг хэлж сурсан: I played football when I was young. Гэхдээ Past Simple нь энэ үйлдэл нэг удаа болсон уу, байнга болдог байсан уу, одоо болих болсон уу гэдгийг заадаггүй. used to яг үүнийг нэмж хэлнэ: I used to play football — өмнө нь тоглодог байсан, одоо тоглодоггүй. used to-ийн ард үйл үгийн үндсэн хэлбэр ирнэ, үгүйсгэл нь didn\'t use to, асуулт нь Did you use to …? гэж did-ээр үүсдэг. would + Verb1 мөн өнгөрсөн давтагдсан үйлдэлд хэрэглэдэг (Every summer we would visit my grandmother) боловч төлөв байдал (live, be, have, like) заасан үйл үгтэй хэрэглэдэггүй. Хамгийн их андуурдаг зүйл бол be used to + Verb-ing / нэр үг — энэ нь «-д дассан» гэсэн утгатай бөгөөд одоо, өнгөрсөн, ирээдүй аль ч цагт хэрэглэгддэг: I\'m used to getting up early — би эрт босоход дассан. get used to бол «дасах» гэсэн үйл явцыг заана. Монголоор «-даг байсан» (used to), «-д дассан» (be used to), «-д дасах» (get used to) гэж гурвууланг нь тодорхой ялгаж хэлдэг тул орчуулгаараа шалгаж болно.',
+  hook: "Өмнөх зуршлаа одоо дассан зүйлээс ялгана.",
+  summary: "«Эрт босдог байсан» бол I used to get up early. «Эрт босож дассан» бол I’m used to getting up early. Өнгөрсөн үе нь тодорхой бол давтагддаг үйлдлийг would ашиглан дурсаж болно.",
+  selfCheck: { prompt: "Би өмнө нь хөдөө амьдардаг байсан.", answer: "I used to live in the countryside." },
   structure: 'Subject + used to + Verb1 · Subject + be / get used to + Verb-ing / noun',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule03: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-03-1',
       ruleId: 3,
       kind: 'fill',
       question: 'My father ___ smoke, but he stopped five years ago.',
       options: ['used to', 'is used to', 'uses to', 'gets used to'],
       answer: 'used to',
-      explanation: 'Өмнө нь тамхи татдаг байсан, одоо больсон — өнгөрсөн зуршил. used to + V1. is used to гэвэл «тамхи татахад дассан» болж утга өөр, ард нь V-ing байх ёстой.',
-      hint: '«-даг байсан, одоо больсон».',
+      explanation: "Одоо больсон хуучин зуршлыг used to smoke гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-03-2',
       ruleId: 3,
       kind: 'fill',
       question: 'I\'ve lived in Ulaanbaatar for years, so I ___ the cold winters.',
       options: ['used to', 'am used to', 'would', 'use to'],
       answer: 'am used to',
-      explanation: 'Олон жил амьдарсан тул хүйтэн өвөлд «дассан» — be used to + нэр үг. used to гэвэл «хүйтэн өвөл байдаг байсан» гэсэн утгагүй өгүүлбэр болно.',
-      hint: '«-д дассан» гэсэн утга.',
+      explanation: "Хүйтэн өвөлд аль хэдийн дассан төлөвийг am used to the cold winters гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-03-3',
       ruleId: 3,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Тэр өмнө нь загасанд дургүй байсан ч одоо маш дуртай.",
       options: [
         'When I was a child, I would have a dog.',
         'I\'m used to drive on the right.',
@@ -214,10 +217,10 @@ export const b1Rule03: GrammarRule = {
         'Did you used to play the piano?',
       ],
       answer: 'She didn\'t use to like fish, but now she loves it.',
-      explanation: 'didn\'t use to + V1 зөв. would-ыг have (төлөв) үйл үгтэй хэрэглэхгүй; be used to-гийн ард V-ing (driving); Did-тэй асуултад use to (d-гүй).',
-      hint: 'Үгүйсгэлд d алга болдог.',
+      explanation: "Didn’t нь өнгөрсөн цагийг заадаг учраас didn’t use to like гэж бичнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-03-4',
       ruleId: 3,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule03: GrammarRule = {
         'I would slowly get my new job.',
       ],
       answer: 'I\'m slowly getting used to my new job.',
-      explanation: '«Дасаж байна» — дасах үйл явц үргэлжилж байгаа тул get used to-г одоо үргэлжлэх цагт: am getting used to. am used to гэвэл «аль хэдийн дассан» болно.',
-      hint: '«Дасаж байна» = үйл явц, «дассан» = үр дүн.',
+      explanation: "Дасах үйл явц үргэлжилж байгаа тул am getting used to гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-5", ruleId: 3, kind: "fill",
+      question: "We used to ___ here.",
+      options: ["live","living","lived","lives"], answer: "live",
+      explanation: "Урьд нь энд амьдардаг байсныг used to live here гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-6", ruleId: 3, kind: "fill",
+      question: "I'm used to ___ alone.",
+      options: ["live","living","lived","lives"], answer: "living",
+      explanation: "I’m used to нь дассан гэсэн утгатай. Дараа нь living alone орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-7", ruleId: 3, kind: "fill",
+      question: "Did you use to ___ abroad?",
+      options: ["live","living","lived","lives"], answer: "live",
+      explanation: "Did you use to-ийн дараа live үндсэн хэлбэрээрээ орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-8", ruleId: 3, kind: "fill",
+      question: "When he lived on the farm, he would ___ up early every day.",
+      options: ["get","getting","got","gets"], answer: "get",
+      explanation: "Өмнө давтагддаг байсан үйлдэлд would get up гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-9", ruleId: 3, kind: "fill",
+      question: "She's used to ___ up early.",
+      options: ["get","getting","got","gets"], answer: "getting",
+      explanation: "She’s used to нь дассан төлөв тул getting up гэж -ing хэлбэр хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-3-10", ruleId: 3, kind: "fill",
+      question: "I used to ___ up late.",
+      options: ["get","getting","got","gets"], answer: "get",
+      explanation: "Өмнөх дадлыг I used to get up гэж илэрхийлнэ.",
     },
   ],
 };

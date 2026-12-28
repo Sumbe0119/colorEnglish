@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Тухайн мөчид үргэлжилж байх уу, тэр гэхэд дууссан байх уу?";
+
 export const b1Rule04: GrammarRule = {
   id: 4,
   title: 'Future Continuous & Future Perfect',
   titleMn: 'Ирээдүй үргэлжлэх ба ирээдүй төгссөн цаг — тэр үед хийж байх, тэр үе гэхэд дуусгачихсан байх',
-  hook: '«Маргааш энэ цагт би онгоцонд сууж явж байх болно», «Шинэ он гэхэд би энэ номыг дуусгачихсан байна» — ирээдүйн нэг мөчийг дүрсэлж сурцгаая.',
-  summary: 'will be + Verb-ing (Future Continuous) нь ирээдүйн тодорхой нэг мөчид явагдаж байх үйлдлийг заана. will have + Verb3 (Future Perfect) нь ирээдүйн тодорхой нэг мөч ГЭХЭД аль хэдийн дууссан байх үйлдлийг заана. Хоёулаа ирээдүйн нэг цэгийг лавлах цэг болгодог.',
-  description: 'A2 түвшинд бид will (гэнэтийн шийдвэр, таамаг) болон be going to (төлөвлөгөө), Present Continuous (тогтсон тохиролцоо) гэсэн ирээдүйн гурван хэлбэрийг үзсэн. Эдгээр нь бүгд «ирээдүйд ямар нэг зүйл болно» гэж хэлдэг. B1-д бид ирээдүйн ТОДОРХОЙ НЭГ МӨЧИЙГ лавлах цэг болгож, тэр мөчид юу болж байх, юу дууссан байхыг хэлж сурна. Future Continuous (will be doing) нь A2-д үзсэн Past Continuous (was doing)-ийн ирээдүйн хувилбар: This time tomorrow I\'ll be flying to Seoul — маргааш энэ цагт би нисч явж байх болно. Future Perfect (will have done) нь B1-ийн 2-р дүрэмд үзсэн Past Perfect (had done)-ийн ирээдүйн хувилбар: By 2030 I\'ll have finished university — 2030 он гэхэд би их сургуулиа төгсчихсөн байна. Түлхүүр үг нь by (гэхэд): by next week, by the time you arrive. Мөн Future Continuous-ийг эелдэг асуулт, хэвийн явц дахь үйлдэлд ч хэрэглэдэг: Will you be using the car tonight? Монголоор «-ж байх болно» (Future Continuous), «-чихсан байх болно / -чихсан байна» (Future Perfect) гэсэн хэлбэрүүд утгыг нь тодорхой ялгаж өгдөг.',
+  hook: "Ирээдүйн нэг мөчид юу хийж байх, юу хийж дууссан байхыг ялгана.",
+  summary: "«Тэр үед ажиллаж байна» гэвэл I’ll be working. «Тэр гэхэд дуусчихсан байна» гэвэл I’ll have finished. By Friday гэдэг нь баасан гараг гэхэд гэсэн санаа.",
+  selfCheck: { prompt: "Маргааш өдийд би нисэж явна.", answer: "I’ll be flying at this time tomorrow." },
   structure: 'Subject + will be + Verb-ing · Subject + will have + Verb3 + by …',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule04: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-04-1',
       ruleId: 4,
       kind: 'fill',
-      question: 'Don\'t phone me at 7. I ___ dinner with my parents.',
+      question: "Don’t phone me at seven. I ___ dinner with my parents. (тэр мөчид хооллож байхыг онцол)",
       options: ['will have', 'will be having', 'will have had', 'am having had'],
       answer: 'will be having',
-      explanation: '7 цагт — ирээдүйн тодорхой мөчид үйлдэл явагдаж байх тул Future Continuous: will be having. have dinner нь үйлдэл тул -ing болно.',
-      hint: 'Тэр мөчид хоолоо идэж байх болно.',
+      explanation: "Долоон цагт хооллож байхыг will be having dinner гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-04-2',
       ruleId: 4,
       kind: 'fill',
-      question: 'By the time you get home, I ___ the whole house.',
+      question: "By the time you get home, I ___ the whole house. (цэвэрлэж дууссан байхыг онцол)",
       options: ['will clean', 'will be cleaning', 'will have cleaned', 'clean'],
       answer: 'will have cleaned',
-      explanation: 'By the time (гэхэд) — чамайг ирэх үед үйлдэл аль хэдийн дууссан байх. Future Perfect: will have cleaned.',
-      hint: '«Ирэх үед чинь … цэвэрлэчихсэн байна».',
+      explanation: "Гэрт ирэхэд цэвэрлээд дуусчихсан байхыг will have cleaned гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-04-3',
       ruleId: 4,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Ирэх жил гэхэд бид гэрлээд арван жил болсон байна.",
       options: [
         'By 2030 they will build a new bridge.',
         'This time tomorrow we will sit on the plane.',
@@ -214,10 +217,10 @@ export const b1Rule04: GrammarRule = {
         'Next year we will have been married for ten years.',
       ],
       answer: 'Next year we will have been married for ten years.',
-      explanation: 'Хугацааны нийлбэр (арван жил болсон байна) — Future Perfect зөв. by 2030 бол will have built байх ёстой; this time tomorrow бол will be sitting; by the time-ийн ард will хэрэглэхгүй.',
-      hint: '«Гэхэд»-тэй бол Future Perfect, цагийн холбоосын ард will байхгүй.',
+      explanation: "Ирэх жил гэхэд гэрлээд арван жил болсон байхыг will have been married гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-04-4',
       ruleId: 4,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule04: GrammarRule = {
         'This time tomorrow I take an exam.',
       ],
       answer: 'This time tomorrow I will be taking an exam.',
-      explanation: '«Өгч байх болно» — тэр мөчид үйлдлийн дунд байна. Future Continuous. will have taken гэвэл «өгчихсөн байна» болж утга өөрчлөгдөнө.',
-      hint: '«-ж байх болно» = will be + V-ing.',
+      explanation: "Маргааш өдийд шалгалт өгч байх үйл явцыг will be taking an exam илэрхийлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-5", ruleId: 4, kind: "fill",
+      question: "At noon tomorrow I'll be ___.",
+      options: ["working","worked","work","works"], answer: "working",
+      explanation: "Маргааш үд дунд үргэлжилж байх үйлдлийг I’ll be working гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-6", ruleId: 4, kind: "fill",
+      question: "By Friday I'll have ___ fifty hours.",
+      options: ["working","worked","work","works"], answer: "worked",
+      explanation: "Баасан гараг гэхэд нийт тавин цаг ажилласан байх тул I’ll have worked гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-7", ruleId: 4, kind: "fill",
+      question: "Will you be ___ late tonight?",
+      options: ["working","worked","work","works"], answer: "working",
+      explanation: "Will you be-ийн дараа working орж тэр үед ажиллаж байх эсэхийг асууна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-8", ruleId: 4, kind: "fill",
+      question: "By June she will ___ finished the course.",
+      options: ["be","have","been","has"], answer: "have",
+      explanation: "Зургаадугаар сар гэхэд сургалтаа дуусгасан байхыг will have finished гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-9", ruleId: 4, kind: "fill",
+      question: "This time tomorrow we'll ___ flying.",
+      options: ["be","have","been","has"], answer: "be",
+      explanation: "Маргааш өдийд нисэж явахыг will be flying гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-4-10", ruleId: 4, kind: "fill",
+      question: "Will they ___ arrived by six? (тэр гэхэд ирчихсэн байх уу?)",
+      options: ["be","have","been","has"], answer: "have",
+      explanation: "Зургаан цаг гэхэд ирчихсэн байх эсэхийг Will they have arrived …? гэж асууна.",
     },
   ],
 };

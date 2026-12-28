@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Одоогийн хүсэл, өнгөрсөнд харамсах сэтгэл, сонголтын алийг илэрхийлсэн бэ?";
+
 export const b1Rule15: GrammarRule = {
   id: 15,
   title: 'wish / if only / would rather',
   titleMn: 'wish / if only / would rather — хүсэл, харамсал, илүүд үзэх',
-  hook: '«Би баян байсан бол», «Би түүнд хэлээгүй байсан бол», «Чи тамхи татахаа болиосой» — бодит байдлаас өөр байгаасай гэсэн хүслээ илэрхийлж сурцгаая.',
-  summary: 'wish / if only + Past Simple нь одоогийн бодит бус хүсэл (I wish I were taller — би өндөр биш), + Past Perfect нь өнгөрсний харамсал (I wish I had studied — сураагүй), + would нь бусдын зан үйл өөрчлөгдөөсэй гэсэн гомдол (I wish you would stop). would rather + V1 илүүд үзэхийг, it\'s time + Past Simple одоо хийх цаг болсныг заана.',
-  description: 'B1-ийн 5, 6-р дүрэмд бид Second conditional (If I had money, I would …) болон Third conditional (If I had known, I would have …) гэсэн бодит бус нөхцөлүүдийг үзсэн. wish бол нөхцөлийн if-ийн хэсгийг дангаар нь хүсэл болгон хэлэх арга юм. Цагийн ухралт нөхцөлтэй яг адил: одоогийн бодит бус хүсэлд Past Simple (I wish I had a car — надад машин байхгүй, байгаасай), өнгөрсний харамсалд Past Perfect (I wish I had bought it — аваагүй, авсан бол). Гурав дахь хэлбэр нь wish + would: бусад хүн, гадаад нөхцөл өөрчлөгдөөсэй гэсэн гомдол, уцаар (I wish you would listen — чи сонсдоггүй, сонсоосой). Өөрийнхөө тухай wish I would гэж хэлэхгүй. if only нь wish-тэй адил, гэхдээ илүү хүчтэй сэтгэл хөдлөлтэй. Мөн энэ бүлэгт would rather (илүүд үзэх: I\'d rather stay home — гэртээ байсан нь дээр) болон it\'s time (одоо хийх цаг болсон: It\'s time we left — явах цаг болжээ) орно, учир нь эдгээр ч Past Simple-ийг «бодит бус» утгаар хэрэглэдэг. Монголоор «-сан бол», «-аасай/-оосой», «-сан нь дээр», «-х цаг болжээ» гэсэн хэлбэрүүд эдгээр утгыг тодорхой ялгаж өгдөг.',
+  hook: "Хүсэл, харамсал, сонголтоо хэлнэ.",
+  summary: "«Завтай ч болоосой» гэвэл I wish I had time. Өнгөрсөнд харамсвал If only I had known! гэж хэлнэ. Одоо юуг илүүд үзэж байгаагаа I’d rather дээр үйл үгийн үндсэн хэлбэр нэмж хэлнэ.",
+  selfCheck: { prompt: "Би гэртээ үлдсэн нь дээр гэж бодож байна.", answer: "I’d rather stay home." },
   structure: 'I wish / If only + subject + Past Simple (одоо) / Past Perfect (өнгөрсөн) / would + V1 (гомдол) · would rather + V1 · It\'s time + subject + Past Simple',
   structureParts: [
     { text: 'I', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule15: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-15-1',
       ruleId: 15,
       kind: 'fill',
-      question: 'I wish I ___ more time to travel. I\'m always busy.',
+      question: "I wish I ___ more time to travel now. I’m always busy.",
       options: ['have', 'had', 'had had', 'would have'],
       answer: 'had',
-      explanation: 'Одоо цаг байхгүй (I\'m always busy), байгаасай гэсэн одоогийн хүсэл — wish + Past Simple: had. would have өөрийнхөө тухай хэрэглэхгүй.',
-      hint: 'Одоогийн бодит бус хүсэл.',
+      explanation: "Одоо зав муутайдаа харамсаж буй тул wish-ийн дараа had хэрэглэнэ. Энэ нь өнгөрсөн цагийн утга заагаагүй.",
     },
     {
+      hint: quizHint,
       id: 'b1-15-2',
       ruleId: 15,
       kind: 'fill',
       question: 'I failed the test. I wish I ___ harder.',
       options: ['study', 'studied', 'had studied', 'would study'],
       answer: 'had studied',
-      explanation: 'Шалгалт аль хэдийн болчихсон — өнгөрсний харамсал. wish + Past Perfect: had studied.',
-      hint: 'Болчихсон зүйлд харамсаж байна.',
+      explanation: "Шалгалт аль хэдийн дууссан учраас өмнө нь илүү хичээсэн ч болоосой гэж wish I had studied гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-15-3',
       ruleId: 15,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Яриаг минь таслахаа болиосой гэж би хүсэж байна.",
       options: [
         'I wish I would be taller.',
         'I wish you would stop interrupting me.',
@@ -214,14 +217,14 @@ export const b1Rule15: GrammarRule = {
         'If only I didn\'t say that yesterday.',
       ],
       answer: 'I wish you would stop interrupting me.',
-      explanation: 'Бусдын үйлдэлд гомдол — wish + you + would зөв. Өөрийнхөө тухай would хэрэглэхгүй (were taller); одоогийн хүсэлд Past Simple (had a dog); өнгөрсний харамсалд Past Perfect (hadn\'t said).',
-      hint: 'would зөвхөн бусдын үйлдэлд.',
+      explanation: "Байнга яриа тасалдгийг болиулах хүсэлтийг I wish you would stop гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-15-4',
       ruleId: 15,
       kind: 'translate',
-      question: 'Би далайн ойролцоо амьдардаг байгаасай.',
+      question: "Би одоо далайн ойролцоо амьдардаг ч болоосой.",
       options: [
         'I wish I lived near the sea.',
         'I wish I live near the sea.',
@@ -229,8 +232,49 @@ export const b1Rule15: GrammarRule = {
         'I wish I would live near the sea.',
       ],
       answer: 'I wish I lived near the sea.',
-      explanation: '«Байгаасай» — одоогийн бодит бус хүсэл (одоо амьдардаггүй). wish + Past Simple: lived. had lived гэвэл өнгөрсний харамсал болно.',
-      hint: '«-аасай» одоо = Past Simple.',
+      explanation: "Одоогийн амьдрах газраа өөр байгаасай гэж хүссэн тул I wish I lived гэнэ. Had lived гэвэл өнгөрсний тухай болно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-5", ruleId: 15, kind: "fill",
+      question: "I wish I ___ more free time now.",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Одоо завтай байхыг хүсэж байгаа тул wish I had more free time гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-6", ruleId: 15, kind: "fill",
+      question: "If only I ___ listened yesterday!",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Өчигдөр сонсоогүйдээ харамсаж If only I had listened гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-7", ruleId: 15, kind: "fill",
+      question: "I wish I ___ known earlier.",
+      options: ["had","have","will have","having"], answer: "had",
+      explanation: "Өмнө нь мэдээгүйдээ харамсахдаа wish I had known гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-8", ruleId: 15, kind: "fill",
+      question: "I'd rather ___ home.",
+      options: ["stay","stayed","to stay","staying"], answer: "stay",
+      explanation: "Өөрийн сонголтод I’d rather stay гэж stay үндсэн хэлбэрээр орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-9", ruleId: 15, kind: "fill",
+      question: "I’d rather you ___ here tonight. (өнгөрсөн хэлбэрээр хүслээ илэрхийл)",
+      options: ["stay","stayed","to stay","staying"], answer: "stayed",
+      explanation: "Өөр хүнийг үлдэхийг хүссэн тул I’d rather you stayed гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-15-10", ruleId: 15, kind: "fill",
+      question: "Would you rather ___ or leave?",
+      options: ["stay","stayed","to stay","staying"], answer: "stay",
+      explanation: "Would you rather-ийн дараа stay, leave хоёул үндсэн хэлбэрээр орно.",
     },
   ],
 };

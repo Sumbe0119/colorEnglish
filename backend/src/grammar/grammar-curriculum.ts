@@ -17,9 +17,9 @@ export type GrammarLevelSlug = keyof typeof GRAMMAR_LEVELS;
  * шинэ дүрэм нэмбэл энд ч шинэчилнэ.
  */
 export const GRAMMAR_RULE_COUNTS: Record<GrammarLevelSlug, number> = {
-  a1: 15,
-  a2: 16,
-  b1: 15,
+  a1: 24,
+  a2: 22,
+  b1: 21,
   b2: 15,
   c1: 15,
 };
@@ -27,7 +27,7 @@ export const GRAMMAR_RULE_COUNTS: Record<GrammarLevelSlug, number> = {
 /** VIP биш хэрэглэгчид нээлттэй, дарааллын түгжээгүй эхний хичээлүүд */
 export const GRAMMAR_FREE_RULES = 3;
 
-/** Шалгалтад тэнцэх доод хувь (4 асуултаас 3 зөв = 75%) */
+/** Шалгалтад тэнцэх доод хувь (10 асуултаас дор хаяж 8 зөв) */
 export const GRAMMAR_PASS_PERCENT = 75;
 
 /** Бүхэл тоогоор харьцуулна — хөвөгч таслалын алдаагүй */

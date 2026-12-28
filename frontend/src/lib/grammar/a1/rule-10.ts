@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Байгаа зүйлийг тоолж болох уу? Хэдэн зүйл байна вэ?";
+
 export const rule10: GrammarRule = {
   id: 10,
   title: 'There is / There are',
   titleMn: 'Юу байна, юу байдгийг хэлэх',
-  hook: '«Ширээн дээр ном байна», «Ойрхон дэлгүүр байдаг уу?» — энэ «байна, байдаг»-ыг англиар яаж хэлэх вэ?',
-  summary: 'Ямар нэг хүн, юм хаа нэгтээ байгаа, байдгийг анх хэлэхэд There is / There are хэрэглэнэ. Ганц тоо, үл тоологдох нэр үг → There is. Олон тоо → There are. There энд «тэнд» биш.',
-  description: 'There is / There are бол ямар нэг хүн, юм тодорхой газар байгаа, байдаг гэдгийг анх удаа танилцуулж хэлэх бүтэц. Монголоор «Ширээн дээр ном байна» гэдэгтэй адил. Энд There нь «тэнд» гэсэн байршлын утгагүй. Зөвхөн өгүүлбэрийг эхлүүлж өгдөг эзний суудал. Жинхэнэ утга нь ардах is / are болон нэр үгэнд байна. Аль хэлбэрийг сонгохыг зөвхөн ардах нэр үг шийднэ: ганц тооны эсвэл үл тоологдох нэр үг → There is, олон тооны нэр үг → There are. Хаана байгааг заасан хэсэг (on the desk, near here) ихэвчлэн өгүүлбэрийн төгсгөлд орно.',
+  hook: "Өрөөнд юу байгааг танилцуулна.",
+  summary: "«Ширээн дээр ном байна» гэдгийг номын тооноос хамаарч There is a book эсвэл There are books гэж эхлүүлнэ. Хаана байгааг нь дараа нь нэмнэ. Ус шиг тоолдоггүй зүйлд there is хэрэглэнэ.",
+  selfCheck: { prompt: "Өрөөнд хоёр сандал байна.", answer: "There are two chairs in the room." },
   structure: 'There + is / are + noun + place',
   structureParts: [
     { text: 'There', part: 'subject' },
@@ -184,31 +186,32 @@ export const rule10: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: '10-1',
-      explanation: 'three students олон тоо тул There are. There is ганц тоонд л тохирно. It is шинэ зүйл танилцуулдаггүй. They is гэсэн хэлбэр байхгүй.',
+      explanation: "Three students нь олон тоо тул There are гэж эхэлнэ.",
       ruleId: 10,
       kind: 'fill',
       question: '___ three students in the classroom.',
       options: ['There is', 'There are', 'It is', 'They is'],
       answer: 'There are',
-      hint: 'Ардах нэр үг ганц тоо юу, олон тоо юу?',
     },
     {
+      hint: quizHint,
       id: '10-2',
-      explanation: 'milk үл тоологдох нэр үг тул is. Асуултад is-ийг there-ийн урд гаргана. Are there олон тоонд л тохирно. Is it шинэ зүйл байгаа эсэхийг асуудаггүй.',
+      explanation: "Milk-ийг энд ширхгээр тоолоогүй тул Is there any milk …? гэж асууна.",
       ruleId: 10,
       kind: 'fill',
-      question: '___ any milk in the fridge?',
+      question: "___ any milk in the fridge? (ердийн асуултын дараалал)",
       options: ['Is there', 'Are there', 'There is', 'Is it'],
       answer: 'Is there',
-      hint: 'milk-ийг тоолж болох уу? Асуултад юу урдаа гарах вэ?',
     },
     {
+      hint: quizHint,
       id: '10-3',
-      explanation: 'chairs олон тоо тул aren\'t. isn\'t ганц тоонд л тохирно. Олон тооны нэр үгийн өмнө a орохгүй. not нь are-ийн ард залгана: are not = aren\'t.',
+      explanation: "Chairs нь олон тоо. Нэг ч сандал байхгүйг There aren’t any chairs гэж хэлнэ.",
       ruleId: 10,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Өрөөнд нэг ч сандал байхгүйг аль өгүүлбэр зөв илэрхийлсэн бэ?",
       options: [
         'There aren\'t any chairs in the room.',
         'There isn\'t any chairs in the room.',
@@ -216,11 +219,11 @@ export const rule10: GrammarRule = {
         'There not are any chairs in the room.',
       ],
       answer: 'There aren\'t any chairs in the room.',
-      hint: 'chairs олон тоо. Үгүйсгэлд not хаана орох вэ?',
     },
     {
+      hint: quizHint,
       id: '10-4',
-      explanation: 'Шинээр «байдаг» гэж танилцуулж байгаа тул There is. It is бол өмнө дурдсан зүйлийг тайлбарлана. a park ганц тоо тул are буруу. There has гэсэн бүтэц англиар байхгүй.',
+      explanation: "Нэг цэцэрлэгт хүрээлэн байгааг танилцуулж байгаа тул There is a park гэнэ.",
       ruleId: 10,
       kind: 'translate',
       question: 'Манай гэрийн ойролцоо цэцэрлэгт хүрээлэн байдаг.',
@@ -231,7 +234,48 @@ export const rule10: GrammarRule = {
         'There has a park near my house.',
       ],
       answer: 'There is a park near my house.',
-      hint: '«Байдаг» гэж анх удаа хэлж байна. a park ганц тоо.',
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-5", ruleId: 10, kind: "fill",
+      question: "There ___ a bank nearby.",
+      options: ["is","are","am","be"], answer: "is",
+      explanation: "A bank нь нэг банк учраас there is гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-6", ruleId: 10, kind: "fill",
+      question: "There ___ three books here.",
+      options: ["is","are","am","be"], answer: "are",
+      explanation: "Three books нь олон тоо тул there are хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-7", ruleId: 10, kind: "fill",
+      question: "There ___ some tea left.",
+      options: ["is","are","am","be"], answer: "is",
+      explanation: "Tea-г энд шингэнээр нь хэлж байгаа тул there is орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-8", ruleId: 10, kind: "fill",
+      question: "There ___ no buses today.",
+      options: ["is","are","am","be"], answer: "are",
+      explanation: "Buses нь олон тоо. Нэг ч автобус байхгүйг there are no buses гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-9", ruleId: 10, kind: "fill",
+      question: "There ___ an apple in my bag.",
+      options: ["is","are","am","be"], answer: "is",
+      explanation: "An apple нь ганц тоо тул there is хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-10-10", ruleId: 10, kind: "fill",
+      question: "There ___ two men outside.",
+      options: ["is","are","am","be"], answer: "are",
+      explanation: "Men нь man гэдэг үгийн олон тоо. Хоёр хүн байгаа тул there are гэнэ.",
     },
   ],
 };

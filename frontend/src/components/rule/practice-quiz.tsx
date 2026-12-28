@@ -1,7 +1,7 @@
 // frontend/src/components/rule/practice-quiz.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { GrammarRule, QuizKind, QuizQuestion } from '@/lib/grammar/types';
-import { scoreByRule, shuffle } from '@/lib/grammar/quiz-utils';
+import { completedSentence, scoreByRule, shuffle } from '@/lib/grammar/quiz-utils';
 import { SpeakButton } from '@/components/rule/colored-sentence';
 
 const KIND_LABEL: Record<QuizKind, string> = {
@@ -86,16 +86,23 @@ export function PracticeQuiz({
   const question = shuffled[index];
   const isLast = index === shuffled.length - 1;
   const correctCount = shuffled.reduce((n, q) => n + (answers[q.id] === q.answer ? 1 : 0), 0);
-  const progress = finished ? 100 : (index / shuffled.length) * 100;
+  const progress = finished ? 100 : ((index + Number(Boolean(selected))) / Math.max(shuffled.length, 1)) * 100;
 
+  const shownId = useRef<string | null>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const advancedId = useRef<string | null>(null);
+  useEffect(() => {
+    if (selected) feedback.current?.scrollIntoView({ block: 'nearest' });
+  }, [selected]);
   const choose = (option: string) => {
-    if (selected || !question) return;
+    if (selected || !question || shownId.current !== question.id) return;
     setSelected(option);
     setAnswers((prev) => ({ ...prev, [question.id]: option }));
   };
 
   const next = () => {
-    if (!selected) return;
+    if (!selected || advancedId.current === question.id) return;
+    advancedId.current = question.id;
     if (isLast) {
       setFinished(true);
       onFinish(answers);
@@ -110,11 +117,15 @@ export function PracticeQuiz({
   useEffect(() => {
     if (finished || !question) return;
     const handler = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.repeat || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
       if (event.key === 'Enter') {
-        if (selected) next();
+        if (target?.closest('button, a, summary, [contenteditable]')) return;
+        if (selected) {
+          event.preventDefault();
+          next();
+        }
         return;
       }
       const digit = /^[1-4]$/.test(event.key) ? Number(event.key) - 1 : /^[a-dA-D]$/.test(event.key) ? event.key.toUpperCase().charCodeAt(0) - 65 : -1;
@@ -154,7 +165,7 @@ export function PracticeQuiz({
 
   const rule = rulesById.get(question.ruleId);
   const isCorrect = selected === question.answer;
-  const correctSentence = question.kind === 'fill' ? question.question.replace('___', question.answer) : question.answer;
+  const correctSentence = completedSentence(question);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -201,7 +212,11 @@ export function PracticeQuiz({
           </div>
 
           <p className="text-xs text-mist-400">{KIND_PROMPT[question.kind]}</p>
-          <h2 className="mb-7 mt-2 break-words font-display text-xl font-semibold leading-8 text-mist-50 md:text-2xl">
+          <h2 ref={(el) => {
+            if (!el || shownId.current === question.id) return;
+            shownId.current = question.id;
+            if (index > 0) el.scrollIntoView({ block: 'center' });
+          }} className="mb-7 mt-2 break-words font-display text-xl font-semibold leading-8 text-mist-50 md:text-2xl">
             {question.kind === 'fill' ? (
               <FillBlank question={question.question} filled={selected} correct={selected ? isCorrect : null} />
             ) : (
@@ -268,8 +283,10 @@ export function PracticeQuiz({
           {/* Тайлбар */}
           {selected && (
             <div
+              ref={feedback}
+              aria-live="polite"
               className={cn(
-                'mt-6 rounded-xl border p-4',
+                'mt-6 scroll-mb-28 rounded-xl border p-4',
                 isCorrect ? 'border-success/40 bg-success/10' : 'border-danger/40 bg-danger/10',
               )}
             >
@@ -367,7 +384,9 @@ function QuizResult({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="mx-auto max-w-3xl"
+      onAnimationComplete={() => document.getElementById("grammar-result")?.scrollIntoView({ block: "start" })}
+      id="grammar-result"
+      className="mx-auto max-w-3xl scroll-mt-20"
     >
       <div className="ce-panel p-6 text-center sm:p-8 md:p-10">
         <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand">
@@ -423,14 +442,23 @@ function QuizResult({
             const ok = user === q.answer;
             const rule = rulesById.get(q.ruleId);
             return (
-              <div key={q.id} className="flex items-center gap-3 rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3">
-                {ok ? <Check className="h-4 w-4 shrink-0 text-success" /> : <X className="h-4 w-4 shrink-0 text-danger" />}
-                <span className="font-mono text-xs text-mist-500">{String(i + 1).padStart(2, '0')}</span>
-                <span className="min-w-0 flex-1 truncate text-sm text-mist-200">{rule?.title ?? ''}</span>
-                <span lang="en" className={cn('max-w-[45%] truncate font-display text-xs', ok ? 'text-success' : 'text-danger')}>
-                  {user || '—'}
-                </span>
-              </div>
+              <details key={q.id} className="rounded-lg border border-ink-700 bg-ink-900/60 text-sm">
+                <summary className="flex cursor-pointer items-center gap-2 p-3">
+                  {ok ? <Check aria-label="Зөв" className="h-4 w-4 shrink-0 text-success" /> : <X aria-label="Буруу" className="h-4 w-4 shrink-0 text-danger" />}
+                  <span className="font-mono text-xs text-mist-500">{i + 1}</span>
+                  <span className="min-w-0 flex-1 break-words text-mist-100">{q.question}</span>
+                  <span className="text-xs text-brand">Тайлбар</span>
+                </summary>
+                <div className="space-y-2 border-t border-ink-700 p-3 leading-6">
+                  <p className="text-xs text-mist-400">{rule?.title}</p>
+                  {!ok && <p className="break-words text-danger">Таны хариулт · <span lang="en">{user}</span></p>}
+                  <div className="flex items-center gap-2">
+                    <span lang="en" className="min-w-0 flex-1 break-words text-success">{completedSentence(q)}</span>
+                    <SpeakButton text={completedSentence(q)} />
+                  </div>
+                  <p className="text-mist-200">{q.explanation}</p>
+                </div>
+              </details>
             );
           })}
         </div>
@@ -548,7 +576,7 @@ function QuizSaveBanner({
           >
             <LockOpen className="h-4 w-4 shrink-0 text-brand" />
             <span className="min-w-0 flex-1">
-              <span className="block text-[10px] uppercase tracking-[0.15em] text-brand">Шинэ хичээл нээгдлээ</span>
+              <span className="block text-[10px] uppercase tracking-[0.15em] text-brand">Дараагийн хичээл рүү</span>
               <span className="block truncate font-display text-sm text-mist-50">{u.title}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-brand" />

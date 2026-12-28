@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Зорилго, болзол, бэлтгэл эсвэл эсрэгцлийн аль утга хэрэгтэй вэ?";
+
 export const b1Rule14: GrammarRule = {
   id: 14,
   title: 'unless / as long as / in case / so that / despite',
   titleMn: 'Холбоос үгс — нөхцөл, зорилго, урьдчилан сэргийлэх, эсрэгцлийн дараагийн шат',
-  hook: '«Яарахгүй бол хоцорно», «Бороо орвол гэж шүхэр ав», «Амжихын тулд эрт гарсан», «Ядарсан хэдий ч ажилласан» — санаа хоорондын нарийн хамаарлыг илэрхийлж сурцгаая.',
-  summary: 'unless (хэрэв … биш бол), as long as / provided that (зөвхөн … л бол), in case (… байж магадгүй гэж, урьдчилан), so that / in order to (… -хын тулд), in spite of / despite (… хэдий ч, нэр үгтэй) — эдгээр нь A2-ийн because / although / however-оос илүү нарийн утгын хамаарлыг илэрхийлнэ.',
-  description: 'A2 түвшинд бид because (шалтгаан), so (үр дагавар), although (эсрэгцэл), however (эсрэгцэл, шинэ өгүүлбэр) гэсэн дөрвөн холбоос үгийг үзсэн. B1-д илүү нарийн утгатай холбоос үгс нэмнэ. НӨХЦӨЛ: unless = if … not (Unless you hurry, you\'ll be late — яарахгүй бол хоцорно), as long as / provided that = зөвхөн энэ нөхцөлд (You can borrow it as long as you return it — буцааж өгөх л бол). УРЬДЧИЛАН СЭРГИЙЛЭХ: in case = ямар нэг зүйл болж магадгүй гэж бэлдэх (Take an umbrella in case it rains — бороо орвол гэж шүхэр ав). Энэ if-ээс өөр: if it rains гэвэл бороо орсон ҮЕД шүхэр ав, in case it rains гэвэл ОДОО ав, дараа нь хэрэг болж магадгүй. ЗОРИЛГО: so that + өгүүлбэр (I left early so that I could get a seat), in order to / to + V1 (I left early to get a seat). ЭСРЭГЦЭЛ: A2-ийн although-ийн ард бүтэн өгүүлбэр ирдэг байсан бол in spite of / despite-ийн ард НЭР ҮГ эсвэл V-ing ирнэ: Despite the rain, we went out. In spite of being tired, she finished. Монгол хэлэнд эдгээр утга бүр өөр өөр залгавараар (-гүй бол, -л бол, -вал гэж, -хын тулд, хэдий ч) илэрдэг тул монгол орчуулга нь зөв холбоос үг сонгоход тусална.',
+  hook: "Болзол, зорилго, урьдчилан сэргийлэх санааг ялгана.",
+  summary: "Unless нь «хэрэв … үгүй бол», as long as нь «… л бол». Зорилгод so that, болзошгүй зүйлд бэлтгэхэд in case хэрэглэнэ. Despite-ийн дараа нэр үг эсвэл -ing хэлбэр орно.",
+  selfCheck: { prompt: "Бороо орж магадгүй тул шүхрээ аваарай.", answer: "Take an umbrella in case it rains." },
   structure: 'Unless + clause, + main clause · … in case + clause · … so that + clause · Despite + noun / V-ing, + main clause',
   structureParts: [
     { text: 'Unless / In case / Despite', part: 'modifier' },
@@ -183,30 +185,31 @@ export const b1Rule14: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-14-1',
       ruleId: 14,
       kind: 'fill',
-      question: 'You\'ll miss the train ___ you leave right now.',
+      question: "You’ll miss the train ___ you leave right now. (яг одоо гарахгүй бол)",
       options: ['unless', 'if', 'in case', 'so that'],
       answer: 'unless',
-      explanation: '«Одоо гарахгүй бол галт тэргээ алдана» — if … not = unless. if гэвэл «гарвал алдана» гэсэн утгагүй утга гарна.',
-      hint: '«-гүй бол».',
+      explanation: "Unless you leave гэдэг нь if you don’t leave буюу «хэрэв гарахгүй бол» гэсэн утгатай.",
     },
     {
+      hint: quizHint,
       id: 'b1-14-2',
       ruleId: 14,
       kind: 'fill',
-      question: 'Take some cash ___ the restaurant doesn\'t accept cards.',
+      question: "Take some cash ___ the restaurant doesn’t accept cards. (карт авахгүй байж магадгүй тул)",
       options: ['unless', 'in case', 'so that', 'despite'],
       answer: 'in case',
-      explanation: 'Ресторан карт авдаггүй байж магадгүй гэж урьдчилан бэлэн мөнгө ав — in case. unless гэвэл «авдаггүй биш бол» гэсэн утгагүй.',
-      hint: '«-вал гэж» урьдчилан бэлдэх.',
+      explanation: "Карт авахгүй байж магадгүй тул урьдчилж бэлдэхийг in case гэж хэлнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-14-3',
       ruleId: 14,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Цас орсон ч онгоц цагтаа хөөрсөн.",
       options: [
         'Despite of the snow, the flight left on time.',
         'In spite of it was snowing, the flight left on time.',
@@ -214,10 +217,10 @@ export const b1Rule14: GrammarRule = {
         'Unless it wasn\'t snowing, the flight left on time.',
       ],
       answer: 'Despite the snow, the flight left on time.',
-      explanation: 'despite + нэр үг — зөв. despite-ийн ард of байхгүй; in spite of-ийн ард бүтэн өгүүлбэр ирэхгүй; unless-тэй давхар үгүйсгэл буруу.',
-      hint: 'despite + нэр үг, of-гүй.',
+      explanation: "The snow нь нэр үгийн бүлэг тул despite the snow гэнэ. Despite-ийн ард of хэрэглэхгүй.",
     },
     {
+      hint: quizHint,
       id: 'b1-14-4',
       ruleId: 14,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule14: GrammarRule = {
         'I spoke loudly despite everyone could hear.',
       ],
       answer: 'I spoke loudly so that everyone could hear.',
-      explanation: '«-хын тулд» = зорилго. Зорилгын эзэн (everyone) өөр тул so that + өгүүлбэр. in case урьдчилан сэргийлэх, unless нөхцөл, despite эсрэгцэл.',
-      hint: '«-хын тулд» + өөр эзэн.',
+      explanation: "Бүгдэд сонсгох зорилгоор чанга ярьсан тул so that everyone could hear гэж холбоно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-5", ruleId: 14, kind: "fill",
+      question: "Pack a torch ___ the lights go out. (тог тасарч магадгүй тул)",
+      options: ["unless","in case","so that","despite"], answer: "in case",
+      explanation: "Тог тасарч болзошгүй тул бэлтгэж гар чийдэн авч явахыг in case гэж холбоно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-6", ruleId: 14, kind: "fill",
+      question: "I won't leave ___ you agree. (зөвшөөрөхгүй бол)",
+      options: ["unless","in case","so that","despite"], answer: "unless",
+      explanation: "Unless you agree гэдэг нь if you don’t agree буюу зөвшөөрөхгүй бол гэсэн үг.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-7", ruleId: 14, kind: "fill",
+      question: "Speak slowly ___ everyone can follow. (бүгд ойлгохын тулд)",
+      options: ["unless","in case","so that","despite"], answer: "so that",
+      explanation: "Бүгд ойлгох нь зорилго тул so that орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-8", ruleId: 14, kind: "fill",
+      question: "We went out ___ the rain.",
+      options: ["unless","in case","so that","despite"], answer: "despite",
+      explanation: "Бороотой ч гарсан гэсэн утгад despite the rain гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-9", ruleId: 14, kind: "fill",
+      question: "I wrote the address down ___ I wouldn’t forget it. (мартахгүйн тулд)",
+      options: ["unless","in case","so that","despite"], answer: "so that",
+      explanation: "Хаягийг мартахгүй байх зорилгыг so that I wouldn’t forget it гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-14-10", ruleId: 14, kind: "fill",
+      question: "She smiled ___ feeling nervous.",
+      options: ["unless","in case","so that","despite"], answer: "despite",
+      explanation: "Сандарч байсан ч инээмсэглэсэн тул despite feeling nervous орно.",
     },
   ],
 };

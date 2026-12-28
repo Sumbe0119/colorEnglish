@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Боломжтой юу, боломжгүй юу? Одоо юу, өмнө нь үү?";
+
 export const b1Rule10: GrammarRule = {
   id: 10,
   title: 'Modals of deduction: must / might / can\'t (have)',
   titleMn: 'Таамаглалын модаль үгс — гарцаагүй, магадгүй, байж таарахгүй',
-  hook: '«Гэрэл нь асаалттай байна — тэр гэртээ байгаа нь гарцаагүй», «Тэр залгаагүй — унтчихсан байж магадгүй» — нотолгоонд тулгуурлан дүгнэлт хийж сурцгаая.',
-  summary: 'must (гарцаагүй, 90%+ итгэлтэй), may / might / could (магадгүй, 50%), can\'t (байж таарахгүй, боломжгүй) нь нотолгоонд тулгуурласан логик дүгнэлтийг заана. Одоогийн байдалд модаль + V1 / be + V-ing, өнгөрсөн байдалд модаль + have + V3 хэрэглэнэ.',
-  description: 'A2 түвшинд бид must-ыг «заавал ёстой» (You must wear a seatbelt), could / might-ийг «магадгүй, боломж» (It might rain) гэсэн утгаар үзсэн. B1-д эдгээр модаль үгсийн ХОЁР ДАХЬ, маш чухал утгыг үзнэ: нотолгоонд тулгуурласан ТААМАГЛАЛ, ДҮГНЭЛТ (deduction). Ямар нэг нотолгоо хараад логикоор дүгнэнэ: The light is on — she must be at home (гэрэл асаалттай, тэгэхээр тэр гэртээ байгаа нь гарцаагүй). Гурван түвшин байна: must = бараг итгэлтэй (90%+), may / might / could = магадгүй (50%), can\'t = боломжгүй (0%). Анхаар: must-ын эсрэг нь mustn\'t БИШ, can\'t. He can\'t be 50 — he looks 30! Өнгөрсөн байдлын тухай дүгнэхдээ модаль + have + V3 хэрэглэнэ: She must have missed the bus (автобусаа алдсан нь гарцаагүй), He might have forgotten (мартсан байж магадгүй), They can\'t have left yet (явчихсан байж таарахгүй). Яг одоо болж байгаа зүйлд модаль + be + V-ing: He must be sleeping. Монголоор «гарцаагүй», «байх», «байж магадгүй», «байж таарахгүй» гэсэн үгс энэ гурван түвшнийг сайн илэрхийлдэг тул монгол орчуулга нь модаль сонгоход туслана.',
+  hook: "Баримтад тулгуурлан хэр итгэлтэй байгаагаа илэрхийлнэ.",
+  summary: "Must be гэвэл тийм байж таарна, might be гэвэл байж магадгүй, can’t be гэвэл байх боломжгүй. Өнгөрснийг таамаглавал must have left гэх мэтээр have дээр үйл үгийн гурав дахь хэлбэр нэмнэ.",
+  selfCheck: { prompt: "Тэр эрэгтэй түлхүүрээ мартсан байж магадгүй.", answer: "He might have forgotten his keys." },
   structure: 'Subject + must / might / can\'t + Verb1 (одоо) · Subject + must / might / can\'t + have + Verb3 (өнгөрсөн)',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule10: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-10-1',
       ruleId: 10,
       kind: 'fill',
-      question: 'The lights are off and the car isn\'t there. They ___ be at home.',
+      question: "The lights are off and the car isn’t there. They ___ be at home. (гэртээ байх боломжгүй гэж дүгнэ)",
       options: ['must', 'can\'t', 'mustn\'t', 'might'],
       answer: 'can\'t',
-      explanation: 'Нотолгоо (гэрэл унтарсан, машин байхгүй) гэртээ байхыг үгүйсгэж байна — «байж таарахгүй» = can\'t. mustn\'t «хориотой» гэсэн утга.',
-      hint: 'Таамаглалын үгүйсгэл.',
+      explanation: "Гэртээ байх боломжгүй гэсэн итгэлтэй дүгнэлтийг can’t be гэж хэлнэ. Might be гэвэл байж магадгүй гэсэн үг.",
     },
     {
+      hint: quizHint,
       id: 'b1-10-2',
       ruleId: 10,
       kind: 'fill',
-      question: 'The streets are wet. It ___ last night.',
+      question: "The streets are wet. It ___ last night. (бороо орсон байж таарна)",
       options: ['must rain', 'must have rained', 'must had rained', 'can\'t have rained'],
       answer: 'must have rained',
-      explanation: 'Өнгөрсөн шөнийн тухай дүгнэлт — must have + V3. Гудамж нойтон гэсэн нотолгоо хүчтэй тул must. must had буруу хэлбэр.',
-      hint: 'Өнгөрсний тухай хүчтэй дүгнэлт.',
+      explanation: "Өчигдөр шөнө бороо орсон байж таарна гэж дүгнэж байгаа тул must have rained орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-10-3',
       ruleId: 10,
-      kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      kind: "translate",
+      question: "Чи 12 цаг ажиллачихлаа. Маш их ядарсан байж таарна.",
       options: [
         'She mustn\'t be Mongolian — she doesn\'t speak Mongolian.',
         'He must have went home early.',
@@ -214,10 +217,10 @@ export const b1Rule10: GrammarRule = {
         'It can be Saraa at the door, maybe.',
       ],
       answer: 'You\'ve worked 12 hours. You must be exhausted.',
-      explanation: 'Хүчтэй нотолгоо + must be — зөв. Таамаглалын үгүйсгэлд can\'t (mustn\'t биш); must have + V3 (gone); батлах таамаглалд can биш might.',
-      hint: 'must be + тэмдэг нэр = дүгнэлт.',
+      explanation: "Арван хоёр цаг ажилласныг үндэслэн одоо их ядарсан байж таарна гэж must be exhausted хэллэгээр дүгнэжээ.",
     },
     {
+      hint: quizHint,
       id: 'b1-10-4',
       ruleId: 10,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule10: GrammarRule = {
         'He might leave his keys at home.',
       ],
       answer: 'He might have left his keys at home.',
-      explanation: '«Мартсан байж магадгүй» — өнгөрсөн (мартсан) + магадгүй (might). might have + V3. might leave гэвэл одоо/ирээдүй болно.',
-      hint: '«Магадгүй» + өнгөрсөн.',
+      explanation: "Өнгөрсөнд болсон байж магадгүй үйлдлийг might have left гэж хэлнэ. Left нь leave-ийн гурав дахь хэлбэр.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-5", ruleId: 10, kind: "fill",
+      question: "He ___ be at the office. I can see him here at home. (боломжгүй)",
+      options: ["must","might","can't","mustn't"], answer: "can't",
+      explanation: "Гэрт байгааг нь харж байгаа учраас албан өрөөндөө байх боломжгүй. Can’t be гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-6", ruleId: 10, kind: "fill",
+      question: "She ___ be home. (магадгүй)",
+      options: ["must","might","can't","mustn't"], answer: "might",
+      explanation: "Магадгүй гэвэл might be хэрэглэнэ. Энд баттай мэдээгүй байна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-7", ruleId: 10, kind: "fill",
+      question: "You ___ be tired. (гарцаагүй)",
+      options: ["must","might","can't","mustn't"], answer: "must",
+      explanation: "Ядарсан байж таарна гэсэн итгэлтэй дүгнэлтийг must be tired гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-8", ruleId: 10, kind: "fill",
+      question: "She must ___ missed the train.",
+      options: ["have","has","had","having"], answer: "have",
+      explanation: "Галт тэрэгнээс хоцорсон байж таарна гэвэл must have missed гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-9", ruleId: 10, kind: "fill",
+      question: "They might ___ forgotten.",
+      options: ["have","has","had","having"], answer: "have",
+      explanation: "Мартсан байж магадгүйг might have forgotten гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-10-10", ruleId: 10, kind: "fill",
+      question: "He can't ___ seen us.",
+      options: ["have","has","had","having"], answer: "have",
+      explanation: "Биднийг харсан байх боломжгүй гэвэл can’t have seen us гэнэ.",
     },
   ],
 };

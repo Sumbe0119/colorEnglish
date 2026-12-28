@@ -34,7 +34,11 @@ function clearBoundaryTimers() {
   boundaryTimers = [];
 }
 
+let cancelPendingSpeech: (() => void) | undefined;
+
 function stopBrowserSpeech() {
+  cancelPendingSpeech?.();
+  cancelPendingSpeech = undefined;
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
 }
@@ -82,7 +86,7 @@ export function pickEnglishVoice(gender: VoiceGender = 'female'): SpeechSynthesi
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
-  const pool = english.length > 0 ? english : voices;
+  const pool = english;
   if (pool.length === 0) return null;
   return [...pool].sort((a, b) => {
     const scoreDiff = genderScore(b, gender) - genderScore(a, gender);
@@ -123,20 +127,44 @@ export function speakBrowser(text: string, options: SpeakOptions = {}) {
       options.onBoundary?.(event.charIndex, event.charLength || 0);
     }
   };
-  utterance.onstart = () => options.onStart?.();
-  utterance.onend = () => options.onEnd?.();
-  utterance.onerror = () => options.onError?.();
-
-  const speakNow = () => window.speechSynthesis.speak(utterance);
-  if (window.speechSynthesis.getVoices().length === 0) {
-    window.speechSynthesis.onvoiceschanged = () => {
-      const v = pickEnglishVoice(options.gender ?? 'female');
-      if (v) utterance.voice = v;
-      speakNow();
-      window.speechSynthesis.onvoiceschanged = null;
-    };
-  } else {
-    speakNow();
+  const synth = window.speechSynthesis;
+  let active = true;
+  let started = false;
+  const cleanup = () => {
+    active = false;
+    clearTimeout(timer);
+    if (cancelPendingSpeech === cleanup) cancelPendingSpeech = undefined;
+  };
+  // Зарим төхөөрөмжид voiceschanged болон onstart огт ирдэггүй.
+  const timer = setTimeout(() => {
+    if (!active || started) return;
+    cleanup();
+    synth.cancel();
+    options.onError?.();
+  }, 5000);
+  cancelPendingSpeech = cleanup;
+  utterance.onstart = () => {
+    if (!active) return;
+    started = true;
+    clearTimeout(timer);
+    options.onStart?.();
+  };
+  utterance.onend = () => {
+    if (!active) return;
+    cleanup();
+    options.onEnd?.();
+  };
+  const fail = () => {
+    if (!active) return;
+    cleanup();
+    options.onError?.();
+  };
+  utterance.onerror = fail;
+  try {
+    // Дууны жагсаалт хоосон ч en-US хэлээр системийн дууг хүснэ.
+    synth.speak(utterance);
+  } catch {
+    fail();
   }
 }
 
@@ -180,21 +208,24 @@ async function speakElevenLabs(
   currentAudio = audio;
 
   audio.onplay = () => {
+    if (!isCurrent() || currentAudio !== audio) return;
     options.onStart?.();
     if (data.alignment) scheduleAlignment(data.alignment, options.onBoundary);
   };
   audio.onended = () => {
+    if (!isCurrent() || currentAudio !== audio) return;
     clearBoundaryTimers();
     if (currentAudio === audio) currentAudio = null;
     options.onEnd?.();
   };
-  audio.onerror = () => {
+  const fallback = () => {
+    if (!isCurrent() || currentAudio !== audio) return;
     clearBoundaryTimers();
-    if (currentAudio === audio) currentAudio = null;
-    options.onError?.();
+    stopAudio();
+    speakBrowser(text, options);
   };
-
-  await audio.play();
+  audio.onerror = fallback;
+  await audio.play().catch(fallback);
 }
 
 /** ElevenLabs education voice эхлээд; алдаатай бол browser TTS. */

@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Сонсогчийг шууд нэрлэсэн үү? Үйл үгийн цагийг ухраах уу?";
+
 export const b1Rule08: GrammarRule = {
   id: 8,
   title: 'Reported speech: statements',
   titleMn: 'Шууд бус яриа — хэн нэгний хэлснийг дамжуулах (мэдэгдэл)',
-  hook: '«Тэр надад “Би ядарч байна” гэсэн» → «Тэр ядарч байна гэж хэлсэн» — хүний хэлсэн үгийг өөрийн үгээр дамжуулж сурцгаая.',
-  summary: 'Хэн нэгний хэлсэн үгийг дамжуулахдаа said (that) / told + хүн (that) хэрэглэж, үйл үгийн цагийг нэг алхам ухраана (backshift): Present → Past, Past → Past Perfect, will → would. Төлөөний үг, цаг хугацааны үгс ч дамжуулагчийн өнцгөөс өөрчлөгдөнө.',
-  description: 'A1-A2-д бид өөрийнхөө үгийг хэлж сурсан. Одоо ӨӨР хүний хэлснийг дамжуулж сурна. Шууд яриа (direct speech) бол хашилтанд яг хэлсэн үг: She said, "I am tired." Шууд бус яриа (reported speech) бол хашилтгүй, өөрийн өгүүлбэрт багтаасан: She said (that) she was tired. Гурван зүйл өөрчлөгдөнө. Нэгдүгээрт, үйл үгийн цаг нэг алхам ухарна (backshift): am → was, work → worked, worked → had worked, will → would, can → could. Учир нь дамжуулах үед хэлсэн мөч аль хэдийн өнгөрсөн байдаг. Хоёрдугаарт, төлөөний үг өөрчлөгдөнө: I → she/he, my → her/his. Гуравдугаарт, цаг, газрын үг өөрчлөгдөнө: now → then, today → that day, tomorrow → the next day, here → there. say болон tell хоёрын ялгаа: said that … (хүнгүй), told me that … (хүнтэй). B1-ийн 2-р дүрэмд үзсэн Past Perfect энд Past Simple-ийг ухраахад хэрэглэгдэнэ. Монголоор шууд бус ярианд «гэж хэлсэн» гэж холбодог ба цагийг ухраадаггүй тул англи хэлний backshift дүрмийг тусгайлан сурах хэрэгтэй.',
+  hook: "Хүний хэлснийг өөрийн үгээр дамжуулна.",
+  summary: "Сараа “I am tired” гэв. Үүнийг хожим дамжуулахдаа Sara said she was tired гэж ярьж болно. I нь Сарааг заасан тул she болно. Сонсогчийг нэрлэвэл told me эсвэл said to me хэрэглэнэ.",
+  selfCheck: { prompt: "Бат надад завгүй байгаагаа хэлсэн.", answer: "Bat told me he was busy." },
   structure: 'Subject + said (that) / told + person (that) + subject + verb (нэг алхам ухарсан цаг)',
   structureParts: [
     { text: 'She', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule08: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-08-1',
       ruleId: 8,
       kind: 'fill',
-      question: '"I am very tired." → She said that she ___ very tired.',
+      question: "“I am very tired.” → She said that she ___ very tired. (цагийг нэг шат ухраа)",
       options: ['is', 'was', 'has been', 'were'],
       answer: 'was',
-      explanation: 'said өнгөрсөн цагт тул am → was гэж нэг алхам ухарна. She ганц тоо тул was, were биш.',
-      hint: 'Present → Past.',
+      explanation: "Дам ярианд цагийг нэг шат ухраахад I am нь she was болно.",
     },
     {
+      hint: quizHint,
       id: 'b1-08-2',
       ruleId: 8,
       kind: 'fill',
-      question: '"I will call you tomorrow." → He ___ me he would call me the next day.',
-      options: ['said', 'told', 'said to', 'spoke'],
+      question: "“I will call you tomorrow.” → He ___ me he would call me the next day.",
+      options: ["told","said","spoke","told to"],
       answer: 'told',
-      explanation: 'Ард нь me (хүн) байгаа тул told. said me гэж хэлэхгүй. said to me гэж болох ч сонголтод said to me биш said to байна.',
-      hint: 'Ард нь хүн байвал?',
+      explanation: "Сонсогчийг шууд нэрлэсэн үед told me гэнэ. Said хэрэглэвэл said to me гэсэн бүтэцтэй.",
     },
     {
+      hint: quizHint,
       id: 'b1-08-3',
       ruleId: 8,
       kind: 'correct',
-      question: '"We went to the cinema yesterday." Зөв дамжуулсан нь аль вэ?',
+      question: "“We went to the cinema yesterday.” Энэ үгийг хожим дамжуулахдаа цагийг нэг шат ухрааж, өдрийг нь тохируулна уу.",
       options: [
         'They said they went to the cinema yesterday.',
         'They said they had gone to the cinema the day before.',
@@ -214,14 +217,14 @@ export const b1Rule08: GrammarRule = {
         'They said they have gone to the cinema yesterday.',
       ],
       answer: 'They said they had gone to the cinema the day before.',
-      explanation: 'Past Simple (went) → Past Perfect (had gone), yesterday → the day before. told-ийн ард хүн байх ёстой; have gone бол буруу чиглэлд өөрчилсөн байна.',
-      hint: 'Past → Past Perfect, yesterday → ?',
+      explanation: "Цагийг ухраахад went нь had gone болно. Хожим дамжуулахдаа yesterday-г the day before гэж өөрчилжээ.",
     },
     {
+      hint: quizHint,
       id: 'b1-08-4',
       ruleId: 8,
       kind: 'translate',
-      question: 'Тэр надад англи хэл сурч байгаа гэж хэлсэн.',
+      question: "Тэр эмэгтэй надад англи хэл сурч байгаагаа хэлсэн. (цагийг нэг шат ухраа)",
       options: [
         'She told me that she was learning English.',
         'She said me that she is learning English.',
@@ -229,8 +232,49 @@ export const b1Rule08: GrammarRule = {
         'She told that she was learning English.',
       ],
       answer: 'She told me that she was learning English.',
-      explanation: '«Надад хэлсэн» = told me. «Сурч байгаа» — хэлэх үедээ Present Continuous байсан тул дамжуулахдаа was learning гэж ухраана.',
-      hint: 'told + me, цаг ухарна.',
+      explanation: "Хэнд хэлснийг told me гэж заана. Цаг ухраахад am learning нь was learning болно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-5", ruleId: 8, kind: "fill",
+      question: "He ___ me he was tired. (өнгөрсөн цаг)",
+      options: ["said","told","say","tell"], answer: "told",
+      explanation: "Me нь сонсогчийг шууд заасан тул told me орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-6", ruleId: 8, kind: "fill",
+      question: "She ___ that she was busy.",
+      options: ["said","told","say","tell"], answer: "said",
+      explanation: "Сонсогчийг нэрлээгүй тул she said that … гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-7", ruleId: 8, kind: "fill",
+      question: "What did he ___ you?",
+      options: ["said","told","say","tell"], answer: "tell",
+      explanation: "Did-ийн дараа tell хувирахгүй. You нь хэнд хэлснийг заана.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-8", ruleId: 8, kind: "fill",
+      question: "“I will go.” He said he ___ go. (цаг ухраа)",
+      options: ["was","would","had","is"], answer: "would",
+      explanation: "Дам ярианд цаг ухраахад will go нь would go болно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-9", ruleId: 8, kind: "fill",
+      question: "“I am busy.” She said she ___ busy. (цаг ухраа)",
+      options: ["was","would","had","is"], answer: "was",
+      explanation: "I am busy гэдгийг тэр эмэгтэйн тухай дамжуулахдаа she was busy гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-8-10", ruleId: 8, kind: "fill",
+      question: "“I have left.” He said he ___ left. (цаг ухраа)",
+      options: ["was","would","had","is"], answer: "had",
+      explanation: "Have left нь цаг ухраахад had left болно.",
     },
   ],
 };

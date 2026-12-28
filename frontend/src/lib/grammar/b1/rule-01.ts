@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Эхэлсэн мөч үү, үргэлжилсэн хугацаа юу?";
+
 export const b1Rule01: GrammarRule = {
   id: 1,
   title: 'Present Perfect Continuous',
   titleMn: 'Одоо төгссөн үргэлжлэх цаг — өнгөрснөөс одоо хүртэл үргэлжилж буй үйлдэл',
-  hook: '«Би хоёр цаг хүлээж байна», «Тэр өглөөнөөс хойш ажиллаж байгаа» — өмнө нь эхэлсэн, одоо ч үргэлжилж байгаа, ул мөр нь мэдрэгдэж байгаа үйлдлийг хэлж сурцгаая.',
-  summary: 'have / has been + Verb-ing нь өнгөрсөнд эхэлж, одоог хүртэл үргэлжилсэн (эсвэл дөнгөж сая дууссан) үйлдлийг заана. Гол анхаарал нь үйлдлийн үргэлжилсэн хугацаа, явц дээр байдаг: How long have you been waiting? — I\'ve been waiting for two hours.',
-  description: 'A2 түвшинд бид Present Perfect (have done) — өнгөрсөн үйлдлийн одоогийн үр дүнг заадаг цагийг, мөн A1-д Present Continuous (am doing) — яг одоо болж байгаа үйлдлийг үзсэн. Present Perfect Continuous бол энэ хоёрын нэгдэл юм: have been + Verb-ing. Энэ цагийн онцлог нь үйлдэл ХЭДИЙНЭЭС ХОЙШ, ХЭР УДААН үргэлжилж байгааг онцолдог. I\'ve been learning English for three years — гурван жилийн өмнө эхэлсэн, одоо ч сурсаар байна. Present Perfect-ээс ялгаа нь: I\'ve read the book гэвэл номыг дуусгасан (үр дүн), харин I\'ve been reading the book гэвэл уншиж байгаа, дуусаагүй (явц). Мөн дөнгөж сая дууссан, ул мөр нь харагдаж байгаа үйлдэлд ч хэрэглэнэ: You\'re wet! Have you been running? Монгол хэлэнд энэ хоёр цагийг «-сан» ба «-ж байгаа» гэж ялгадаг ч «хэр удаан» гэдгийг for / since-ээр заах бүтэц байхгүй тул энэ дүрмийг тусгайлан сурах хэрэгтэй.',
+  hook: "Хэзээнээс эхлээд хэр удаан хийж байгаагаа хэлнэ.",
+  summary: "«Хоёр цаг хүлээж байна» гэвэл өнгөрсөнд эхэлсэн үйлдэл одоо ч үргэлжилж байна. Have/has been дээр -ing хэлбэр нэмнэ. For нь үргэлжилсэн хугацааг, since нь эхэлсэн мөчийг заана.",
+  selfCheck: { prompt: "Би өглөөнөөс хойш ажиллаж байна.", answer: "I’ve been working since this morning." },
   structure: 'Subject + have / has + been + Verb-ing + (for / since …)',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule01: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-01-1',
       ruleId: 1,
       kind: 'fill',
-      question: 'She ___ for the bus for half an hour.',
-      options: ['is waiting', 'has been waiting', 'waits', 'has waited three times'],
+      question: "She ___ for the bus for half an hour and is still waiting.",
+      options: ["has been waiting","have been waiting","has been wait","has waiting"],
       answer: 'has been waiting',
-      explanation: 'for half an hour гэсэн хугацаа байгаа тул өнгөрснөөс одоо хүртэл үргэлжилж буй үйлдэл — has been waiting. is waiting зөвхөн «яг одоо» гэнэ, хугацаатай нийлэхгүй.',
-      hint: 'for + хугацаа байвал аль цаг вэ?',
+      explanation: "Хагас цагийн өмнө эхэлж одоо ч үргэлжилж буй хүлээлтийг she has been waiting гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-01-2',
       ruleId: 1,
       kind: 'fill',
       question: 'I ___ him since we were children.',
       options: ['have been knowing', 'have known', 'am knowing', 'know'],
       answer: 'have known',
-      explanation: 'know бол төлөв заасан үйл үг — -ing хэлбэрт ордоггүй. since байгаа тул Present Perfect: have known.',
-      hint: 'know үйл үгийг -ing-тэй хэрэглэж болох уу?',
+      explanation: "Хүнийг таньдаг байх нь төлөв учраас I have known him гэж хэлнэ. Since нь эхэлсэн үеийг заана.",
     },
     {
+      hint: quizHint,
       id: 'b1-01-3',
       ruleId: 1,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Би энд таван жил амьдарч байна. (одоо ч амьдардаг)",
       options: [
         'I am living here for five years.',
         'I have been living here for five years.',
@@ -214,10 +217,10 @@ export const b1Rule01: GrammarRule = {
         'I live here since five years.',
       ],
       answer: 'I have been living here for five years.',
-      explanation: 'five years бол хугацааны урт тул for. Хугацаатай өгүүлбэрт Present Perfect Continuous хэрэглэнэ. since-ийн ард эхэлсэн цэг (since 2021) ирнэ, хугацааны урт ирэхгүй.',
-      hint: 'for уу, since үү? Одоо цаг уу, төгссөн үргэлжлэх цаг уу?',
+      explanation: "Таван жил гэдэг нь хугацааны урт учраас for five years хэрэглэнэ. Эхэлсэн оны өмнө since орно.",
     },
     {
+      hint: quizHint,
       id: 'b1-01-4',
       ruleId: 1,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule01: GrammarRule = {
         'How long did you learn English?',
       ],
       answer: 'How long have you been learning English?',
-      explanation: '«Хэр удаан … сурч байгаа» — өнгөрсөнд эхэлж, одоо ч үргэлжилж байгаа үйлдлийн хугацааг асууж байна. How long + Present Perfect Continuous. did гэвэл дууссан үйлдэл болно.',
-      hint: 'Одоо ч сурсаар байгаа, хугацааг нь асууж байна.',
+      explanation: "Өмнө эхэлсэн сургалт одоо ч үргэлжилж байгааг How long have you been learning …? гэж асууна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-5", ruleId: 1, kind: "fill",
+      question: "I've been waiting ___ two hours. (хоёр цагийн турш)",
+      options: ["for","since","during","from"], answer: "for",
+      explanation: "Two hours нь хугацааны урт тул for two hours гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-6", ruleId: 1, kind: "fill",
+      question: "She's been working here ___ 2020.",
+      options: ["for","since","during","from"], answer: "since",
+      explanation: "2020 нь эхэлсэн он учраас since 2020 орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-7", ruleId: 1, kind: "fill",
+      question: "It's been raining ___ noon.",
+      options: ["for","since","during","from"], answer: "since",
+      explanation: "Үд дундаас эхэлснийг since noon гэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-8", ruleId: 1, kind: "fill",
+      question: "Have you ___ training long?",
+      options: ["been","being","be","was"], answer: "been",
+      explanation: "Have you been training …? гэдэгт been нь have болон training-ийг холбож байна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-9", ruleId: 1, kind: "fill",
+      question: "He has ___ studying all day.",
+      options: ["been","being","be","was"], answer: "been",
+      explanation: "Өдөржин үргэлжилсэн сурах үйлдэлд has been studying хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-1-10", ruleId: 1, kind: "fill",
+      question: "We haven't ___ sleeping well.",
+      options: ["been","being","be","was"], answer: "been",
+      explanation: "Үгүйсгэхэд have not been sleeping болно. Been нь хэвээр үлдэнэ.",
     },
   ],
 };

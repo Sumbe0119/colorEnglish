@@ -1,6 +1,7 @@
 'use client';
-import {useState} from 'react';
+import {useState,useRef,useEffect} from 'react';
 import {ReadingChapter,saveReadingWord} from '@/lib/reading-services';
+import { aliceMeaning } from './alice-meaning';
 import bank from './word-bank.json';
 
 const dictionary:Record<string,string>=bank;
@@ -11,9 +12,16 @@ export function meaningOf(raw:string){
  for(const key of forms)if(Object.prototype.hasOwnProperty.call(dictionary,key))return dictionary[key];
  return '';
 }
-type Props={chapter:ReadingChapter;page:{start:number;end:number;text:string};number:number;highlight:number;show:boolean};
-export function BookPage({chapter,page,number,highlight,show}:Props){
+type Props={alice?:boolean;chapter:ReadingChapter;page:{start:number;end:number;text:string};number:number;highlight:number;show:boolean};
+export function BookPage({alice,chapter,page,number,highlight,show}:Props){
+ const modal=useRef<HTMLDialogElement>(null);
  const [selected,set]=useState<{word:string;meaning:string;at:number;phrase?:string;gloss?:string}>();
+ useEffect(()=>{
+   const d=modal.current;
+   if(!d||!selected)return;
+   d.showModal();
+   return ()=>d.close();
+ },[selected]);
  const [status,notify]=useState('');
  const sentences=chapter.sentences?.filter(s=>s.start<page.end&&s.end>page.start)??[];
  const lines:typeof sentences=[];
@@ -44,18 +52,19 @@ export function BookPage({chapter,page,number,highlight,show}:Props){
  const display=token;
  const gloss=entry?.meaningMn.split(/\s*\((?:яг л|as in|жишээ|[А-ЯӨҮ])/i)[0].trim();
  const meaning=meaningOf(display)||(entry&&entry.startOffset===at&&entry.endOffset===offset?gloss:'')||'';
- return <button type="button" key={at} className={'inline break-words rounded-sm text-left hover:bg-amber-100 '+(entry?'underline decoration-dotted underline-offset-4 ':'')+(selected?.at===at||highlight>=at&&highlight<offset?'bg-amber-200':'')} onClick={()=>{notify('');set({at,word:display,meaning,phrase:entry?.word,gloss})}}>{display}</button>;
+ return <button type="button" key={at} className={'inline break-words rounded-sm text-left hover:bg-amber-100 '+(entry?'underline decoration-dotted underline-offset-4 ':'')+(selected?.at===at||highlight>=at&&highlight<offset?'bg-amber-200':'')} onClick={()=>{notify('');const sense=alice?aliceMeaning(chapter.body,at,display):undefined;
+ set({at,word:display,meaning:sense?.meaning||meaning,phrase:sense?.phrase??entry?.word,gloss:sense?.gloss??gloss})}}>{display}</button>;
  })}
  {show&&line.mn?<span lang="mn" className="my-3 block border-l-2 border-[#c1a47e] pl-3 font-sans text-base leading-relaxed text-[#67533e]">{line.mn}</span>:null}</span>
  })}
  </div>
- {selected&&<aside className="sticky bottom-2 z-10 mt-4 rounded-md border-l-2 border-[#956323] bg-white p-4 text-base shadow-lg" aria-live="polite">
- <button className="float-right p-1 text-sm" onClick={()=>set(undefined)}>Хаах</button>
+ {selected&&<dialog ref={modal} aria-label={selected.word} className="fixed m-auto max-h-[75dvh] w-[min(90vw,24rem)] overflow-y-auto rounded-xl border-l-4 border-[#956323] bg-white p-5 text-base text-stone-900 shadow-lg backdrop:bg-black/40" onCancel={()=>set(undefined)} onTouchStart={e=>e.stopPropagation()} onClick={e=>{if(e.target===e.currentTarget)set(undefined)}}>
+ <button className="float-right min-h-11 px-2 text-sm" onClick={()=>set(undefined)}>Хаах</button>
  <strong lang="en">{selected.word}</strong>
  <p>{selected.meaning||'Үгийн тайлбар хараахан ороогүй.'}</p>
- {selected.gloss&&selected.phrase?.includes(' ')&&<p className="mt-2">{selected.phrase} — {selected.gloss}</p>}
+ {selected.gloss&&selected.phrase && selected.gloss!==selected.meaning&&<p className="mt-2">{selected.phrase} — {selected.gloss}</p>}
  {selected.meaning&&<button className="mt-2 rounded-lg border border-stone-300 p-2 text-sm" disabled={!!status&&status!=='Хадгалж чадсангүй'} onClick={save}>{status||'Үгийн картад нэмэх'}</button>}
- </aside>}
+ </dialog>}
  <p className="mt-4 text-center font-serif">— {number} —</p>
  </article>
 }

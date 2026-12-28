@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Эхний үйл үг дараагийн үйл үгийн аль хэлбэрийг шаарддаг вэ?";
+
 export const b1Rule11: GrammarRule = {
   id: 11,
   title: 'Gerunds & infinitives',
   titleMn: 'Verb-ing ба to + Verb — үйл үгийн ард ямар хэлбэр орох вэ',
-  hook: '«I enjoy swimming» гэхдээ «I want to swim» — яагаад нэг нь -ing, нөгөө нь to вэ? Үйл үг бүр ардаа ямар хэлбэр авдгийг сурцгаая.',
-  summary: 'Хоёр үйл үг дараалан ирэхэд хоёр дахь нь Verb-ing (gerund) эсвэл to + Verb1 (infinitive) хэлбэртэй байна. Аль нь болохыг эхний үйл үг шийднэ: enjoy, finish, mind + V-ing; want, decide, hope + to V1. Зарим үйл үг (stop, remember, try) хоёуланг нь авах ч утга өөрчлөгдөнө.',
-  description: 'A1-A2-д бид like + V-ing (I like swimming), want + to V1 (I want to go) зэрэг хэллэгүүдийг тус тусад нь цээжилж ирсэн. Одоо үүнийг систем болгоно. Англи хэлэнд хоёр үйл үг дараалан ирэхэд хоёр дахь үйл үг үндсэн хэлбэрээрээ орж чадахгүй — заавал V-ing эсвэл to V1 хэлбэрт орно. Аль хэлбэр орохыг ЭХНИЙ үйл үг тогтоодог бөгөөд үүнийг логикоор гаргах боломж бага, цээжлэх хэрэгтэй. V-ing авдаг үйл үгс: enjoy, finish, mind, avoid, suggest, keep, practise, give up, can\'t stand. to V1 авдаг үйл үгс: want, decide, hope, plan, need, promise, learn, agree, refuse, would like. Мөн угтвар үгийн ард үргэлж V-ing (interested in learning, good at cooking), тэмдэг нэрийн ард ихэвчлэн to V1 (happy to help, difficult to understand). Зарим үйл үг хоёуланг нь авах ч утга өөр: stop smoking (тамхинаас гарах) — stop to smoke (тамхи татахаар зогсох); remember locking (цоожилснаа санах) — remember to lock (цоожлохоо мартахгүй байх). Монгол хэлэнд «-хыг», «-хаар», «-ж/-ч» гэсэн олон холбох залгавар байдаг ч англи хэлний V-ing / to V1 сонголттой шууд таардаггүй тул үйл үг бүрийг «ямар хэлбэртэй хамт явдаг вэ» гэж хамт цээжилнэ.',
+  hook: "Хоёр үйл үгийг зөв холбоно.",
+  summary: "«Унших дуртай», «уншихаар шийдсэн» гэдэгт хоёуланд нь унших гэж байна. Англиар өмнөх үйл үгээс хамаарч enjoy reading, decide to read гэж ялгана. Хосоор нь тогтоогоорой.",
+  selfCheck: { prompt: "Би англи хэл сурахаар шийдсэн.", answer: "I decided to learn English." },
   structure: 'Verb 1 + Verb-ing (enjoy doing) · Verb 1 + to + Verb1 (want to do) · preposition + Verb-ing',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -183,30 +185,31 @@ export const b1Rule11: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: 'b1-11-1',
       ruleId: 11,
       kind: 'fill',
       question: 'I really enjoy ___ to music while I work.',
       options: ['listen', 'to listen', 'listening', 'listened'],
       answer: 'listening',
-      explanation: 'enjoy-ийн ард үргэлж V-ing. to listen буруу, listen дангаараа хоёр үйл үг дараалахад болохгүй.',
-      hint: 'enjoy + ?',
+      explanation: "Enjoy-ийн дараа үйл үг -ing хэлбэртэй ордог. Хөгжим сонсохыг listening to music гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-11-2',
       ruleId: 11,
       kind: 'fill',
       question: 'She decided ___ a new job.',
       options: ['looking for', 'to look for', 'look for', 'for looking'],
       answer: 'to look for',
-      explanation: 'decide-ийн ард үргэлж to V1. Ирээдүйн үйлдэл рүү чиглэсэн шийдвэр.',
-      hint: 'decide + ?',
+      explanation: "Decide-ийн дараа to болон үндсэн үйл үг орно. Ажил хайх гэвэл to look for a job гэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-11-3',
       ruleId: 11,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Та хаалгаа хааж өгч болох уу? (Would you mind хэрэглэ)",
       options: [
         'I\'m looking forward to see you soon.',
         'He stopped to smoke last year and feels much better.',
@@ -214,10 +217,10 @@ export const b1Rule11: GrammarRule = {
         'They want that I help them.',
       ],
       answer: 'Would you mind closing the door?',
-      explanation: 'mind + V-ing зөв. look forward to + V-ing (seeing); «тамхинаас гарсан» бол stopped smoking; want + хүн + to V1 (want me to help).',
-      hint: 'mind-ийн ард V-ing.',
+      explanation: "Would you mind …? гэсэн хүсэлтийн дараа closing гэж -ing хэлбэр хэрэглэнэ.",
     },
     {
+      hint: quizHint,
       id: 'b1-11-4',
       ruleId: 11,
       kind: 'translate',
@@ -229,8 +232,49 @@ export const b1Rule11: GrammarRule = {
         'Don\'t forget for locking the door.',
       ],
       answer: 'Don\'t forget to lock the door.',
-      explanation: '«Цоожлохоо» — ирээдүйд хийх ёстой үйлдэл, тэгэхээр forget + to V1. forget locking гэвэл «цоожилснаа мартах» болно.',
-      hint: '«-хоо» = ирээдүйн үйлдэл = to V1.',
+      explanation: "Цаашид хийх үйлдлээ мартахгүй байхыг сануулахдаа don’t forget to lock гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-5", ruleId: 11, kind: "fill",
+      question: "I enjoy ___ novels.",
+      options: ["reading","to read","read","reads"], answer: "reading",
+      explanation: "Enjoy-ийн дараа reading novels орно.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-6", ruleId: 11, kind: "fill",
+      question: "He decided ___ more.",
+      options: ["reading","to read","read","reads"], answer: "to read",
+      explanation: "Decide-ийн дараа to read гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-7", ruleId: 11, kind: "fill",
+      question: "She avoids ___ aloud.",
+      options: ["reading","to read","read","reads"], answer: "reading",
+      explanation: "Avoid-ийн дараа reading aloud гэж -ing хэлбэр хэрэглэнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-8", ruleId: 11, kind: "fill",
+      question: "We hope ___ it soon.",
+      options: ["reading","to read","read","reads"], answer: "to read",
+      explanation: "Hope-ийн дараа to read орно. Удахгүй уншина гэж найдаж байна.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-9", ruleId: 11, kind: "fill",
+      question: "They finished ___ the article.",
+      options: ["reading","to read","read","reads"], answer: "reading",
+      explanation: "Уншиж дуусгасныг finished reading гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "b1-11-10", ruleId: 11, kind: "fill",
+      question: "I want ___ that book.",
+      options: ["reading","to read","read","reads"], answer: "to read",
+      explanation: "Want-ийн дараа to read орно. Тэр номыг унших хүсэлтэйг заана.",
     },
   ],
 };

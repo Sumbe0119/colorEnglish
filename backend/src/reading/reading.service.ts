@@ -183,7 +183,7 @@ export class ReadingService {
       ...visible,
       title: story.title.replace(/^Priates of the Caribbean/, 'Pirates of the Caribbean'),
       chapters: visible.chapters.map(ch => ch.canRead
-        ? proofread(ch, bilingualData[createHash('sha256').update(ch.body).digest('hex')] ?? [])
+        ? proofread(ch, bilingualData[createHash('sha256').update(ch.body).digest('hex')] ?? [], story.title === 'Alice in Wonderland')
         : ch),
       isPro: access.isPro,
       stats: {

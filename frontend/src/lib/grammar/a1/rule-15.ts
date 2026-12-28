@@ -3,13 +3,15 @@
 // Агуулгыг гараар засаж болно. `en` талбарын markup: [текст](s|v|o|m) — s эзэн, v үйл үг, o тусагдахуун, m нөхцөл.
 import type { GrammarRule } from '../types';
 
+const quizHint = "Өнгөрсөн цагийг ямар үг илэрхийлж байна вэ?";
+
 export const rule15: GrammarRule = {
   id: 15,
   title: 'Past Simple',
   titleMn: 'Энгийн өнгөрсөн цаг — болж дууссан зүйл',
-  hook: 'Өчигдөр юу хийсэн бэ? Өнгөрсөн амралтын өдөр хаана байсан бэ? Дууссан зүйлээ ярих цаг.',
-  summary: 'Past Simple (энгийн өнгөрсөн цаг) нь өнгөрсөнд болж дууссан үйлдэл, байдал, баримтыг хэлнэ. Дүрэмт үйл үг -ed авна, дүрэмт бус үйл үг өөрийн хэлбэртэй; үгүйсгэл, асуултад did орно.',
-  description: 'Past Simple буюу энгийн өнгөрсөн цаг нь өнгөрсөн тодорхой үед болоод одоо дууссан үйл явдлыг хэлнэ. Монголоор «явсан», «уулзлаа», «байсан» гэж хэлдэг бүх зүйл энд таарна. Нэг дууссан үйлдэл, дараалсан үйлдлүүд, өнгөрсөн зуршил, өнгөрсөн байдал, өнгөрсөн баримт — тав нь бүгд энэ нэг цагт багтана. Хэлбэр нь хоёр төрөл: дүрэмт үйл үг -ed залгана (work → worked), дүрэмт бус үйл үг өөрийн онцгой хэлбэртэй (go → went). Үгүйсгэх, асуухдаа did туслах үйл үг өнгөрсөн цагийг «үүрч», үндсэн үйл үг үндсэн хэлбэртээ буцна. be үйл үгийн өнгөрсөн нь was / were бөгөөд did хэрэггүй.',
+  hook: "Өчигдөр юу хийснээ ярина.",
+  summary: "Дууссан үйл явдалд work → worked, go → went гэж хувиргана. Асуухад Did you go?, үгүйсгэхэд I didn’t go гэж go хэвээр байна. Байрлал, төлөв хэлэхдээ was эсвэл were хэрэглэнэ.",
+  selfCheck: { prompt: "Би өчигдөр ажилдаа яваагүй.", answer: "I didn’t go to work yesterday." },
   structure: 'Subject + past verb · Subject + was / were',
   structureParts: [
     { text: 'Subject', part: 'subject' },
@@ -206,31 +208,32 @@ export const rule15: GrammarRule = {
   ],
   quiz: [
     {
+      hint: quizHint,
       id: '15-1',
-      explanation: 'yesterday өнгөрсөн цагийг зааж байна. go дүрэмт бус үйл үг: go → went. go / goes нь одоо цаг, going нь ганцаараа үйл үг болж чадахгүй.',
+      explanation: "Yesterday нь дууссан хугацаа. Go-ийн өнгөрсөн хэлбэр went.",
       ruleId: 15,
       kind: 'fill',
       question: 'We ___ to the cinema yesterday.',
       options: ['go', 'goes', 'went', 'going'],
       answer: 'went',
-      hint: 'yesterday гэдэг дохио үгийг хараарай. go дүрэмт үйл үг үү, дүрэмт бус уу?',
     },
     {
+      hint: quizHint,
       id: '15-2',
-      explanation: 'didn\'t өнгөрсөн цагийг үүрсэн тул үйл үг үндсэн хэлбэртээ: play. didn\'t played хоёр дахин өнгөрсөн болгож байна; don\'t одоо цаг; not played-д туслах үйл үг дутуу.',
+      explanation: "Өнгөрсөн цагийг didn’t илэрхийлсэн тул play үндсэн хэлбэрээрээ орно.",
       ruleId: 15,
       kind: 'fill',
       question: 'She ___ tennis last night.',
       options: ['didn\'t play', 'didn\'t played', 'don\'t played', 'not played'],
       answer: 'didn\'t play',
-      hint: 'Үгүйсгэлд өнгөрсөн цагийг хэн үүрдэг вэ — did үү, үйл үг үү?',
     },
     {
+      hint: quizHint,
       id: '15-3',
-      explanation: 'be үйл үгийн өнгөрсөн (was) өөрөө эзний урд гарч асуулт үүсгэнэ, did хэрэггүй. tired бол үйл үг биш, тиймээс Did she tired буруу; she-тэй were биш was хэрэглэнэ.',
+      explanation: "She was tired гэдгийг асуулт болгохдоо was-ийг эхэнд тавина. Did хэрэггүй.",
       ruleId: 15,
       kind: 'correct',
-      question: 'Аль өгүүлбэр зөв бэ?',
+      question: "Тэр эмэгтэй өчигдөр ядарсан байсан эсэхийг асууна уу.",
       options: [
         'Did she was tired yesterday?',
         'Was she tired yesterday?',
@@ -238,14 +241,14 @@ export const rule15: GrammarRule = {
         'Were she tired yesterday?',
       ],
       answer: 'Was she tired yesterday?',
-      hint: 'tired-ийн урд be үйл үг хэрэгтэй. Тэгвэл did хэрэгтэй юу?',
     },
     {
+      hint: quizHint,
       id: '15-4',
-      explanation: 'Өнгөрсөн цагийн үгүйсгэл: didn\'t + үндсэн үйл үг. didn\'t called давхар өнгөрсөн; doesn\'t одоо цаг тул yesterday-тэй таарахгүй; not called-д did дутуу.',
+      explanation: "Yesterday гэдэг нь өнгөрсөн цаг заана. Didn’t-ийн араас call хувирахгүй.",
       ruleId: 15,
       kind: 'translate',
-      question: 'Тэр өчигдөр над руу залгаагүй.',
+      question: "Тэр залуу өчигдөр над руу залгаагүй.",
       options: [
         'He didn\'t call me yesterday.',
         'He didn\'t called me yesterday.',
@@ -253,7 +256,48 @@ export const rule15: GrammarRule = {
         'He not called me yesterday.',
       ],
       answer: 'He didn\'t call me yesterday.',
-      hint: '«залгаагүй» — өнгөрсөн цаг, үгүйсгэл. Англиар өнгөрсөн цагийг аль үг үүрэх вэ?',
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-5", ruleId: 15, kind: "fill",
+      question: "We ___ home yesterday.",
+      options: ["go","went","goes","going"], answer: "went",
+      explanation: "Өчигдөр харьсан тул go нь went болно.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-6", ruleId: 15, kind: "fill",
+      question: "Did you ___ alone?",
+      options: ["go","went","goes","going"], answer: "go",
+      explanation: "Did аль хэдийн өнгөрсөн цаг заасан тул go орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-7", ruleId: 15, kind: "fill",
+      question: "He didn't ___ out.",
+      options: ["go","went","goes","going"], answer: "go",
+      explanation: "Didn’t-ийн араас go хувирахгүй. Go out гэдэг нь гадагш гарах гэсэн үг.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-8", ruleId: 15, kind: "fill",
+      question: "I ___ tired last night.",
+      options: ["was","were","did","be"], answer: "was",
+      explanation: "Өчигдөр оройн байдлаа I was tired гэж хэлнэ.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-9", ruleId: 15, kind: "fill",
+      question: "They ___ at school yesterday.",
+      options: ["was","were","did","be"], answer: "were",
+      explanation: "They олон тоо тул өнгөрсөнд were орно.",
+    },
+    {
+      hint: quizHint,
+      id: "a1-15-10", ruleId: 15, kind: "fill",
+      question: "Where ___ you last Sunday?",
+      options: ["was","were","did","be"], answer: "were",
+      explanation: "Өнгөрсөн ням гарагт хаана байсныг Where were you …? гэж асууна.",
     },
   ],
 };
