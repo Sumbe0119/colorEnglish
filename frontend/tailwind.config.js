@@ -73,6 +73,11 @@ module.exports = {
           from: { width: '0%' },
           to: { width: '100%' },
         },
+        // Гялтганасан skeleton туяа — зүүнээс баруун тийш гүйнэ, төгсгөлд нь богино завсарлага
+        shimmer: {
+          '0%': { transform: 'translateX(-100%)' },
+          '70%, 100%': { transform: 'translateX(100%)' },
+        },
         // Footer-ийн цэгэн газрын зураг — цэгүүд зөөлөн анивчина
         'dot-blink': {
           '0%, 100%': { opacity: '0.25' },
@@ -80,6 +85,7 @@ module.exports = {
         },
       },
       animation: {
+        shimmer: 'shimmer 2.4s ease-in-out infinite',
         'dot-blink': 'dot-blink 3.2s ease-in-out infinite',
         'fade-up': 'fade-up 0.5s ease-out forwards',
         'lazy-skill-fill': 'lazy-skill-fill 4.5s linear forwards',

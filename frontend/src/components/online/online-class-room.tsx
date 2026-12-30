@@ -3,7 +3,8 @@
 'use client';
 
 import { Crown, ExternalLink, Megaphone, Pin, Video } from 'lucide-react';
-import { formatDate, formatDateTime, type OnlineClassDetail } from '@/lib/online-class-services';
+import { classTime } from './class-info';
+import { formatDate, type OnlineClassDetail } from '@/lib/online-class-services';
 
 export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
   const room = detail.room;
@@ -13,15 +14,15 @@ export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
 
   return (
     <div className="space-y-5">
-      <div className="ce-panel p-6 sm:p-8">
+      <div id="online-room" tabIndex={-1} className="ce-panel min-w-0 scroll-mt-24 break-words p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-success">Ангийн өрөө</p>
             <h2 className="mt-1 font-display text-xl font-semibold text-mist-50">
-              {detail.staffAccess && enrollment?.status !== 'PAID' ? 'Админ харагдац' : 'Та энэ ангийн сурагч'}
+              {detail.staffAccess && enrollment?.status !== 'PAID' ? 'Админ харагдац' : detail.title}
             </h2>
             <p className="mt-1 text-sm text-mist-400">
-              Хичээл эхлэх: <span className="text-mist-200">{formatDateTime(detail.classStartsAt)}</span>
+              Хичээл эхлэх өдөр · <span className="text-mist-200">{classTime(detail.classStartsAt)}</span>
               {detail.scheduleText && <> · {detail.scheduleText}</>}
             </p>
           </div>
@@ -30,7 +31,7 @@ export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
               href={room.meetingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
             >
               <Video className="h-4 w-4" /> Хичээлд нэгдэх
             </a>
@@ -44,7 +45,9 @@ export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
         {enrollment?.status === 'PAID' && detail.vipDays > 0 && (
           <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-mist-100">
             <Crown className="mt-0.5 h-4 w-4 shrink-0 text-modifier" />
-            {enrollment.vipGrantedAt ? (
+            {enrollment.vipEndsAt && Date.parse(enrollment.vipEndsAt) <= Date.now() ? (
+              <span>Энэ ангийн VIP эрхийн хугацаа дууссан.</span>
+            ) : enrollment.vipGrantedAt ? (
               <span>
                 VIP эрх нээгдсэн
                 {enrollment.vipEndsAt && <> — {formatDate(enrollment.vipEndsAt)} хүртэл</>}.
@@ -60,7 +63,7 @@ export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
         )}
       </div>
 
-      <div className="ce-panel p-6 sm:p-8">
+      <div className="ce-panel min-w-0 break-words p-4 sm:p-6">
         <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-mist-50">
           <Megaphone className="h-5 w-5 text-brand" /> Мэдээлэл
         </h3>
@@ -79,7 +82,7 @@ export function OnlineClassRoom({ detail }: { detail: OnlineClassDetail }) {
                   <div className="min-w-0">
                     {p.title && <h4 className="font-semibold text-mist-50">{p.title}</h4>}
                     <p className="mt-0.5 text-xs text-mist-500">
-                      {formatDateTime(p.createdAt)}
+                      {classTime(p.createdAt)}
                       {p.authorName && <> · {p.authorName}</>}
                     </p>
                   </div>

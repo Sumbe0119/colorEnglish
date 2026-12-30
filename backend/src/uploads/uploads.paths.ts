@@ -19,9 +19,11 @@ export const UPLOADS_ROOT = resolveUploadsRoot();
 export const COVERS_DIR = join(UPLOADS_ROOT, 'covers');
 /** Багшаар ажиллах хүсэлтийн цээж зураг — /api/uploads/teacher-photos/ */
 export const TEACHER_PHOTOS_DIR = join(UPLOADS_ROOT, 'teacher-photos');
+/** Online ангийн зураг — /api/uploads/online-covers/ */
+export const ONLINE_COVERS_DIR = join(UPLOADS_ROOT, 'online-covers');
 
 export function ensureUploadDirs() {
-  for (const dir of [UPLOADS_ROOT, COVERS_DIR, TEACHER_PHOTOS_DIR]) {
+  for (const dir of [UPLOADS_ROOT, COVERS_DIR, TEACHER_PHOTOS_DIR, ONLINE_COVERS_DIR]) {
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   }
 }

@@ -40,3 +40,7 @@ PDF.js renders question regions on demand. No third-party PDF is committed. Each
 
 ## B/C/D text revision
 Replaced the previous PDF viewer and empty key registry. The three JSON files contain text and editorial solutions, not verified official keys. The shared 2026 scoring code assigns 80+20 points. Review cautions before interpreting results, especially C17. No Flutter changes for this revision.
+
+## Online class payments
+Existing paid invoice verified via merchant API. Local BACKEND_PUBLIC_URL points to localhost. External callbacks require a reachable HTTPS backend. Delayed VIP record observed, cause unconfirmed.
+The local production profile now uses https://colorenglish.mn/api. Public GET and POST without identifiers returned ok=false. No deployment or live payment was made. Development remains on localhost to avoid routing local invoices to a different database.

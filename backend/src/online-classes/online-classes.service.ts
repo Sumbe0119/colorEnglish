@@ -1,3 +1,4 @@
+import { verifiedPayment } from './verified-payment';
 // backend/src/online-classes/online-classes.service.ts
 // Online анги: админ анги нээнэ (үнэ, элсэлтийн хугацаа, суудлын тоо) → сурагч QPay-ээр төлнө →
 // төлсөн сурагч ангийн өрөөнд орж мэдээлэл харна → хичээл эхлэх өдрөөс VIP эрх автоматаар нээгдэнэ.
@@ -19,6 +20,7 @@ import {
 } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { QpayService } from '../subscriptions/qpay.service';
+import { onlineCoverPath, removeOnlineCoverFile } from '../uploads/online-cover-upload';
 import {
   AdminConfirmEnrollmentDto,
   CreateOnlineClassDto,
@@ -83,6 +85,8 @@ function displayName(u: { email: string; firstName: string | null; lastName: str
 export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OnlineClassesService.name);
   private sweepTimer: NodeJS.Timeout | null = null;
+  private vipTimer?: NodeJS.Timeout;
+  private granting = false;
   private sweeping = false;
 
   constructor(
@@ -93,12 +97,16 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
 
   onModuleInit() {
     if (process.env.NODE_ENV === 'test') return;
+    void this.refreshVip();
+    this.vipTimer = setInterval(() => void this.refreshVip(), 30_000);
+    this.vipTimer.unref?.();
     this.sweepTimer = setInterval(() => void this.sweep(), SWEEP_INTERVAL_MS);
     this.sweepTimer.unref?.();
     setTimeout(() => void this.sweep(), 35_000).unref?.();
   }
 
   onModuleDestroy() {
+    if (this.vipTimer) clearInterval(this.vipTimer);
     if (this.sweepTimer) clearInterval(this.sweepTimer);
     this.sweepTimer = null;
   }
@@ -131,12 +139,21 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     if (!cls || (!cls.isPublished && !isStaff(viewer))) throw new NotFoundException('Анги олдсонгүй');
 
     const seats = (await this.seatCounts([cls.id])).get(cls.id);
-    const enrollment = viewer
+    let enrollment = viewer
       ? await this.prisma.onlineClassEnrollment.findUnique({
           where: { classId_userId: { classId: cls.id, userId: viewer.userId } },
         })
       : null;
 
+    if (enrollment?.paymentStatus === PaymentStatus.PAID && !enrollment.vipGrantedAt &&
+        cls.vipDays > 0 && cls.classStartsAt.getTime() <= Date.now()) {
+      try {
+        await this.grantVip(enrollment.id);
+        enrollment = await this.prisma.onlineClassEnrollment.findUnique({ where: { id: enrollment.id } });
+      } catch (err) {
+        this.logger.error('Class VIP activation will be retried', err as Error);
+      }
+    }
     const canEnterRoom = isStaff(viewer) || enrollment?.paymentStatus === PaymentStatus.PAID;
     return {
       ...this.publicClass(cls, seats),
@@ -270,9 +287,8 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     if (!row.qpayInvoiceId) throw new BadRequestException('QPay invoice үүсээгүй байна');
 
     const check = await this.qpay.checkInvoice(row.qpayInvoiceId);
-    const paidRows = (check.rows ?? []).filter((r) => String(r.payment_status || '').toUpperCase() === 'PAID');
-    const paid = paidRows.length > 0 || (check.count ?? 0) > 0;
-    if (!paid) {
+    const qpayPaymentId = verifiedPayment(check, row.amountMnt);
+    if (!qpayPaymentId) {
       const touched = await this.prisma.onlineClassEnrollment.update({
         where: { id: row.id },
         data: { qpayCheckedAt: new Date() },
@@ -280,9 +296,8 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
       return { row: touched, activated: false, alreadyPaid: false };
     }
 
-    const qpayPaymentId = paidRows[0]?.payment_id ?? check.rows?.[0]?.payment_id ?? null;
-    const updated = await this.markPaid(row.id, qpayPaymentId, source);
-    return { row: updated, activated: true, alreadyPaid: false };
+    const updated = await this.markPaid(row.id, qpayPaymentId, source, null, row.qpayInvoiceId);
+    return { row: updated, activated: updated.paymentStatus === PaymentStatus.PAID, alreadyPaid: false };
   }
 
   async handleQpayCallback(enrollmentId?: string, invoiceId?: string) {
@@ -307,13 +322,13 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  /** Callback ирээгүй төлбөрийг шалгаж, хичээл эхэлсэн ангийн сурагчдад VIP олгоно */
+  /** Callback ирээгүй төлбөрийг шалгана */
   async sweep() {
     if (this.sweeping) return;
     this.sweeping = true;
     try {
       if (this.qpay.isConfigured()) await this.sweepPending();
-      await this.grantDueVip();
+
     } catch (err) {
       this.logger.error('Online class sweep failed', err as Error);
     } finally {
@@ -354,6 +369,18 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     if (activated > 0) this.logger.log(`Online sweep: ${activated}/${pending.length} enrollment(s) paid`);
   }
 
+  private async refreshVip() {
+    if (this.granting) return;
+    this.granting = true;
+    try {
+      await this.grantDueVip();
+    } catch (err) {
+      this.logger.error('Class VIP refresh failed', err as Error);
+    } finally {
+      this.granting = false;
+    }
+  }
+
   private async grantDueVip() {
     const due = await this.prisma.onlineClassEnrollment.findMany({
       where: {
@@ -376,11 +403,12 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     qpayPaymentId: string | null,
     source: OnlineActivationSource,
     adminNote: string | null = null,
+    invoiceId?: string,
   ) {
     const now = new Date();
     // PENDING/EXPIRED/FAILED → PAID нэг л удаа (callback, sweep зэрэг давхцахад)
     const res = await this.prisma.onlineClassEnrollment.updateMany({
-      where: { id, paymentStatus: { not: PaymentStatus.PAID } },
+      where: { id, paymentStatus: { not: PaymentStatus.PAID }, ...(invoiceId ? { qpayInvoiceId: invoiceId } : {}) },
       data: {
         paymentStatus: PaymentStatus.PAID,
         paidAt: now,
@@ -414,7 +442,7 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
 
       // Давхар олгохоос сэргийлж эхлээд "олгосон" гэж тэмдэглэнэ
       const claimed = await tx.onlineClassEnrollment.updateMany({
-        where: { id: e.id, vipGrantedAt: null },
+        where: { id: e.id, paymentStatus: PaymentStatus.PAID, vipGrantedAt: null },
         data: { vipGrantedAt: now },
       });
       if (claimed.count === 0) return;
@@ -539,6 +567,7 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
     const data = this.classData(dto);
     this.assertDates(data.enrollStartsAt ?? existing.enrollStartsAt, data.enrollEndsAt ?? existing.enrollEndsAt);
     await this.prisma.onlineClass.update({ where: { id }, data });
+    if (data.coverUrl !== undefined && data.coverUrl !== existing.coverUrl) await this.cleanupCover(existing.coverUrl);
     return this.adminGet(id);
   }
 
@@ -552,7 +581,19 @@ export class OnlineClassesService implements OnModuleInit, OnModuleDestroy {
       throw new BadRequestException('Төлбөр төлсөн сурагчтай ангийг устгах боломжгүй — нийтлэхээ болиулж нууна уу');
     }
     await this.prisma.onlineClass.delete({ where: { id } });
+    await this.cleanupCover(existing.coverUrl);
     return { id, deleted: true };
+  }
+
+  /** Солигдсон эсвэл анги нь устсан зургийг дискнээс арилгана. Алдаа нь үндсэн үйлдлийг унагахгүй. */
+  private async cleanupCover(url: string | null) {
+    if (!onlineCoverPath(url)) return;
+    try {
+      const stillUsed = await this.prisma.onlineClass.count({ where: { coverUrl: url } });
+      if (stillUsed === 0) await removeOnlineCoverFile(url);
+    } catch (err) {
+      this.logger.warn(`Online cover cleanup failed for ${url}: ${(err as Error).message}`);
+    }
   }
 
   async adminCreatePost(classId: string, authorId: string, dto: OnlineClassPostDto) {

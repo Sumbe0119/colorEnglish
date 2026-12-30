@@ -63,3 +63,7 @@
 - [x] B/C/D text tasks, explanations, non-official practice scores, timed review, previous selection migration.
 - [x] Test all four exams with node frontend/paper-score.test.cjs.
 - [ ] Compare with official keys if published. Verify republication rights before deployment.
+
+- [x] Online class callback identifiers, independent VIP retries, room refresh and rollback integration test.
+- [ ] Verify external QPay delivery on public HTTPS environment.
+- [x] Verify HTTPS callback URL generation, public route reachability, and isolated automatic VIP grant before room visit.

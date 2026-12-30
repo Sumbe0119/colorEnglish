@@ -7,11 +7,14 @@ import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FormField, textareaClass } from '@/components/admin/admin-form-fields';
+import { OnlineCoverField } from '@/components/admin/online-cover-field';
+import { ScheduleFields } from '@/components/admin/schedule-fields';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { toast } from '@/store/toast-store';
 import {
   adminCreateOnlineClass,
   adminUpdateOnlineClass,
+  adminUploadOnlineCover,
   fromLocalInput,
   toLocalInput,
   type AdminOnlineClassDetail,
@@ -109,10 +112,13 @@ type Props = {
 
 export function OnlineClassFormDialog({ open, editing, onClose, onSaved }: Props) {
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [coverFile, setCoverFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (open) setForm(editing ? toForm(editing) : emptyForm());
+    if (!open) return;
+    setForm(editing ? toForm(editing) : emptyForm());
+    setCoverFile(null);
   }, [open, editing]);
 
   useEffect(() => {
@@ -133,15 +139,23 @@ export function OnlineClassFormDialog({ open, editing, onClose, onSaved }: Props
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
+  const datesInvalid = fromLocalInput(form.enrollEndsAt) <= fromLocalInput(form.enrollStartsAt);
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (new Date(form.enrollEndsAt).getTime() <= new Date(form.enrollStartsAt).getTime()) {
+    if (datesInvalid) {
       toast.error('Элсэлт хаагдах хугацаа эхлэх хугацаанаас хойш байх ёстой');
       return;
     }
     setSaving(true);
     try {
       const input = toInput(form);
+      if (coverFile) {
+        input.coverUrl = await adminUploadOnlineCover(coverFile);
+        // Анги хадгалахад алдаа гарвал дахин оролдоход зургийг давхар upload хийхгүй
+        set('coverUrl', input.coverUrl);
+        setCoverFile(null);
+      }
       const saved = editing ? await adminUpdateOnlineClass(editing.id, input) : await adminCreateOnlineClass(input);
       toast.success(editing ? 'Анги хадгаллаа' : 'Шинэ анги үүслээ');
       onSaved(saved);
@@ -193,11 +207,15 @@ export function OnlineClassFormDialog({ open, editing, onClose, onSaved }: Props
               placeholder="Даваа, Лхагва, Баасан 19:00–20:30"
             />
           </div>
-          <Input
-            label="Зургийн холбоос (заавал биш)"
-            value={form.coverUrl}
-            onChange={(e) => set('coverUrl', e.target.value)}
-            placeholder="https://…"
+          <OnlineCoverField
+            url={form.coverUrl}
+            file={coverFile}
+            disabled={saving}
+            onPick={setCoverFile}
+            onRemove={() => {
+              setCoverFile(null);
+              set('coverUrl', '');
+            }}
           />
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -206,29 +224,19 @@ export function OnlineClassFormDialog({ open, editing, onClose, onSaved }: Props
             <Input label="VIP хоног" type="number" min={0} value={form.vipDays} onChange={(e) => set('vipDays', e.target.value)} required />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Input
-              label="Элсэлт эхлэх"
-              type="datetime-local"
-              value={form.enrollStartsAt}
-              onChange={(e) => set('enrollStartsAt', e.target.value)}
-              required
-            />
-            <Input
-              label="Элсэлт хаагдах"
-              type="datetime-local"
-              value={form.enrollEndsAt}
-              onChange={(e) => set('enrollEndsAt', e.target.value)}
-              required
-            />
-            <Input
-              label="Хичээл эхлэх"
-              type="datetime-local"
-              value={form.classStartsAt}
-              onChange={(e) => set('classStartsAt', e.target.value)}
-              required
-            />
-          </div>
+          <ScheduleFields
+            fields={[
+              { key: 'enrollStartsAt', label: 'Элсэлт эхлэх', value: form.enrollStartsAt },
+              {
+                key: 'enrollEndsAt',
+                label: 'Элсэлт хаагдах',
+                value: form.enrollEndsAt,
+                error: datesInvalid ? 'Эхлэх хугацаанаас хойш байх ёстой' : undefined,
+              },
+              { key: 'classStartsAt', label: 'Хичээл эхлэх', value: form.classStartsAt },
+            ]}
+            onChange={set}
+          />
           <p className="-mt-1 text-xs text-mist-400">
             Төлсөн сурагчид «Хичээл эхлэх» өдрөөс эхлэн {Number(form.vipDays || 0)} хоногийн VIP эрх автоматаар нээгдэнэ (0 бол
             VIP олгохгүй).

@@ -171,6 +171,14 @@ export async function adminGetOnlineClass(id: string) {
   return data;
 }
 
+export async function adminUploadOnlineCover(file: File) {
+  const form = new FormData();
+  form.append('file', file);
+  // Content-Type-ийг axios multipart boundary-тай нь өөрөө тавина
+  const { data } = await api.post<{ url: string }>('/online-classes/admin/upload-cover', form);
+  return data.url;
+}
+
 export async function adminCreateOnlineClass(input: OnlineClassInput) {
   const { data } = await api.post<AdminOnlineClassDetail>('/online-classes/admin/classes', input);
   return data;
@@ -234,7 +242,7 @@ export function formatDateTime(iso: string | null | undefined) {
   return iso ? DATETIME_FMT.format(new Date(iso)) : '—';
 }
 
-/** ISO → <input type="datetime-local"> утга (хэрэглэгчийн цагийн бүсээр) */
+/** ISO → "YYYY-MM-DDTHH:mm" утга (хэрэглэгчийн цагийн бүсээр) */
 export function toLocalInput(iso: string | null | undefined) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -242,9 +250,12 @@ export function toLocalInput(iso: string | null | undefined) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-/** <input type="datetime-local"> утга → ISO */
+/** "YYYY-MM-DDTHH:mm" (локал) утга → ISO. 24:00 нь дараагийн өдрийн 00:00 болно. */
 export function fromLocalInput(value: string) {
-  return new Date(value).toISOString();
+  const endOfDay = value.endsWith('T24:00');
+  const d = new Date(endOfDay ? value.replace('T24:00', 'T00:00') : value);
+  if (endOfDay) d.setDate(d.getDate() + 1);
+  return d.toISOString();
 }
 
 export const ENROLL_STATE_LABELS: Record<OnlineEnrollState, string> = {

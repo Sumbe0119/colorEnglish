@@ -1,5 +1,6 @@
 // backend/src/online-classes/online-classes.controller.ts
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -10,8 +11,11 @@ import {
   Post,
   Put,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { Role } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -25,6 +29,7 @@ import {
   OnlineClassPostDto,
   UpdateOnlineClassDto,
 } from './online-classes.dto';
+import { ONLINE_COVER_URL_PREFIX, onlineCoverUploadOptions } from '../uploads/online-cover-upload';
 import { OnlineClassesService } from './online-classes.service';
 
 type RequestUser = { userId: string; role: string } | null | undefined;
@@ -51,6 +56,14 @@ export class OnlineClassesController {
   @Post('admin/classes')
   adminCreate(@Body() dto: CreateOnlineClassDto) {
     return this.service.adminCreate(dto);
+  }
+
+  @Roles(Role.ADMIN)
+  @Post('admin/upload-cover')
+  @UseInterceptors(FileInterceptor('file', onlineCoverUploadOptions))
+  uploadCover(@UploadedFile() file: Express.Multer.File) {
+    if (!file) throw new BadRequestException('Зураг сонгоно уу');
+    return { url: `${ONLINE_COVER_URL_PREFIX}${file.filename}` };
   }
 
   @Roles(Role.ADMIN)
@@ -110,7 +123,7 @@ export class OnlineClassesController {
     @Query('payment_id') paymentId?: string,
     @Query('invoice_id') invoiceId?: string,
   ) {
-    return this.service.handleQpayCallback(enrollmentId || paymentId, invoiceId);
+    return this.service.handleQpayCallback(enrollmentId || (invoiceId ? undefined : paymentId), invoiceId);
   }
 
   @Public()
@@ -122,7 +135,7 @@ export class OnlineClassesController {
     @Body() body?: { enrollment_id?: string; payment_id?: string; invoice_id?: string },
   ) {
     return this.service.handleQpayCallback(
-      enrollmentId || paymentId || body?.enrollment_id || body?.payment_id,
+      enrollmentId || body?.enrollment_id || (invoiceId || body?.invoice_id ? undefined : paymentId || body?.payment_id),
       invoiceId || body?.invoice_id,
     );
   }

@@ -9,6 +9,7 @@ import { HeroSentenceDemo } from "@/components/home/hero-sentence-demo";
 import { GAME_COUNT, TOTAL_GRAMMAR_RULES } from "@/components/home/grammar-levels";
 import { PlacementHeroCta } from "@/components/home/placement-hero-cta";
 import { HomePricingSection } from "@/components/home/home-pricing-section";
+import { OnlineClassSpotlight } from "@/components/home/online-class-spotlight";
 import { RegisteredUsersStat } from "@/components/home/registered-users-stat";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ const LESSON_STEPS = [
 export default function HomePage() {
   return (
     <>
+      <OnlineClassSpotlight />
       <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:py-14 lg:pt-20">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.06fr] lg:gap-14">
           <div className="min-w-0 text-center lg:text-left">

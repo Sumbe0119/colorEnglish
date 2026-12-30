@@ -21,7 +21,7 @@ export function QpayBankLinks({
         Банкны апп сонгоод төлөх
       </p>
       <p className="mb-2 hidden text-xs font-medium text-mist-400 md:block">
-        Банкны апп (утаснаас deeplink)
+        Банкны апп сонгох
       </p>
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {urls.map((u) => {
@@ -48,7 +48,7 @@ export function QpayBankLinks({
                       }
                     />
                   ) : (
-                    <span className="text-[10px] font-bold uppercase leading-tight text-ink-700">
+                    <span className="text-[10px] font-bold uppercase leading-tight text-slate-700">
                       {label.slice(0, 3)}
                     </span>
                   )}

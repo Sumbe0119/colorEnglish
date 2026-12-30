@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { CalendarClock, CreditCard, Loader2, Lock, Phone, RefreshCw, UsersRound, X } from 'lucide-react';
+import { CalendarClock, CreditCard, Loader2, Lock, Phone, RefreshCw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -14,10 +14,11 @@ import { readStoredPayPhone, storePayPhone } from '@/lib/placement-services';
 import {
   checkOnlineClassPayment,
   enrollOnlineClass,
-  formatDateTime,
+
   type OnlineClassDetail,
 } from '@/lib/online-class-services';
 import { getApiErrorMessage } from '@/lib/api-error';
+import { classTime } from './class-info';
 import { toast } from '@/store/toast-store';
 
 const PHONE_RE = /^\d{8}$/;
@@ -37,100 +38,117 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
   const [checking, setChecking] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [confirmCloseOpen, setConfirmCloseOpen] = useState(false);
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
+  const checkingRef = useRef(false);
+  const payingRef = useRef(false);
+  const active = useRef(true);
+  const [notice, setNotice] = useState('');
   const hasPendingInvoice = !!enrollment && enrollment.hasInvoice && enrollment.status === 'PENDING';
   const amount = formatMnt(hasPendingInvoice ? enrollment.amountMnt : detail.priceMnt);
 
-  const stopPoll = useCallback(() => {
-    if (pollRef.current) {
-      clearInterval(pollRef.current);
-      pollRef.current = null;
-    }
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
   }, []);
 
-  useEffect(() => () => stopPoll(), [stopPoll]);
+  const closeDialog = useCallback(() => {
+    setDialogOpen(false);
+    setConfirmCloseOpen(false);
+  }, []);
 
-  const handlePaid = useCallback(
-    (d: OnlineClassDetail) => {
-      stopPoll();
-      setDialogOpen(false);
-      toast.success('Төлбөр амжилттай — ангийн өрөөнд тавтай морил!');
-      onChange(d);
-    },
-    [onChange, stopPoll],
-  );
+  const handlePaid = useCallback((result: OnlineClassDetail) => {
+    closeDialog();
+    onChange(result);
+    toast.success('Төлбөр баталгаажлаа. Ангийн өрөөнд тавтай морил!');
+  }, [onChange, closeDialog]);
 
-  const startPoll = useCallback(() => {
-    stopPoll();
-    pollRef.current = setInterval(() => {
-      void (async () => {
-        try {
-          const res = await checkOnlineClassPayment(detail.id);
-          if (res.enrollment?.status === 'PAID') handlePaid(res);
-        } catch {
-          // түр зуурын сүлжээний алдааг алгасна
-        }
-      })();
-    }, POLL_MS);
-  }, [detail.id, handlePaid, stopPoll]);
+  const check = useCallback(async (manual = false) => {
+    if (checkingRef.current || !hasPendingInvoice || !isLoggedIn) return;
+    checkingRef.current = true;
+    if (manual) setChecking(true);
+    try {
+      const res = await checkOnlineClassPayment(detail.id);
+      if (!active.current) return;
+      if (res.enrollment?.status === 'PAID') {
+        handlePaid(res);
+      } else if (res.enrollment?.status !== 'PENDING' || !res.enrollment.hasInvoice) {
+        closeDialog();
+        onChange(res);
+        setNotice('Нэхэмжлэл хүчингүй болсон байна. Шинээр нэхэмжлэл үүсгэнэ үү.');
+      } else if (manual) {
+        toast.info('Төлбөр хараахан баталгаажаагүй байна.');
+      }
+    } catch (err) {
+      if (manual && active.current) toast.error(getApiErrorMessage(err, 'Төлбөр шалгаж чадсангүй'));
+    } finally {
+      checkingRef.current = false;
+      if (active.current) setChecking(false);
+    }
+  }, [detail.id, handlePaid, hasPendingInvoice, isLoggedIn, onChange, closeDialog]);
 
-  const openDialog = () => {
-    setDialogOpen(true);
-    startPoll();
-  };
+  useEffect(() => {
+    if (!hasPendingInvoice || !isLoggedIn) return;
+    const verify = () => { if (!document.hidden) void check(); };
+    const timer = window.setInterval(verify, dialogOpen ? POLL_MS : 15000);
+    document.addEventListener('visibilitychange', verify);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', verify);
+    };
+  }, [check, dialogOpen, hasPendingInvoice, isLoggedIn]);
+
+  const openDialog = () => { setNotice(''); setDialogOpen(true); };
 
   const handlePay = async () => {
-    const digits = phone.replace(/\D/g, '');
+    if (payingRef.current || hasPendingInvoice || !isLoggedIn || !detail.qpayReady || detail.enrollState !== 'OPEN') return;
+    const digits = phone.replace(/[\s-]/g, '').replace(/^\+976/, '');
     if (!PHONE_RE.test(digits)) {
       setPhoneError('8 оронтой утасны дугаараа оруулна уу');
       document.getElementById('online-pay-phone')?.focus();
       return;
     }
+    payingRef.current = true;
     setPhoneError(null);
+    setNotice('');
     setPaying(true);
     try {
       const updated = await enrollOnlineClass(detail.id, digits);
+      if (!active.current) return;
       storePayPhone(digits);
       if (updated.enrollment?.status === 'PAID') {
         handlePaid(updated);
         return;
       }
       onChange(updated);
-      openDialog();
+      if (updated.enrollment?.status === 'PENDING' && updated.enrollment.hasInvoice) openDialog();
+      else setNotice('Нэхэмжлэл үүссэнгүй. Дахин оролдоно уу.');
     } catch (err) {
-      toast.error(getApiErrorMessage(err, 'QPay invoice үүсгэхэд алдаа гарлаа'));
+      if (active.current) setNotice(getApiErrorMessage(err, 'QPay нэхэмжлэл үүсгэж чадсангүй'));
     } finally {
-      setPaying(false);
+      payingRef.current = false;
+      if (active.current) setPaying(false);
     }
   };
-
-  const handleCheckNow = async () => {
-    setChecking(true);
-    try {
-      const res = await checkOnlineClassPayment(detail.id);
-      if (res.enrollment?.status === 'PAID') handlePaid(res);
-      else {
-        onChange(res);
-        toast.info('Төлбөр хараахан бүртгэгдээгүй байна');
-      }
-    } catch (err) {
-      toast.error(getApiErrorMessage(err, 'Шалгалт амжилтгүй'));
-    } finally {
-      setChecking(false);
-    }
-  };
-
-  const closeDialog = useCallback(() => {
-    stopPoll();
-    setDialogOpen(false);
-    setConfirmCloseOpen(false);
-  }, [stopPoll]);
 
   useEffect(() => {
     if (!dialogOpen) return;
+    const modal = document.getElementById('online-qpay-modal');
+    const previous = document.activeElement;
+    modal?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
+      if (document.getElementById('confirm-dialog-title')) return;
       if (e.key === 'Escape') setConfirmCloseOpen(true);
+      if (e.key !== 'Tab' || !modal) return;
+      const controls = modal.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -138,6 +156,7 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     };
   }, [dialogOpen]);
 
@@ -146,7 +165,7 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
   // Элсэлт нээлттэй биш үед — төлөөгүй invoice байгаа бол түүнийг төлөх боломжийг үлдээнэ
   const closedMessage =
     detail.enrollState === 'UPCOMING'
-      ? `Элсэлт ${formatDateTime(detail.enrollStartsAt)}-д нээгдэнэ.`
+      ? `Элсэлт ${classTime(detail.enrollStartsAt)}-д нээгдэнэ.`
       : detail.enrollState === 'CLOSED'
         ? 'Энэ ангийн элсэлт хаагдсан байна.'
         : detail.enrollState === 'FULL'
@@ -154,9 +173,11 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
           : null;
 
   return (
-    <div className="ce-panel p-6 sm:p-8">
-      <h2 className="font-display text-lg font-semibold text-mist-50">Ангид элсэх · {amount}</h2>
-      <ul className="mt-3 space-y-1.5 text-sm text-mist-300">
+    <div className="ce-panel min-w-0 p-4 sm:p-6">
+      <h2 className="font-display text-lg font-semibold text-mist-50">Ангид элсэх</h2>
+      <p className="mt-2 text-3xl font-extrabold text-brand">{amount}</p>
+      {notice && <p role="alert" className="mt-3 text-sm text-danger">{notice}</p>}
+      <ul className="mt-4 space-y-3 text-sm leading-6 text-mist-300 [&_svg]:shrink-0">
         <li className="flex items-center gap-2">
           <Lock className="h-4 w-4 text-brand" /> Төлбөр төлсний дараа ангийн өрөө нээгдэнэ
         </li>
@@ -165,62 +186,59 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
             <CalendarClock className="h-4 w-4 text-brand" /> Хичээл эхлэх өдрөөс {detail.vipDays} хоногийн VIP эрх
           </li>
         )}
-        <li className="flex items-center gap-2">
-          <UsersRound className="h-4 w-4 text-brand" /> Үлдсэн суудал: {detail.seatsLeft}/{detail.capacity}
-        </li>
       </ul>
 
-      {!isLoggedIn ? (
+      {closedMessage && !hasPendingInvoice ? (
+        <p className="mt-5 rounded-xl bg-ink-800 p-3 text-sm text-mist-200">{closedMessage}</p>
+      ) : !isLoggedIn ? (
         <div className="mt-6">
           <p className="text-sm text-mist-400">Элсэхийн тулд эхлээд нэвтэрнэ үү.</p>
-          <Link href={`/login?next=${encodeURIComponent(`/online/${detail.id}`)}`} className="mt-3 inline-block">
-            <Button type="button">Нэвтэрч элсэх</Button>
+          <Link href={`/login?next=${encodeURIComponent(`/online/${detail.id}`)}`} className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-brand font-bold text-white">
+            Нэвтэрч элсэх
           </Link>
         </div>
-      ) : closedMessage && !hasPendingInvoice ? (
-        <p className="mt-6 rounded-xl border border-ink-600 bg-ink-800/70 px-4 py-3 text-sm text-mist-300">{closedMessage}</p>
       ) : (
         <div className="mt-6">
-          {!detail.qpayReady && (
-            <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-              QPay тохиргоо дутуу байна — одоогоор төлбөр авах боломжгүй.
+          {!detail.qpayReady && !hasPendingInvoice && (
+            <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-mist-100">
+              Одоогоор QPay төлбөр авах боломжгүй байна.
             </p>
           )}
           <h3 className="flex items-center gap-2 text-sm font-semibold text-mist-50">
             <Phone className="h-4 w-4 text-brand" /> Утасны дугаар
           </h3>
           <p className="mt-1 text-xs text-mist-400">Төлбөрийг QPay-ээр (QR эсвэл банкны апп) төлнө.</p>
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start">
-            <div className="w-full sm:max-w-[220px]">
+          <div className="mt-3 flex flex-col gap-3">
+            <div className="w-full">
               <Input
                 id="online-pay-phone"
                 type="tel"
                 inputMode="numeric"
                 autoComplete="tel-national"
                 placeholder="88112233"
-                maxLength={8}
+                aria-label="Утасны дугаар"
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value.replace(/\D/g, '').slice(0, 8));
+                  setPhone(e.target.value);
                   if (phoneError) setPhoneError(null);
                 }}
                 error={phoneError ?? undefined}
-                disabled={hasPendingInvoice}
+                disabled={hasPendingInvoice || paying}
               />
             </div>
             {hasPendingInvoice ? (
-              <div className="flex flex-1 flex-col gap-2 sm:flex-row">
-                <Button type="button" className="flex-1 gap-2" onClick={openDialog}>
+              <div className="flex flex-wrap gap-2 [&_button]:min-h-11 [&_button]:w-full">
+                <Button type="button" className="min-h-12 w-full gap-2" onClick={openDialog}>
                   <CreditCard className="h-4 w-4" /> QR харах · {amount}
                 </Button>
-                <Button type="button" variant="secondary" className="gap-2" isLoading={checking} onClick={() => void handleCheckNow()}>
+                <Button type="button" variant="secondary" className="gap-2" isLoading={checking} onClick={() => void check(true)}>
                   <RefreshCw className="h-4 w-4" /> Төлбөр шалгах
                 </Button>
               </div>
             ) : (
               <Button
                 type="button"
-                className="flex-1 gap-2"
+                className="min-h-12 w-full gap-2"
                 isLoading={paying}
                 disabled={!detail.qpayReady}
                 onClick={() => void handlePay()}
@@ -230,8 +248,8 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
             )}
           </div>
           {hasPendingInvoice && (
-            <p className="mt-2 text-xs text-mist-500">
-              Invoice {enrollment.senderInvoiceNo} үүссэн. Төлсөн бол систем автоматаар шалгаж өрөөг нээнэ.
+            <p className="mt-2 text-xs text-mist-400">
+              Нэхэмжлэл үүссэн. Төлсөн бол систем автоматаар шалгаж өрөөг нээнэ.
             </p>
           )}
         </div>
@@ -239,8 +257,10 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
 
       {dialogOpen && enrollment && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink-950/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-[150] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => setConfirmCloseOpen(true)}
+          id="online-qpay-modal"
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-labelledby="online-qpay-title"
@@ -275,7 +295,7 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
                   <img src={qr} alt="QPay QR" className="h-52 w-52 rounded-xl border border-ink-600 bg-white p-3 sm:h-56 sm:w-56" />
                 ) : (
                   <div className="flex h-52 w-52 items-center justify-center rounded-xl border border-dashed border-ink-600 text-xs text-mist-500">
-                    QR байхгүй
+                    QR код ирсэнгүй
                   </div>
                 )}
               </div>
@@ -292,7 +312,7 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
             </div>
 
             <div className="shrink-0 border-t border-ink-700 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <Button type="button" variant="secondary" onClick={() => void handleCheckNow()} isLoading={checking} className="w-full">
+              <Button type="button" variant="secondary" onClick={() => void check(true)} isLoading={checking} className="w-full">
                 {!checking && <RefreshCw className="h-4 w-4" />}
                 Төлбөр шалгах
               </Button>
@@ -304,7 +324,7 @@ export function OnlineEnrollPanel({ detail, isLoggedIn, onChange }: Props) {
       <ConfirmDialog
         open={confirmCloseOpen}
         title="Төлбөрийн цонхыг хаах уу?"
-        description="Төлбөрөө төлсөн бол хаалгүй хүлээгээрэй — систем автоматаар шалгана. Хаасан ч дараа нь «QR харах» дарж үргэлжлүүлж болно."
+        description="Энэ хуудсанд төлбөрийг үргэлжлүүлэн шалгана. «QR харах» товчоор цонхыг дахин нээж болно."
         confirmLabel="Хаах"
         cancelLabel="Үргэлжлүүлэх"
         confirmVariant="secondary"

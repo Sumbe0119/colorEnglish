@@ -27,6 +27,7 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
+import { useOnlineEnrollmentOpen } from "@/lib/use-online-enrollment-open";
 import { useAuthStore } from "@/store/auth-store";
 import { cn } from "@/lib/utils";
 
@@ -98,13 +99,38 @@ const itemClass = (active: boolean, nested = false) =>
     active ? "bg-brand/10 font-bold text-subject" : "text-mist-300 hover:bg-ink-800 hover:text-mist-50",
   );
 
-function NavLinkItem({ link, pathname, nested, onNavigate }: { link: NavLink; pathname: string; nested?: boolean; onNavigate?: () => void }) {
+type NavLinkItemProps = {
+  link: NavLink;
+  pathname: string;
+  nested?: boolean;
+  /** Онлайн ангийн элсэлт нээлттэй — гялтганасан туяа, тэмдэг харуулна */
+  enrolling?: boolean;
+  onNavigate?: () => void;
+};
+
+function NavLinkItem({ link, pathname, nested, enrolling, onNavigate }: NavLinkItemProps) {
   const active = link.isActive(pathname);
   const Icon = link.icon;
   return (
-    <Link href={link.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={itemClass(active, nested)}>
+    <Link
+      href={link.href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={cn(itemClass(active, nested), enrolling && "relative overflow-hidden", enrolling && !active && "bg-brand/10 text-mist-50")}
+    >
       {Icon ? <Icon className="h-4 w-4" aria-hidden /> : <span className="w-6 font-mono text-xs font-semibold">{link.code}</span>}
       {link.label}
+      {enrolling && (
+        <>
+          <span className="ml-auto rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-bold text-success">
+            Элсэлт<span className="sr-only"> нээлттэй</span>
+          </span>
+          <span
+            className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-brand/30 to-transparent"
+            aria-hidden
+          />
+        </>
+      )}
     </Link>
   );
 }
@@ -147,6 +173,7 @@ function NavGroupItem({ group, pathname, onNavigate }: { group: NavGroup; pathna
 export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const user = useAuthStore((s) => s.user);
+  const enrollmentOpen = useOnlineEnrollmentOpen();
   const isStaff = user?.role === "ADMIN" || user?.role === "EDITOR";
   const visible = (l: NavLink) => !l.auth || Boolean(user);
 
@@ -154,7 +181,15 @@ export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav className="space-y-1 p-3" aria-label="Үндсэн цэс">
       {NAV.map((item) =>
         item.kind === "link" ? (
-          visible(item) && <NavLinkItem key={item.href} link={item} pathname={pathname} onNavigate={onNavigate} />
+          visible(item) && (
+            <NavLinkItem
+              key={item.href}
+              link={item}
+              pathname={pathname}
+              enrolling={item.href === "/online" && enrollmentOpen}
+              onNavigate={onNavigate}
+            />
+          )
         ) : (
           <NavGroupItem key={item.id} group={{ ...item, links: item.links.filter(visible) }} pathname={pathname} onNavigate={onNavigate} />
         ),
